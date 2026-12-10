@@ -16,7 +16,7 @@ Butuh Rust (lihat `rust-toolchain.toml`) dan compiler C untuk dependensi native.
 cargo run --locked
 ```
 
-Buka **http://127.0.0.1:8080**. Coba topik **Besaran Fisika dan Satuan**, pilih Bahasa Indonesia, durasi 5/10/15 menit (default 10), dan cara membuka. Pilih bab pendamping dari katalog, lalu tambahkan audiens serta tujuan belajar bila perlu. Satu brief mengisi semua tahap; buka hasilnya untuk meninjau dan mengunduh Markdown. Mode default menyimpan maksimal 100 draf di memori; isinya hilang saat aplikasi dihentikan. **Jangan ekspos server demo ini ke internet**, karena belum memiliki login maupun RBAC.
+Buka **http://127.0.0.1:8080**. Coba topik **Besaran Fisika dan Satuan**, pilih Bahasa Indonesia, durasi 5/10/15 menit (default 10), dan cara membuka. Pilih bab pendamping dari katalog, lalu tambahkan audiens serta tujuan belajar bila perlu. Satu brief mengisi semua tahap; buka hasilnya untuk meninjau dan mengunduh Markdown. Mode default menyimpan maksimal 100 draf di memori. Untuk penyimpanan lokal lintas restart, tetapkan `CREATOR_LOCAL_DRAFTS` ke path absolut file JSON dalam folder privat yang dapat ditulis. Jalankan hanya satu instance per file; opsi ini tidak digunakan bila `DATABASE_URL` aktif. **Jangan ekspos server demo ini ke internet**, karena belum memiliki login maupun RBAC.
 
 Untuk mengubah frontend:
 

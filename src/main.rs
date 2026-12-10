@@ -16,10 +16,13 @@ use serde_json::{Value, json};
 use sqlx::{PgPool, postgres::PgPoolOptions};
 use std::{
     collections::BTreeMap,
+    fs::{self, OpenOptions},
+    io::{self, BufReader, Write},
+    path::{Path as FilePath, PathBuf},
     sync::{Arc, Mutex},
 };
 
-#[derive(Clone, Debug, Serialize, sqlx::FromRow)]
+#[derive(Clone, Debug, Serialize, Deserialize, sqlx::FromRow)]
 struct Plan {
     id: i64,
     topic: String,
@@ -28,10 +31,96 @@ struct Plan {
     plan: Value,
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct Local {
     next: i64,
     plans: BTreeMap<i64, Plan>,
+    path: Option<PathBuf>,
+}
+
+impl Local {
+    fn load(path: &FilePath) -> io::Result<Self> {
+        if !path.is_absolute() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "absolute draft path required",
+            ));
+        }
+        let mut local = Self {
+            path: Some(path.into()),
+            ..Self::default()
+        };
+        let f = match fs::File::open(path) {
+            Ok(f) => f,
+            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(local),
+            Err(e) => return Err(e),
+        };
+        if f.metadata()?.len() > 8 * 1024 * 1024 {
+            return Err(io::ErrorKind::InvalidData.into());
+        }
+        let rows: Vec<Plan> = serde_json::from_reader(BufReader::new(f))?;
+        if rows.len() > 100 {
+            return Err(io::ErrorKind::InvalidData.into());
+        }
+        for row in rows {
+            if row.id <= 0
+                || row.id >= i64::MAX
+                || row.status != "draft"
+                || !matches!(row.language.as_str(), "id" | "en")
+                || !row.plan.is_object()
+            {
+                return Err(io::ErrorKind::InvalidData.into());
+            }
+            local.next = local.next.max(row.id);
+            if local.plans.insert(row.id, row).is_some() {
+                return Err(io::ErrorKind::InvalidData.into());
+            }
+        }
+        Ok(local)
+    }
+
+    fn write_to_disk(&self) -> io::Result<()> {
+        let Some(path) = &self.path else {
+            return Ok(());
+        };
+        let mut tmp_name = path.as_os_str().to_owned();
+        tmp_name.push(format!(".{}.tmp", std::process::id()));
+        let tmp = PathBuf::from(tmp_name);
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o600);
+        }
+        let mut f = options.open(&tmp)?;
+        let result = (|| -> io::Result<()> {
+            serde_json::to_writer(&mut f, &self.plans.values().collect::<Vec<_>>())?;
+            f.flush()?;
+            f.sync_all()?;
+            drop(f);
+            fs::rename(&tmp, path)
+        })();
+        if result.is_err() {
+            let _ = fs::remove_file(tmp);
+        }
+        result
+    }
+
+    fn modify<T>(
+        &mut self,
+        write: impl FnOnce(&mut Self) -> Result<T, AppError>,
+    ) -> Result<T, AppError> {
+        let before = self.path.as_ref().map(|_| self.clone());
+        let item = write(self)?;
+        if self.write_to_disk().is_err() {
+            if let Some(snapshot) = before {
+                *self = snapshot;
+            }
+            return Err(AppError::Internal);
+        }
+        Ok(item)
+    }
 }
 
 #[derive(Clone)]
@@ -110,10 +199,12 @@ async fn create(
         Store::Memory(db) => {
             let mut db = db.lock().map_err(|_| AppError::Internal)?;
             if db.plans.len() >= 100 { return Err(AppError::Full); }
-            db.next += 1;
-            let r = Plan { id: db.next, topic, language, plan, status: "draft".into() };
-            db.plans.insert(r.id, r.clone());
-            r
+            db.modify(|local| {
+                local.next = local.next.checked_add(1).ok_or(AppError::Full)?;
+                let r = Plan { id: local.next, topic, language, plan, status: "draft".into() };
+                local.plans.insert(r.id, r.clone());
+                Ok(r)
+            })?
         }
         Store::Postgres(db) => sqlx::query_as::<_, Plan>("INSERT INTO creator_plans (topic, language, plan) VALUES ($1, $2, $3) RETURNING id, topic, language, status, plan")
             .bind(topic).bind(language).bind(plan).fetch_one(&db).await?,
@@ -150,9 +241,11 @@ async fn update(
     let row = match store {
         Store::Memory(db) => {
             let mut db = db.lock().map_err(|_| AppError::Internal)?;
-            let r = db.plans.get_mut(&id).ok_or(AppError::NotFound)?;
-            r.topic = topic; r.language = language; r.plan = plan;
-            Some(r.clone())
+            Some(db.modify(|local| {
+                let r = local.plans.get_mut(&id).ok_or(AppError::NotFound)?;
+                r.topic = topic; r.language = language; r.plan = plan;
+                Ok(r.clone())
+            })?)
         }
         Store::Postgres(db) => sqlx::query_as::<_, Plan>("UPDATE creator_plans SET topic=$2, language=$3, plan=$4 WHERE id=$1 RETURNING id, topic, language, status, plan").bind(id).bind(topic).bind(language).bind(plan).fetch_optional(&db).await?,
     };
@@ -161,12 +254,13 @@ async fn update(
 
 async fn remove(State(store): State<Store>, Path(id): Path<i64>) -> Result<StatusCode, AppError> {
     let deleted = match store {
-        Store::Memory(db) => db
-            .lock()
-            .map_err(|_| AppError::Internal)?
-            .plans
-            .remove(&id)
-            .is_some(),
+        Store::Memory(db) => db.lock().map_err(|_| AppError::Internal)?.modify(|local| {
+            local
+                .plans
+                .remove(&id)
+                .map(|_| true)
+                .ok_or(AppError::NotFound)
+        })?,
         Store::Postgres(db) => {
             sqlx::query("DELETE FROM creator_plans WHERE id=$1")
                 .bind(id)
@@ -298,7 +392,15 @@ async fn main() -> Result<(), &'static str> {
                 .map_err(|_| "PostgreSQL migration failed.")?;
             Store::Postgres(pg)
         }
-        Err(std::env::VarError::NotPresent) => Store::default(),
+        Err(std::env::VarError::NotPresent) => {
+            if let Some(path) = std::env::var_os("CREATOR_LOCAL_DRAFTS") {
+                let db = Local::load(FilePath::new(&path))
+                    .map_err(|_| "Unable to open local draft file.")?;
+                Store::Memory(Arc::new(Mutex::new(db)))
+            } else {
+                Store::default()
+            }
+        }
         Err(_) => return Err("DATABASE_URL is not valid UTF-8."),
     };
     let port = std::env::var("PORT")
@@ -387,6 +489,38 @@ mod tests {
         assert_eq!(call(&r, "DELETE", &path, "").await.status(), 204);
         assert_eq!(call(&r, "GET", &path, "").await.status(), 404);
     }
+    #[tokio::test]
+    async fn preserves_legacy_draft_on_local_disk() {
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let path =
+            std::env::temp_dir().join(format!("creator-demo-{}-{now}.json", std::process::id()));
+        let old = json!([{"id": 42, "topic": "Old draft", "language": "en", "status": "draft",
+            "plan": {"schema_version": 2, "brief": {"duration_seconds": 180}}}]);
+        fs::write(&path, old.to_string()).unwrap();
+        let r = app(Store::Memory(Arc::new(Mutex::new(
+            Local::load(&path).unwrap(),
+        ))));
+        assert_eq!(data(call(&r, "GET", "/api/plans", "").await).await, old);
+        let x = call(
+            &r,
+            "POST",
+            "/api/plans",
+            r#"{"topic":"New draft","language":"id"}"#,
+        )
+        .await;
+        assert_eq!(data(x).await["id"], 43);
+        assert_eq!(
+            Local::load(&path).unwrap().plans[&42].plan["brief"]["duration_seconds"],
+            180
+        );
+        assert_eq!(call(&r, "DELETE", "/api/plans/43", "").await.status(), 204);
+        assert_eq!(Local::load(&path).unwrap().plans.len(), 1);
+        fs::remove_file(&path).unwrap();
+    }
+
     #[tokio::test]
     async fn dashboard_and_crud() {
         crud(Store::default()).await;
