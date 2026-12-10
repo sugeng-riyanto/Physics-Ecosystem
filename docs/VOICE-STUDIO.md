@@ -15,3 +15,5 @@ Rekaman manusia dapat digunakan sebagai narasi tanpa kloning. Jika nanti dipakai
 
 ## Penyimpanan lokal
 Set `VOICE_DATABASE_URL` untuk database PostgreSQL terpisah yang dimiliki pengguna aplikasi. Migrasi dibuat otomatis, terpisah dari database draf. Gunakan socket Unix privat atau jaringan privat; prototipe Voice Studio hanya untuk satu pengguna di loopback dan belum mempunyai login. Jangan meneruskannya melalui reverse proxy publik. Batas pustaka: 100 rekaman, 8 MiB per rekaman, 160 MiB total audio. Audio singkat dan metadata tersimpan atomik dalam PostgreSQL; siapkan pg_dump dan uji restore sebelum memindahkannya. Untuk versi multi-pengguna di VPS, tambahkan autentikasi, pembatasan akses per pemilik, dan penyimpanan file privat bila volume audio tumbuh.
+
+Dari halaman utama, buka **Voice Library** untuk menambahkan WAV/WEBM/OGG/M4A, memutar, mengunduh, mengganti metadata, atau menghapus entri. Hapus entri tidak menghapus arsip asli. General American adalah target pelafalan untuk narasi English, bukan perubahan pada sampel. Direktori `local-voice/` diabaikan Git dan tidak boleh diunggah ke repo publik.

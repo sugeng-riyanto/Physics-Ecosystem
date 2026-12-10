@@ -156,60 +156,7 @@ function show(){
     words.append(b);
   }
 }
-const shown=new Set(), endpoint="/api/voice/takes";
-async function voiceRequest(url,options={}){
-  const response=await fetch(url,{...options,credentials:"same-origin",cache:"no-store",headers:{"X-Creator-Voice":"1",...options.headers}});
-  if(!response.ok)throw new Error(String(response.status));
-  return response;
-}
-function appendTake(label, elapsed, filename, blob, item){
-  if(item && shown.has(item.id))return;
-  if(item)shown.add(item.id);
-  const take=element("article"), mark=element("p",item?"Tersimpan di database lokal":"Menyimpan ke database lokal…");
-  mark.setAttribute("role","status");
-  let clip=blob?URL.createObjectURL(blob):null,alive=true;
-  const audio=element("audio");audio.controls=true;audio.preload="none";if(!clip)audio.classList.add("voice-audio-pending");
-  if(clip)audio.src=clip;
-  const play=element("button","Muat audio");play.type="button";play.className="subtle";play.hidden=!!clip;
-  const dl=element("a","Unduh rekaman");dl.download=filename;dl.hidden=!clip;if(clip)dl.href=clip;
-  play.addEventListener("click",async()=>{
-    play.disabled=true;
-    try{
-      const data=await (await voiceRequest(endpoint+"/"+item.id)).blob();
-      if(!alive)return;
-      clip=URL.createObjectURL(data);audio.src=clip;audio.classList.remove("voice-audio-pending");dl.href=clip;dl.hidden=false;play.hidden=true;
-      await audio.play().catch(()=>{});
-    }catch{if(alive){mark.textContent="Audio gagal dimuat. Coba lagi.";play.disabled=false;}}
-  });
-  const discard=element("button","Hapus rekaman");discard.type="button";discard.className="subtle";discard.disabled=!item;
-  discard.addEventListener("click",async()=>{
-    if(!window.confirm("Hapus rekaman ini dari Voice Studio? File unduhan tidak ikut dihapus."))return;
-    discard.disabled=true;
-    try{
-      if(item)await voiceRequest(endpoint+"/"+item.id,{method:"DELETE"});
-      alive=false;audio.pause();if(clip)URL.revokeObjectURL(clip);
-      if(item)shown.delete(item.id);take.remove();
-      if(!$("voice-takes").children.length)$("voice-library-status").textContent="Belum ada rekaman.";
-    }catch{mark.textContent="Belum terhapus. Coba lagi.";discard.disabled=false;}
-  });
-  take.append(element("strong",label+" · "+elapsed+" detik"),mark,play,audio,dl,element("span"," "),discard);
-  if(blob)$("voice-takes").prepend(take);else $("voice-takes").append(take);
-  return {mark,discard,saved(record){item=record;shown.add(item.id);mark.textContent="Tersimpan di database lokal";}};
-}
-function takeExtension(type){return type.includes("mp4")?"m4a":type.includes("ogg")?"ogg":"webm";}
-async function loadTakes(){
-  try{
-    const takes=await (await voiceRequest(endpoint)).json();
-    for(const t of takes){
-      const label=[t.language==="id"?"Bahasa Indonesia":"English",{casual:"Santai",bright:"Semangat",pro:"Profesional",formal:"Formal"}[t.style],
-        new Date(t.created_at).toLocaleString("id-ID")].join(" · ");
-      appendTake(label,t.elapsed,"PhysicsEcosystem-suara-"+t.language+"-"+t.style+"-"+t.created_at+"."+takeExtension(t.mime),null,t);
-    }
-    $("voice-library-status").textContent=$("voice-takes").children.length?"":"Belum ada rekaman.";
-  }catch{
-    $("voice-library-status").textContent="Database lokal tidak aktif. Rekaman baru tetap bisa diunduh sebelum tab ditutup.";
-  }
-}
+const {appendTake,voiceRequest,endpoint}=window.VoiceLibrary;
 function release(){
   clearInterval(timer);
   timer=null;
@@ -288,4 +235,3 @@ $("voice-start").addEventListener("click",start);
 $("voice-stop").addEventListener("click",stop);
 window.addEventListener("pagehide",()=>{stopExample();if(recording){recording.onstop=null;if(recording.state==="recording")recording.stop();}release();});
 show();
-void loadTakes();

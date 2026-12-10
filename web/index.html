@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="/app.css">
 <link rel="stylesheet" href="/syllabus.css">
 <script src="/app.js" defer></script>
+<link rel="stylesheet" href="/voice.css">
+<script src="/voice-library.js" defer></script>
 <script src="/syllabus.js" defer></script>
 </head>
 <body>
@@ -36,6 +38,14 @@
       <a href="#plans-title" data-label="quickReview">3 · Review results</a>
     </nav>
   </header>
+  <details class="panel voice-home" id="voice-library">
+    <summary data-label="voiceLibrary">Voice Library</summary>
+    <p class="quiet" data-label="voiceLocal">Preview, add, rename or remove local voice samples. A delivery target does not change the audio. Samples are not sent to YouTube or a voice service.</p>
+    <a class="subtle" href="/voice-studio" data-label="voiceRecord">Open Voice Studio to record</a>
+    <p id="voice-library-status" role="status" class="quiet">Loading local recordings…</p>
+      <details><summary data-label="voiceAdd">Add an audio file</summary><div id="voice-import"></div></details>
+      <div id="voice-takes"></div>
+  </details>
   <div class="workspace">
     <section class="panel" aria-labelledby="form-title">
       <p class="eyebrow k" data-label="startLabel">01 · BRIEF</p>

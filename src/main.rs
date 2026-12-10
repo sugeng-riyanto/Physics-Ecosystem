@@ -381,16 +381,17 @@ async fn local_headers(req: Request, next: Next) -> Response {
     }
     let is_api = req.uri().path().starts_with("/api/");
     let is_voice = req.uri().path() == "/voice-studio";
+    let audio_library = is_voice || req.uri().path() == "/";
     let mut res = next.run(req).await;
     let headers = res.headers_mut();
     if is_api {
         headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
     }
-    if is_voice {
+    if audio_library {
         headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
         headers.insert(
             "permissions-policy",
-            HeaderValue::from_static("microphone=(self), camera=()"),
+            HeaderValue::from_static(if is_voice { "microphone=(self), camera=()" } else { "microphone=(), camera=()" }),
         );
     } else {
         headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
@@ -493,6 +494,7 @@ fn app_with_voice(store: Store, voice: voice_storage::Database) -> Router {
             "chapters": catalog::index()
         })) }))
         .route("/voice-studio", get(|| async { asset("text/html; charset=utf-8",include_str!("../web/voice.html")) }))
+        .route("/voice-library.js", get(|| async { asset("text/javascript; charset=utf-8", include_str!("../web/voice-library.js")) }))
         .route("/voice.js", get(|| async { asset("text/javascript; charset=utf-8",include_str!("../web/voice.js")) }))
         .route("/voice.css", get(|| async { asset("text/css; charset=utf-8",include_str!("../web/voice.css")) }))
         .route("/syllabus.js", get(|| async { asset("text/javascript; charset=utf-8", include_str!("../web/syllabus.js")) }))
@@ -512,7 +514,7 @@ fn app_with_voice(store: Store, voice: voice_storage::Database) -> Router {
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
         .route("/api/voice/takes", get(voice_storage::list))
         .route("/api/voice/takes", axum::routing::post(voice_storage::save).layer(DefaultBodyLimit::max(8 * 1024 * 1024)))
-        .route("/api/voice/takes/{id}", get(voice_storage::audio).delete(voice_storage::delete))
+        .route("/api/voice/takes/{id}", get(voice_storage::audio).patch(voice_storage::update).delete(voice_storage::delete))
         .layer(DefaultBodyLimit::max(128 * 1024))
         .layer(axum::Extension(voice))
         .layer(middleware::from_fn(local_headers))

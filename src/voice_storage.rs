@@ -33,13 +33,37 @@ pub struct Take {
     elapsed: i32,
     created_at: i64,
     mime: String,
+    title: String,
+    profile: String,
 }
 
 #[derive(Deserialize)]
 pub struct Sample {
+    elapsed: i32,
+    #[serde(flatten)]
+    metadata: Metadata,
+}
+
+#[derive(Deserialize)]
+pub struct Metadata {
     language: String,
     style: String,
-    elapsed: i32,
+    #[serde(default)]
+    title: String,
+    #[serde(default = "original")]
+    profile: String,
+}
+fn original() -> String { "original".into() }
+
+fn validate(m: &Metadata) -> Result<&str, StatusCode> {
+    let title=m.title.trim();
+    if !matches!(m.language.as_str(),"en"|"id")
+        || !matches!(m.style.as_str(),"casual"|"bright"|"pro"|"formal")
+        || !(m.profile=="original" || (m.profile=="american" && m.language=="en"))
+        || title.chars().count()>100 || title.chars().any(char::is_control) {
+        return Err(StatusCode::BAD_REQUEST);
+    }
+    Ok(title)
 }
 
 fn allowed(headers: &HeaderMap) -> Result<(), StatusCode> {
@@ -56,7 +80,7 @@ pub async fn list(Extension(db): Extension<Database>, headers: HeaderMap)
     -> Result<Json<Vec<Take>>, Error> {
     allowed(&headers)?;
     let pool = db.0.ok_or(FAILURE)?;
-    sqlx::query_as("SELECT id, language, style, elapsed, created_at, mime FROM voice_takes ORDER BY id DESC LIMIT 100")
+    sqlx::query_as("SELECT id, language, style, elapsed, created_at, mime, title, profile FROM voice_takes ORDER BY id DESC LIMIT 100")
         .fetch_all(&pool).await.map(Json).map_err(|_| FAILURE)
 }
 
@@ -65,6 +89,7 @@ fn media_type(header_type: &str, bytes: &[u8]) -> Option<&'static str> {
         "audio/webm" if bytes.starts_with(&[0x1a, 0x45, 0xdf, 0xa3]) => Some("audio/webm"),
         "audio/ogg" if bytes.starts_with(b"OggS") => Some("audio/ogg"),
         "audio/mp4" if bytes.get(4..8)==Some(b"ftyp") => Some("audio/mp4"),
+        "audio/wav" | "audio/x-wav" | "audio/wave" if bytes.starts_with(b"RIFF") && bytes.get(8..12)==Some(b"WAVE") => Some("audio/wav"),
         _ => None,
     }
 }
@@ -75,9 +100,8 @@ pub async fn save(Extension(db): Extension<Database>, Query(s): Query<Sample>,
     let pool = db.0.ok_or(FAILURE)?;
     let mime = headers.get(header::CONTENT_TYPE).and_then(|v| v.to_str().ok())
         .and_then(|t| media_type(t, &bytes)).ok_or(StatusCode::UNSUPPORTED_MEDIA_TYPE)?;
-    if !matches!(s.language.as_str(),"en"|"id")
-        || !matches!(s.style.as_str(),"casual"|"bright"|"pro"|"formal")
-        || !(0..=185).contains(&s.elapsed) || !(100..=LIMIT).contains(&bytes.len()) {
+    let title = validate(&s.metadata)?;
+    if !(0..=185).contains(&s.elapsed) || !(100..=LIMIT).contains(&bytes.len()) {
         return Err(StatusCode::BAD_REQUEST);
     }
     let mut tx = pool.begin().await.map_err(|_| FAILURE)?;
@@ -88,11 +112,22 @@ pub async fn save(Extension(db): Extension<Database>, Query(s): Query<Sample>,
     if count >= 100 || used + bytes.len() as i64 > 160 * 1024 * 1024 {
         return Err(StatusCode::INSUFFICIENT_STORAGE);
     }
-    let take = sqlx::query_as("INSERT INTO voice_takes (language, style, elapsed, mime, audio) VALUES ($1,$2,$3,$4,$5) RETURNING id, language, style, elapsed, created_at, mime")
-        .bind(s.language).bind(s.style).bind(s.elapsed).bind(mime).bind(bytes.as_ref())
+    let take = sqlx::query_as("INSERT INTO voice_takes (language, style, elapsed, mime, audio, title, profile) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id, language, style, elapsed, created_at, mime, title, profile")
+        .bind(&s.metadata.language).bind(&s.metadata.style).bind(s.elapsed).bind(mime).bind(bytes.as_ref()).bind(title).bind(&s.metadata.profile)
         .fetch_one(&mut *tx).await.map_err(|_| FAILURE)?;
     tx.commit().await.map_err(|_| FAILURE)?;
     Ok((StatusCode::CREATED, Json(take)))
+}
+
+pub async fn update(Extension(db): Extension<Database>, Path(id): Path<i64>,
+    headers: HeaderMap, Json(m): Json<Metadata>) -> Result<Json<Take>, Error> {
+    allowed(&headers)?;
+    let pool = db.0.ok_or(FAILURE)?;
+    let title=validate(&m)?;
+    if title.is_empty() { return Err(StatusCode::BAD_REQUEST); }
+    sqlx::query_as("UPDATE voice_takes SET language=$2, style=$3, title=$4, profile=$5 WHERE id=$1 RETURNING id, language, style, elapsed, created_at, mime, title, profile")
+        .bind(id).bind(&m.language).bind(&m.style).bind(title).bind(&m.profile)
+        .fetch_optional(&pool).await.map_err(|_| FAILURE)?.map(Json).ok_or(StatusCode::NOT_FOUND)
 }
 
 pub async fn audio(Extension(db): Extension<Database>, Path(id): Path<i64>, headers: HeaderMap)

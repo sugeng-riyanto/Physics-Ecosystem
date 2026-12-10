@@ -5,3 +5,6 @@
 !.env.example
 *.pem
 *.key
+
+# Private Voice Studio originals and masters; never publish these.
+/local-voice/
