@@ -2,9 +2,9 @@
 
 const copy = {
   en: {
-    catalogueFilter:"Filter by syllabus", allSyllabi:"All syllabi", clearSection:"Clear syllabus section", pickedSection:"Syllabus section", qcAudio:"I checked the voice and pauses", qcVisual:"I checked slides, captions and thumbnail", qcLesson:"I checked the science and worksheet answer key", qcRights:"I have permission to publish the material",
-    browseFull:"Browse full syllabi and practical work", quickTopic:"1 · Choose material", quickGenerate:"2 · Generate", quickReview:"3 · Review results", buildLabel:"Syllabus Auto-complete", catalogueSearch:"Find a syllabus topic or practical", catalogueHint:"Search across all syllabi by programme, topic, section, or practical activity.", catalogueNoResults:"No matching section.", cataloguePractical:"Practical / data task", catalogueResults:"Matches", useGoal:"Use suggested goal", allGoals:"Explore all available objectives", chooseGoal:"Depth · Bloom · Command word", applyGoal:"Apply this combination", waitingGoal:"Preparing a measurable objective…", draftGoal:"Suggested Learning Goal", goalSource:"Topic reference", appliedGoal:"Goal applied. You can still edit it.", basicShort:"Basic", intermediateShort:"Intermediate", advancedShort:"Advanced",
-    simpleFlow:"Pick a syllabus section or type a topic. Add source material if you have it, then generate and review before publishing.", advancedBrief:"Advanced: level, timing, audience and format", saveOnly:"Save draft only",
+    catalogueFilter:"Syllabus", filterToggle:"Filter by syllabus (optional)", editTitle:"Change video title (optional)", exampleTopic:"Try example: particles and temperature", customTopic:"Use as custom topic", chosenTopic:"Selected topic", extraBloom:"Add supporting Bloom skills (optional)", extraBloomHint:"Keep one main goal. Choose up to two other processes for the same lesson.", supportingTasks:"Supporting practice", supportingCriteria:"Supporting criteria", allSyllabi:"All syllabi", clearSection:"Choose another topic", pickedSection:"Syllabus section", qcAudio:"I checked the voice and pauses", qcVisual:"I checked slides, captions and thumbnail", qcLesson:"I checked the science and worksheet answer key", qcRights:"I have permission to publish the material",
+    browseFull:"Browse full syllabi and practical work", quickTopic:"1 · Choose material", quickGenerate:"2 · Generate", quickReview:"3 · Review results", buildLabel:"Syllabus Auto-complete", catalogueSearch:"Search or type a topic", catalogueHint:"Choose a matching syllabus section, or use your text as a custom topic.", catalogueNoResults:"No matching section.", cataloguePractical:"Practical / data task", catalogueResults:"Matches", useGoal:"Use suggested goal", allGoals:"Explore all available objectives", chooseGoal:"Depth · Bloom · Command word", applyGoal:"Apply this combination", waitingGoal:"Preparing a measurable objective…", draftGoal:"Suggested Learning Goal", goalSource:"Topic reference", appliedGoal:"Goal applied. You can still edit it.", basicShort:"Basic", intermediateShort:"Intermediate", advancedShort:"Advanced",
+    simpleFlow:"Pick a syllabus section or type a topic. Add source material if you have it, then generate and review before publishing.", advancedBrief:"Video settings (optional)", settingsHint:"Defaults are ready to use. Change these only if the lesson needs a different level, language, or pacing.", saveOnly:"Save draft only",
     sourceTitle:"Source material (optional)", sourceHint:"Read text from a PDF, Word document, Markdown, PowerPoint, or public Google Drive link; review the excerpt before using it.", sourceFile:"Select a file (up to 10 MB)", sourceLink:"Public Google Drive or Docs link", readSource:"Read text", sourceNote:"Excerpt to use (edit before saving)", sourceRead:"Text loaded. Review and edit the excerpt; PDF scans without a text layer are not supported.", sourceLimited:"Text loaded from a limited preview. Check the excerpt; images and scanned pages are not imported.", sourceFail:"Could not read the source. Private Drive files should be downloaded and selected as a local file.", sourceWait:"Reading source…",
     generated:"Video generated and verified", renderVideo:"Generate video", openPreview:"3 · Preview and YouTube", stageNames:{idle:"Not generated",queued:"Queued",preparing:"Reading draft",narration:"Creating narration",slides:"Building slides and thumbnail",encoding:"Encoding MP4",verification:"Verifying media",ready:"Preview ready",failed:"Render failed"},
     staleVideo:"The draft has changed. Generate it again to update the preview.", localVoice:"Local synthetic voice, not your recorded voice. Caption timing is approximate.", previewHelp:"Review the clip, duration, thumbnail and description below. Video length follows the narration, not the target preset.", incompleteScript:"This is a starter preview. Edit and save the Introduction, Main and Closing before sending to YouTube.",
@@ -13,27 +13,27 @@ const copy = {
     importReplace:"Replace the current form contents? Saved drafts will not be changed.", importInvalid:"Use a valid Creator Studio draft JSON file under 128 KB.", importReady:"Draft loaded in the form. Review it, then select Save imported draft.", importSave:"Save imported draft",
     providerTitle:"Optional vidIQ utilities", providerLabel:"Optional vidIQ connection", providerLocal:"Local (default)", providerInfo:"Check your vidIQ account and credits. Drafts still run locally. No uploads or publishing.", providerCheck:"Check connection and credits",
     providerState:{checking:"Checking vidIQ…", missing_key:"Add a vidIQ MCP API key in WSL. Do not paste it in the browser or chat.", invalid_key:"vidIQ rejected the key. Check or replace it in WSL.", unavailable:"Could not verify vidIQ. Check the key or try again.", busy:"A check is already running.", connected:"vidIQ connected. Credits remaining: ", unlimited:"Unlimited"},
-    chapterLabel: "Companion chapter", standalone: "Standalone video", chapter01: "AS Level 9702 · Topic 01: Physical Quantities", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
+    chapterLabel: "Book link for video description (optional)", standalone: "No book link", chapterHint:"Adds a link to the YouTube description. To use a book as source material, read a file or link above.", chapter01: "AS Level 9702 · Topic 01: Physical Quantities", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
     handoff: "One brief → Ideas → Packaging → Outline → Production notes → Review",
     depth: "Learning depth", basic: "Basic · Remember and understand", intermediate: "Intermediate · Apply and analyse", advanced: "Advanced · Evaluate and create",
     duration: "Planning duration (not a render limit)", fiveMinutes: "5 minutes · Quick concept", tenMinutes: "10 minutes · Deep concept", fifteenMinutes: "15 minutes · Practical or multi-step",
     angle: "Opening approach", prediction: "Ask for a prediction", demonstration: "Show a demonstration", misconception: "Challenge a misconception",
-    audience: "Audience (optional)", objective: "Learning Goal (auto or edit)", bloom: "Bloom process", command: "Syllabus command word / teaching prompt", hasDraft: "Draft already generated", openExisting: "Open existing draft", duplicate: "This combination already has a draft. Open it rather than creating another.", scriptFields: "Edit narration text", scriptIntro: "Introduction / learning objective", scriptMain: "Main", scriptClose: "Closing", scriptNote: "Editable starter draft. Replace bracketed notes and verify the science before recording.", pendingDraft: "Narration draft not yet generated", worksheet: "Worksheet", answers: "Separate answer key", officialSource: "Open official source", syllabusMap: "Download syllabus map", depthGuide: "Download learning-depth guide", references: "References", guided: "Guided worksheet: use a lesson example. The key gives criteria for open answers.", focusItem: "Focus question", worksheetFields: "Edit worksheet and answer key", scenario: "Scenario", worksheetQuestions: "Questions (three lines)", worksheetAnswers: "Answers (three lines)", worksheetEditNote: "Leave everything blank to keep generated text. To replace a question or answer, provide three questions and three corresponding answers.", worksheetInvalid: "Enter three questions and three matching answers, or leave both fields blank.", export: "Export Markdown",
+    audience: "Audience (optional)", objective: "Main learning goal (optional edit)", bloom: "Bloom process", command: "Syllabus command word / teaching prompt", hasDraft: "Draft already generated", openExisting: "Open existing draft", duplicate: "This combination already has a draft. Open it rather than creating another.", scriptFields: "Edit narration text", scriptIntro: "Introduction / learning objective", scriptMain: "Main", scriptClose: "Closing", scriptNote: "Editable starter draft. Replace bracketed notes and verify the science before recording.", pendingDraft: "Narration draft not yet generated", worksheet: "Worksheet", answers: "Separate answer key", officialSource: "Open official source", syllabusMap: "Download syllabus map", depthGuide: "Download learning-depth guide", references: "References", guided: "Guided worksheet: use a lesson example. The key gives criteria for open answers.", focusItem: "Focus question", worksheetFields: "Edit worksheet and answer key", scenario: "Scenario", worksheetQuestions: "Questions (three lines)", worksheetAnswers: "Answers (three lines)", worksheetEditNote: "Leave everything blank to keep generated text. To replace a question or answer, provide three questions and three corresponding answers.", worksheetInvalid: "Enter three questions and three matching answers, or leave both fields blank.", export: "Export Markdown",
     stages: {brief: "Brief", idea: "Ideas", packaging: "Packaging", outline: "Outline", production: "Production notes", review: "Human review required"},
     demo: "Local demo", eyebrow: "CREATOR LAB · WORKSPACE 01", hero: "Create a physics lesson",
     intro: "Choose a topic, make a video, then review it with the matching worksheet.",
     startLabel: "01 · BRIEF", createTitle: "1 · Topic and sources", topicLabel: "Physics topic", placeholder: "e.g. Why does a pendulum keep time?",
     languageLabel: "Content language", run: "2 · Generate video", boundary: "Render locally. Nothing is sent to YouTube until you review and approve an upload.",
     outLabel: "02 · OUTPUT", plansTitle: "Results and drafts", refresh: "Refresh", footer: "Creator Lab · Physics Ecosystem", private: "Drafts stay in this workspace.",
-    loading: "Loading plans…", empty: "No plans yet. Enter a topic to create the first draft.", readError: "Could not load plans. Try Refresh.",
+    loading: "Loading plans…", empty: "Your video preview and worksheet will appear here. Start by choosing a topic.", readError: "Could not load plans. Try Refresh.",
     saving: "Generating your plan…", saved: "Plan created.", writeError: "Could not create a plan. Check the topic and try again.", required: "Enter a physics topic.", noData: "No draft details yet.",
     edit: "Edit draft", delete: "Delete", cancelEdit: "Cancel edit", update: "Save changes", updated: "Draft updated.", deleted: "Draft deleted.", confirmDelete: "Delete this draft? This cannot be undone.", deleteError: "Could not delete the draft.",
     ready: "Ready", draft: "Draft", completed: "Completed", pending: "Pending",
   },
   id: {
-    catalogueFilter:"Saring berdasarkan silabus", allSyllabi:"Semua silabus", clearSection:"Lepas bagian silabus", pickedSection:"Bagian silabus", qcAudio:"Saya sudah cek suara dan jeda", qcVisual:"Saya sudah cek slide, caption, dan thumbnail", qcLesson:"Saya sudah cek konsep dan kunci worksheet", qcRights:"Saya berhak memublikasikan materinya",
-    browseFull:"Buka katalog silabus dan praktikum", quickTopic:"1 · Pilih materi", quickGenerate:"2 · Buat video", quickReview:"3 · Tinjau hasil", buildLabel:"Auto-complete Silabus", catalogueSearch:"Cari topik silabus atau praktikum", catalogueHint:"Cari di semua silabus berdasarkan program, topik, bagian, atau aktivitas praktikum.", catalogueNoResults:"Tidak ada bagian yang cocok.", cataloguePractical:"Praktikum / analisis data", catalogueResults:"Hasil", useGoal:"Pakai tujuan saran", allGoals:"Jelajahi semua pilihan tujuan", chooseGoal:"Tingkat · Bloom · Kata kerja", applyGoal:"Pakai kombinasi ini", waitingGoal:"Menyiapkan tujuan yang terukur…", draftGoal:"Saran tujuan belajar", goalSource:"Rujukan topik", appliedGoal:"Tujuan dipakai dan masih bisa diedit.", basicShort:"Dasar", intermediateShort:"Menengah", advancedShort:"Lanjut",
-    simpleFlow:"Pilih bagian silabus atau ketik topik. Tambahkan sumber bila ada, lalu buat dan tinjau video sebelum publikasi.", advancedBrief:"Lanjutan: tingkat, durasi, audiens dan format", saveOnly:"Simpan draf saja",
+    catalogueFilter:"Silabus", filterToggle:"Saring berdasarkan silabus (opsional)", editTitle:"Ganti judul video (opsional)", exampleTopic:"Coba contoh: partikel dan suhu", customTopic:"Pakai sebagai topik sendiri", chosenTopic:"Topik terpilih", extraBloom:"Tambah proses Bloom pendukung (opsional)", extraBloomHint:"Pertahankan satu tujuan utama. Pilih maksimal dua proses tambahan untuk materi yang sama.", supportingTasks:"Latihan pendukung", supportingCriteria:"Kriteria latihan pendukung", allSyllabi:"Semua silabus", clearSection:"Pilih topik lain", pickedSection:"Bagian silabus", qcAudio:"Saya sudah cek suara dan jeda", qcVisual:"Saya sudah cek slide, caption, dan thumbnail", qcLesson:"Saya sudah cek konsep dan kunci worksheet", qcRights:"Saya berhak memublikasikan materinya",
+    browseFull:"Buka katalog silabus dan praktikum", quickTopic:"1 · Pilih materi", quickGenerate:"2 · Buat video", quickReview:"3 · Tinjau hasil", buildLabel:"Auto-complete Silabus", catalogueSearch:"Cari atau ketik topik", catalogueHint:"Pilih bagian dari silabus, atau pakai teks yang Anda ketik sebagai topik sendiri.", catalogueNoResults:"Tidak ada bagian yang cocok.", cataloguePractical:"Praktikum / analisis data", catalogueResults:"Hasil", useGoal:"Pakai tujuan saran", allGoals:"Jelajahi semua pilihan tujuan", chooseGoal:"Tingkat · Bloom · Kata kerja", applyGoal:"Pakai kombinasi ini", waitingGoal:"Menyiapkan tujuan yang terukur…", draftGoal:"Saran tujuan belajar", goalSource:"Rujukan topik", appliedGoal:"Tujuan dipakai dan masih bisa diedit.", basicShort:"Dasar", intermediateShort:"Menengah", advancedShort:"Lanjut",
+    simpleFlow:"Pilih bagian silabus atau ketik topik. Tambahkan sumber bila ada, lalu buat dan tinjau video sebelum publikasi.", advancedBrief:"Pengaturan video (opsional)", settingsHint:"Pengaturan awal sudah siap. Ubah hanya jika perlu tingkat, bahasa, atau durasi rencana yang berbeda.", saveOnly:"Simpan draf saja",
     sourceTitle:"Sumber materi (opsional)", sourceHint:"Baca teks dari PDF, Word, Markdown, PowerPoint, atau link Google Drive publik. Periksa cuplikannya sebelum dipakai.", sourceFile:"Pilih file (maks. 10 MB)", sourceLink:"Link Google Drive atau Docs publik", readSource:"Baca teks", sourceNote:"Cuplikan yang akan dipakai (edit sebelum simpan)", sourceRead:"Teks sudah dimuat. Tinjau dan edit cuplikannya; PDF pindai tanpa lapisan teks tidak terbaca.", sourceLimited:"Teks dari pratinjau terbatas sudah dimuat. Periksa cuplikan; gambar dan halaman pindai tidak diimpor.", sourceFail:"Sumber tidak bisa dibaca. Unduh file Drive privat lalu pilih filenya dari perangkat.", sourceWait:"Membaca sumber…",
     generated:"Video berhasil dibuat dan diverifikasi", renderVideo:"Buat video", openPreview:"3 · Pratinjau dan YouTube", stageNames:{idle:"Belum dibuat",queued:"Dalam antrean",preparing:"Membaca draf",narration:"Membuat narasi",slides:"Menyusun slide dan thumbnail",encoding:"Membuat MP4",verification:"Memeriksa media",ready:"Pratinjau siap",failed:"Render gagal"},
     staleVideo:"Draf berubah. Buat video ulang untuk memperbarui pratinjau.", localVoice:"Suara sintetis lokal, bukan rekaman suara Bro. Waktu caption masih perkiraan.", previewHelp:"Periksa video, durasi, thumbnail dan deskripsi di bawah. Durasi mengikuti narasi, bukan dipaksa mengikuti target.", incompleteScript:"Ini pratinjau dari draf awal. Isi dan simpan Pembuka, Isi, dan Penutup sebelum mengirim ke YouTube.",
@@ -42,19 +42,19 @@ const copy = {
     importReplace:"Ganti isi formulir saat ini? Draf yang tersimpan tidak berubah.", importInvalid:"Gunakan berkas JSON draf Creator Studio yang valid, maksimal 128 KB.", importReady:"Draf sudah dimuat ke formulir. Periksa, lalu pilih Simpan draf impor.", importSave:"Simpan draf impor",
     providerTitle:"Alat vidIQ opsional", providerLabel:"Koneksi vidIQ opsional", providerLocal:"Lokal (default)", providerInfo:"Cek akun dan kredit vidIQ. Pembuatan draf tetap lokal. Tidak ada unggahan atau publikasi.", providerCheck:"Cek koneksi dan kredit",
     providerState:{checking:"Memeriksa vidIQ…", missing_key:"Pasang API key vidIQ MCP di WSL. Jangan tempel di browser atau chat.", invalid_key:"Kunci ditolak vidIQ. Periksa atau ganti di WSL.", unavailable:"Koneksi vidIQ belum bisa diverifikasi. Periksa kunci atau coba lagi.", busy:"Pemeriksaan lain sedang berjalan.", connected:"vidIQ terhubung. Sisa kredit: ", unlimited:"Tak terbatas"},
-    chapterLabel: "Bab pendamping", standalone: "Video tanpa bab", chapter01: "AS Level 9702 · Topik 01: Besaran Fisika", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
+    chapterLabel: "Link buku di deskripsi video (opsional)", standalone: "Tanpa link buku", chapterHint:"Menambahkan link ke deskripsi YouTube. Untuk memakai isi bukunya, baca file atau tautan di atas.", chapter01: "AS Level 9702 · Topik 01: Besaran Fisika", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
     handoff: "Satu brief → Ide → Kemasan → Outline → Catatan produksi → Tinjauan",
     depth: "Kedalaman belajar", basic: "Dasar · Mengingat dan memahami", intermediate: "Menengah · Menerapkan dan menganalisis", advanced: "Lanjut · Mengevaluasi dan mencipta",
     duration: "Durasi rencana (bukan durasi render)", fiveMinutes: "5 menit · Ringkas", tenMinutes: "10 menit · Konsep mendalam", fifteenMinutes: "15 menit · Praktikum atau soal bertahap",
     angle: "Cara membuka", prediction: "Minta prediksi", demonstration: "Tampilkan demonstrasi", misconception: "Bahas miskonsepsi",
-    audience: "Audiens (opsional)", objective: "Tujuan belajar (otomatis atau edit)", bloom: "Proses kognitif Bloom", command: "Kata kerja soal / panduan belajar", hasDraft: "Draf sudah dibuat", openExisting: "Buka draf yang ada", duplicate: "Kombinasi ini sudah punya draf. Buka draf yang ada.", scriptFields: "Edit teks narasi", scriptIntro: "Pembuka / tujuan belajar", scriptMain: "Isi", scriptClose: "Penutup", scriptNote: "Draf awal yang bisa diedit. Lengkapi catatan dalam kurung dan cek ketepatan konsep sebelum merekam.", pendingDraft: "Draf narasi belum dibuat", worksheet: "Lembar soal", answers: "Kunci jawaban terpisah", officialSource: "Buka sumber resmi", syllabusMap: "Unduh peta silabus", depthGuide: "Unduh panduan kedalaman", references: "Referensi", guided: "Lembar soal terpandu: gunakan contoh pelajaran. Kunci berisi kriteria untuk jawaban terbuka.", focusItem: "Soal fokus", worksheetFields: "Edit lembar soal dan kunci jawaban", scenario: "Skenario", worksheetQuestions: "Soal (tiga baris)", worksheetAnswers: "Jawaban (tiga baris)", worksheetEditNote: "Kosongkan untuk memakai teks otomatis. Jika mengganti satu soal atau jawaban, isi tiga soal dan tiga jawaban pasangannya.", worksheetInvalid: "Isi tiga soal dan tiga jawaban pasangannya, atau kosongkan keduanya.", export: "Unduh Markdown",
+    audience: "Audiens (opsional)", objective: "Tujuan belajar utama (bisa diedit)", bloom: "Proses kognitif Bloom", command: "Kata kerja soal / panduan belajar", hasDraft: "Draf sudah dibuat", openExisting: "Buka draf yang ada", duplicate: "Kombinasi ini sudah punya draf. Buka draf yang ada.", scriptFields: "Edit teks narasi", scriptIntro: "Pembuka / tujuan belajar", scriptMain: "Isi", scriptClose: "Penutup", scriptNote: "Draf awal yang bisa diedit. Lengkapi catatan dalam kurung dan cek ketepatan konsep sebelum merekam.", pendingDraft: "Draf narasi belum dibuat", worksheet: "Lembar soal", answers: "Kunci jawaban terpisah", officialSource: "Buka sumber resmi", syllabusMap: "Unduh peta silabus", depthGuide: "Unduh panduan kedalaman", references: "Referensi", guided: "Lembar soal terpandu: gunakan contoh pelajaran. Kunci berisi kriteria untuk jawaban terbuka.", focusItem: "Soal fokus", worksheetFields: "Edit lembar soal dan kunci jawaban", scenario: "Skenario", worksheetQuestions: "Soal (tiga baris)", worksheetAnswers: "Jawaban (tiga baris)", worksheetEditNote: "Kosongkan untuk memakai teks otomatis. Jika mengganti satu soal atau jawaban, isi tiga soal dan tiga jawaban pasangannya.", worksheetInvalid: "Isi tiga soal dan tiga jawaban pasangannya, atau kosongkan keduanya.", export: "Unduh Markdown",
     stages: {brief: "Brief", idea: "Ide", packaging: "Kemasan", outline: "Outline", production: "Catatan produksi", review: "Perlu tinjauan manusia"},
     demo: "Demo lokal", eyebrow: "CREATOR LAB · RUANG KERJA 01", hero: "Buat materi fisika",
     intro: "Pilih materi, buat video, lalu tinjau bersama lembar soalnya.",
     startLabel: "01 · BRIEF", createTitle: "1 · Topik dan sumber", topicLabel: "Topik fisika", placeholder: "Contoh: Mengapa bandul bisa mengukur waktu?",
     languageLabel: "Bahasa konten", run: "2 · Buat video", boundary: "Render lokal. Tidak ada yang dikirim ke YouTube sampai Bro meninjau dan menyetujui unggahan.",
     outLabel: "02 · HASIL", plansTitle: "Hasil dan draf", refresh: "Muat ulang", footer: "Creator Lab · Physics Ecosystem", private: "Draf disimpan di ruang kerja ini.",
-    loading: "Memuat rencana…", empty: "Belum ada rencana. Masukkan topik untuk membuat draf pertama.", readError: "Rencana tidak dapat dimuat. Coba Muat ulang.",
+    loading: "Memuat rencana…", empty: "Pratinjau video dan lembar soal muncul di sini. Mulai dengan memilih topik.", readError: "Rencana tidak dapat dimuat. Coba Muat ulang.",
     saving: "Membuat rencana…", saved: "Rencana dibuat.", writeError: "Rencana tidak dapat dibuat. Periksa topik dan coba lagi.", required: "Masukkan topik fisika.", noData: "Belum ada rincian draf.",
     edit: "Edit draf", delete: "Hapus", cancelEdit: "Batal edit", update: "Simpan perubahan", updated: "Draf diperbarui.", deleted: "Draf dihapus.", confirmDelete: "Hapus draf ini? Tindakan ini tidak bisa dibatalkan.", deleteError: "Draf tidak dapat dihapus.",
     ready: "Siap", draft: "Draf", completed: "Selesai", pending: "Menunggu",
@@ -79,6 +79,21 @@ const fallbackVerbs = {
 };
 let syllabusProfiles = {}, syllabusSections = new Map(), existingDraft = null;
 let searchable = [], goalCache = new Map(), goalFetches = new Set(), displayedGoals = null;
+let supportingGoals = [], goalTimer;
+function selectCatalogue(entry,custom="") {
+  const sib=$("syllabus-section"), next=entry?.section.id || "";
+  const topic=entry?.section.title || custom;
+  if(sib.value!==next || $("topic").value!==topic){supportingGoals=[];$("objective").value="";}
+  sib.value=next;
+  if(entry)$("language").value=entry.syllabus.language;
+  $("topic").value=topic;
+  $("topic").setCustomValidity("");
+  $("catalogue-search").value="";
+  $("catalogue-results").replaceChildren();
+  refreshLearning();
+  $("submit-plan").focus({preventScroll:true});
+}
+
 const searchKey = value => String(value??"").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 function searchCatalogue() {
@@ -91,40 +106,45 @@ function searchCatalogue() {
     const rank=x=>x.titleKey.startsWith(query)?0:x.titleKey.includes(query)?1:2;
     return rank(a)-rank(b);
   });
-  if(!found.length){out.replaceChildren(node("p",dictionary().catalogueNoResults,"quiet"));return;}
+
   const list=node("ul",undefined,"catalogue-suggestions");
   const count=node("p",dictionary().catalogueResults+": "+Math.min(found.length,15)+" / "+found.length,"quiet");
   for(const entry of found.slice(0,15)){
     const row=node("li");
     const action=node("button",entry.section.title,"subtle");action.type="button";
     action.append(node("small",entry.syllabus.title+" · "+entry.topic.title+(entry.section.practical_task?" · "+dictionary().cataloguePractical:"")));
-    action.addEventListener("click",()=>{
-      $("syllabus-section").value=entry.section.id;
-      $("language").value=entry.syllabus.language;
-      $("topic").value=entry.section.title;
-      $("topic").setCustomValidity("");
-      $("catalogue-search").value="";
-      out.replaceChildren();
-      refreshLearning();
-      $("topic").focus();
-    });
+    action.addEventListener("click",()=>selectCatalogue(entry));
     row.append(action);list.append(row);
   }
-  out.replaceChildren(count,list);
+  const title=$("catalogue-search").value.trim();
+  if (!found.length) count.textContent=dictionary().catalogueNoResults;
+  const nodes=[count,list];
+  if ([...title].length>=3 && [...title].length<=160) {
+    const custom=node("button",dictionary().customTopic+": "+title,"subtle");
+    custom.type="button";custom.addEventListener("click",()=>selectCatalogue(null,title));
+    nodes.push(custom);
+  }
+  out.replaceChildren(...nodes);
 }
 const choicesFor=()=>[$("depth").value,$("bloom").value,$("command").value];
 const variantKey=x=>JSON.stringify([x.depth,x.bloom,x.command]);
 function renderGoal(){
   const id=$("syllabus-section").value,lang=$("language").value,el=$("goal-preview");
+  const topic=$("topic").value.trim();
   const panel=$("goal-options-panel");
-  const code=id+"|"+lang;
+  const code=(id||("standalone:"+topic))+"|"+lang;
   const data=goalCache.get(code);
   displayedGoals=null;
   const matched=searchable.find(x=>x.section.id===id);
-  $("catalogue-selection").hidden=!matched;
+  const chosen=[...topic].length>=3 || !!matched;
+  $("catalogue-selection").hidden=!chosen;
+  $("video-title-options").hidden=!chosen;
+  $("main-goal-box").hidden=!chosen;
   $("catalogue-current").textContent=matched
-    ? dictionary().pickedSection+": "+matched.syllabus.title+" · "+matched.section.title : "";
-  if(!id){
+    ? dictionary().pickedSection+": "+matched.syllabus.title+" · "+matched.section.title
+    : chosen ? dictionary().chosenTopic+": "+topic : "";
+  $("bloom-support").hidden=true;
+  if(!chosen){
     panel.hidden=true;
     el.textContent="";
     return;
@@ -134,9 +154,11 @@ function renderGoal(){
     el.textContent=dictionary().waitingGoal;
     if(!goalFetches.has(code)){
       goalFetches.add(code);
-      api("/api/goal-options/"+encodeURIComponent(id)+"?language="+encodeURIComponent(lang))
+      if(goalCache.size>=80)goalCache.delete(goalCache.keys().next().value);
+      api("/api/goal-options/"+encodeURIComponent(id||"standalone")+"?language="+encodeURIComponent(lang)
+        +(id?"":"&topic="+encodeURIComponent(topic)))
         .then(data=>{goalCache.set(code,data);renderGoal();})
-        .catch(()=>{if(code===$("syllabus-section").value+"|"+$("language").value){el.textContent="";}})
+        .catch(()=>{el.textContent="";})
         .finally(()=>goalFetches.delete(code));
     }
     return;
@@ -145,6 +167,7 @@ function renderGoal(){
   const selected=data.variants.find(x=>variantKey(x)===current);
   if(!selected){panel.hidden=true;el.textContent="";return;}
   displayedGoals={data,selected};
+  renderSupporting();
   panel.hidden=false;
   el.textContent=dictionary().draftGoal+": "+selected.goal;
   $("goal-case").textContent=data.case || "";
@@ -163,6 +186,44 @@ function renderGoal(){
   } catch {}
 }
 
+function renderSupporting(){
+  const box=$("bloom-support");
+  const area=$("bloom-support-options");
+  if(!displayedGoals){box.hidden=true;return;}
+  const rows=displayedGoals.data.variants.filter(x=>x.bloom!==displayedGoals.selected.bloom);
+  supportingGoals=supportingGoals.filter(p=>rows.some(x=>variantKey(x)===variantKey(p)));
+  const groups=new Map();
+  for(const row of rows){if(!groups.has(row.bloom))groups.set(row.bloom,[]);groups.get(row.bloom).push(row);}
+  box.hidden=false;
+  area.replaceChildren();
+  for(const [bloom,opts] of groups){
+    const selected=supportingGoals.find(x=>x.bloom===bloom);
+    const entry=node("div",undefined,"bloom-support-choice");
+    const tick=node("input");tick.type="checkbox";tick.checked=!!selected;tick.disabled=!selected&&supportingGoals.length>=2;
+    const label=node("label");label.append(tick,node("span",opts[0].bloom_label));entry.append(label);
+    const params=x=>({depth:x.depth,bloom:x.bloom,command:x.command});
+    tick.addEventListener("change",()=>{
+      supportingGoals=supportingGoals.filter(x=>x.bloom!==bloom);
+      if(tick.checked&&supportingGoals.length<2)supportingGoals.push(params(opts[0]));
+      renderSupporting();
+      // Return keyboard focus after redrawing the control group.
+      area.querySelector('[data-bloom="'+bloom+'"] input')?.focus();
+    });
+    entry.dataset.bloom=bloom;
+    if(selected){
+      const select=node("select");select.setAttribute("aria-label",opts[0].bloom_label+" "+dictionary().command);
+      setOptions(select,opts.map(x=>[variantKey(x),x.command]),variantKey(selected));
+      const actual=opts.find(x=>variantKey(x)===variantKey(selected));
+      const note=node("p",actual?.goal || "","quiet");
+      select.addEventListener("change",()=>{
+        const value=opts.find(x=>variantKey(x)===select.value);
+        if(value){supportingGoals=supportingGoals.map(x=>x.bloom===bloom?params(value):x);note.textContent=value.goal;}
+      });
+      entry.append(select,note);
+    }
+    area.append(entry);
+  }
+}
 function setOptions(element, entries, selected) {
   element.replaceChildren(...entries.map(([value,label]) => {
     const option = node("option",label); option.value = value; return option;
@@ -208,6 +269,7 @@ document.addEventListener("syllabus-narration-data", ({detail}) => {
       [syllabus.id,syllabus.title,topic.title,section.title,section.id,section.practical_task,section.practical_evidence].join(" "))
   }))));
   searchCatalogue();
+  $("example-topic").disabled = !searchable.some(x=>x.section.id==="cam-0625-26-28-02-1");
   const brief = plans.find(p=>p.id===editingId)?.plan?.brief;
   refreshLearning(brief?.bloom,brief?.command);
 });
@@ -273,7 +335,7 @@ function editMode(plan, importing = false) {
   $("source-note").value = brief?.source_note ?? "";
   sourceLabel = brief?.source_label ?? "";
   $("source-file").value = ""; $("source-link").value = ""; $("source-feedback").textContent = "";
-  $("source-tools").open = !!brief?.source_note;
+  $("source-tools").open = !!(brief?.source_note || brief?.chapter_id);
   const draft = plan?.plan?.narration_draft;
   $("script-intro").value = brief?.narration?.introduction ?? "";
   $("script-main").value = brief?.narration?.main ?? "";
@@ -291,10 +353,13 @@ function editMode(plan, importing = false) {
   $("worksheet-scenario").placeholder = plan?.plan?.worksheet?.scenario ?? "";
   $("worksheet-questions").placeholder = (plan?.plan?.worksheet?.questions ?? []).join("\n");
   $("worksheet-answers").placeholder = (plan?.plan?.worksheet?.answer_key ?? []).join("\n");
+  supportingGoals=Array.isArray(brief?.supporting_goals)?brief.supporting_goals:[];
+  $("bloom-support").open=supportingGoals.length>0;
+  $("video-title-options").open=false;
   refreshLearning(brief?.bloom || "",brief?.command || "");
   $("cancel-edit").hidden = editingId === null && !isImport;
   $("submit-plan").querySelector("[data-label]").textContent = dictionary()[isImport ? "importSave" : "run"];
-  if (plan) $("topic").focus();
+  if (plan) $("submit-plan").focus({preventScroll:true});
 }
 
 async function deletePlan(plan) {
@@ -356,6 +421,10 @@ function exportWorksheet(plan, answers) {
     plain(ws.scenario),"",
     ...(ws.practical_success_criteria ? [plain(ws.practical_success_criteria),""] : []),
     ...(answers ? ws.answer_key : ws.questions).flatMap((line,i)=>[(i+1)+". "+plain(line),""]),
+    ...(ws.supporting_tasks?.length ? [
+      "## " + dictionary()[answers ? "supportingCriteria" : "supportingTasks"], "",
+      ...ws.supporting_tasks.map((item,i)=> (i+1)+". "+plain(answers?item.teacher_criteria:item.goal)), ""
+    ] : []),
     ...referenceMarkdown(plan.plan),
   ];
   saveMarkdown((answers?"answer-key-":"worksheet-")+Number(plan.id)+".md",lines.join("\n"));
@@ -500,6 +569,10 @@ function renderPlans(openId) {
         node("p",data.worksheet.focus+" · "+dictionary().focusItem+": "+data.worksheet.focus_item), renderValue(data.worksheet.questions), referenceRow(data));
       const key = node("details");
       key.append(node("summary",dictionary().answers), renderValue(data.worksheet.answer_key), referenceRow(data));
+      if (data.worksheet.supporting_tasks?.length) {
+        worksheet.append(node("h3",dictionary().supportingTasks),renderValue(data.worksheet.supporting_tasks.map(t=>t.goal)));
+        key.append(node("h3",dictionary().supportingCriteria),renderValue(data.worksheet.supporting_tasks.map(t=>t.teacher_criteria)));
+      }
       content.append(worksheet,key);
     }
     details.append(summary, content);
@@ -588,12 +661,18 @@ $("import-file").addEventListener("change",async event=>{
 $("cancel-edit").addEventListener("click", () => { if (!busy) editMode(null); });
 $("refresh-plans").addEventListener("click", () => { if (!busy) void refresh(); });
 $("catalogue-filter").addEventListener("change",searchCatalogue);
+$("example-topic").addEventListener("click",()=>{
+  const example=searchable.find(x=>x.section.id==="cam-0625-26-28-02-1");
+  if(example)selectCatalogue(example);
+});
 $("catalogue-clear").addEventListener("click",()=>{
   $("syllabus-section").value="";
+  $("topic").value="";
+  $("objective").value="";
+  supportingGoals=[];
   refreshLearning();
   $("catalogue-search").focus();
 });
-$("catalogue-search").addEventListener("input",searchCatalogue);
 $("goal-variant").addEventListener("change",()=>{
   const variant=displayedGoals?.data.variants.find(x=>variantKey(x)===$("goal-variant").value);
   if(variant) $("goal-variant-text").textContent=variant.goal;
@@ -611,7 +690,11 @@ $("apply-goal-variant").addEventListener("click",()=>{
   $("objective").value=v.goal;
   status("appliedGoal");
 });
-$("topic").addEventListener("input", event => { event.target.setCustomValidity(""); refreshNarrationStatus(); });
+$("topic").addEventListener("input", event => {
+  event.target.setCustomValidity("");
+  clearTimeout(goalTimer);
+  goalTimer=setTimeout(refreshNarrationStatus,250);
+});
 for (const id of ["depth","language","syllabus-section"]) $(id).addEventListener("change",()=>refreshLearning());
 for (const id of ["bloom","command"]) $(id).addEventListener("change",refreshNarrationStatus);
 $("open-existing").addEventListener("click", () => {
@@ -629,7 +712,8 @@ $("plan-form").addEventListener("submit", async event => {
   const topic = input.value.trim();
   if ([...topic].length < 3) {
     input.setCustomValidity(dictionary().required);
-    input.reportValidity();
+    $("catalogue-search").focus();
+    status("required","error");
     return;
   }
   const lines = id => $(id).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
@@ -652,7 +736,7 @@ $("plan-form").addEventListener("submit", async event => {
         duration_seconds: Number($("duration").value), angle: $("angle").value,
         audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value, syllabus_section_id: $("syllabus-section").value, depth: $("depth").value,
         bloom: $("bloom").value, command: $("command").value,
-        source_note: $("source-note").value, source_label: sourceLabel,
+        source_note: $("source-note").value, source_label: sourceLabel, supporting_goals:supportingGoals,
         worksheet: {scenario:$("worksheet-scenario").value, questions, answers},
         narration: {introduction:$("script-intro").value, main:$("script-main").value, closing:$("script-close").value},
       }}),

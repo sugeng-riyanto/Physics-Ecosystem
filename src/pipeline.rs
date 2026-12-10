@@ -23,6 +23,7 @@ pub struct Brief {
     pub depth: String,
     pub bloom: String,
     pub command: String,
+    pub supporting_goals: Vec<goals::SupportingGoal>,
     pub narration: narration::Script,
     pub worksheet: worksheet::Edits,
 }
@@ -40,6 +41,7 @@ impl Default for Brief {
             depth: "intermediate".into(),
             bloom: String::new(),
             command: String::new(),
+            supporting_goals: Vec::new(),
             narration: narration::Script::default(),
             worksheet: worksheet::Edits::default(),
         }
@@ -398,6 +400,30 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
             plan["worksheet"]["scenario"] = json!(excerpt);
         }
     }
+    if !brief.supporting_goals.is_empty() {
+        let mut additional = brief.supporting_goals.clone();
+        let rank = |name: &str| {
+            goals::BLOOM_ORDER
+                .iter()
+                .position(|b| *b == name)
+                .unwrap_or(6)
+        };
+        additional.sort_by_key(|g| rank(&g.bloom));
+        let additional=additional.iter().map(|g| {
+            let task=goals::goal(reference.as_ref(),topic,&g.command,&g.bloom,language);
+            let criteria=learning::build(reference.as_ref(),&g.depth,language)["evidence"].clone();
+            json!({"depth":g.depth,"bloom":g.bloom,"command":g.command,"goal":task,"teacher_criteria":criteria})
+        }).collect::<Vec<_>>();
+        let mut path=additional.iter().map(|g|json!({"bloom":g["bloom"],"role":if id{"Pendukung"}else{"Supporting"},"goal":g["goal"]})).collect::<Vec<_>>();
+        path.push(json!({"bloom":brief.bloom,"role":if id{"Utama"}else{"Primary"},"goal":goal}));
+        path.sort_by_key(|g| rank(g["bloom"].as_str().unwrap_or_default()));
+        plan["narration_draft"]["supporting_goals"] = json!(additional);
+        plan["narration_draft"]["bloom_path"] = json!(path);
+        plan["worksheet"]["supporting_tasks"] = json!(additional);
+        if let Some(outline) = plan["outline"].as_array_mut() {
+            outline[2]["supporting_tasks"] = json!(additional);
+        }
+    }
     let pack = quality::lesson_pack(&plan, &brief.audience, duration, id);
     if let Some(outline) = plan["outline"].as_array_mut() {
         outline[0]["shared_learning_goal"] = pack["learning_goal"].clone();
@@ -538,6 +564,7 @@ mod tests {
                 depth: "intermediate".into(),
                 bloom: String::new(),
                 command: String::new(),
+                supporting_goals: Vec::new(),
                 narration: narration::Script::default(),
                 worksheet: worksheet::Edits::default(),
             },

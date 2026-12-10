@@ -45,6 +45,8 @@ with tempfile.TemporaryDirectory(prefix="creator-video-smoke-") as temp:
         plan=data("/api/plans",{"topic":"Interpreting a velocity-time graph","language":"en","brief":{
             "syllabus_section_id":"ib-dp-phy-2025-01-1","duration_seconds":300,
             "objective":"Read acceleration from the gradient.",
+            "supporting_goals":[{"depth":"basic","bloom":"remember","command":"State"},
+                                {"depth":"intermediate","bloom":"analyze","command":"Analyse"}],
             "source_note":"A cart changes speed along a straight track.","source_label":"Test notes",
             "narration":{"introduction":"Let's read a velocity-time graph.",
                          "main":"The gradient shows the acceleration. The area gives displacement.",
@@ -69,7 +71,9 @@ with tempfile.TemporaryDirectory(prefix="creator-video-smoke-") as temp:
         with call(route+"/assets/thumbnail.jpg") as v:
             assert v.read(2)==b"\xff\xd8"
         with call(route+"/assets/captions.vtt") as v:
-            assert b"WEBVTT" in v.read(8)
+            cc=v.read()
+            assert cc.startswith(b"WEBVTT")
+            assert b"Start with this." in cc and b"Now take that one step further." in cc
         try:
             data(route+"/publish",{"version":status["version"],"privacy":"public","audience":"general","reviewed":True,"checks":["audio","visual","lesson","rights"]},opt)
             raise AssertionError("Must not publish without credentials in the isolated profile")

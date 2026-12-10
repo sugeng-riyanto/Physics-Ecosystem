@@ -136,8 +136,19 @@ def main():
         second = clean(sheet["scenario"]) + " " + second
     bridges = (["Sekarang, kita lihat buktinya.", "Coba gunakan ide itu pada soal ini.", "Mari cek alasannya."]
                if idn else ["Now let's look at the evidence.", "Try applying that idea to this question.", "Let's check the reasoning."])
+    order = ("remember", "understand", "apply", "analyze", "evaluate", "create")
+    primary = draft.get("bloom")
+    rank = order.index(primary) if primary in order else order.index("apply")
+    supporting = [(x.get("bloom"), clean(x.get("goal"))) for x in draft.get("supporting_goals", [])]
+    before = [goal for bloom, goal in supporting if goal and bloom in order and order.index(bloom) < rank]
+    after = [goal for bloom, goal in supporting if goal and bloom in order and order.index(bloom) > rank]
+    if before:
+        second = ("Mulai dari sini. " if idn else "Start with this. ") + " ".join(before) + " " + second
+    answer = descriptions[3]
+    if after:
+        answer += (" Sekarang perluas gagasannya. " if idn else " Now take that one step further. ") + " ".join(after)
     spoken = [clean(draft["introduction"]), bridges[0] + " " + second,
-              bridges[1] + " " + descriptions[2], bridges[2] + " " + descriptions[3], descriptions[4]]
+              bridges[1] + " " + descriptions[2], bridges[2] + " " + answer, descriptions[4]]
     spoken = [bounded(x, 4500) for x in spoken]
     part_seconds = []
     timeline = []

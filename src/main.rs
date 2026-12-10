@@ -214,6 +214,16 @@ fn validate(input: Input) -> Result<(String, String, Value), AppError> {
             return Err(AppError::Invalid);
         }
     }
+    let reference = syllabi::section(&brief.syllabus_section_id);
+    if !goals::supports_valid(
+        &brief.supporting_goals,
+        reference.as_ref(),
+        &brief.depth,
+        &brief.bloom,
+        &input.language,
+    ) {
+        return Err(AppError::Invalid);
+    }
     let plan = pipeline::run(&topic, &input.language, brief);
     Ok((topic, input.language, plan))
 }
@@ -395,11 +405,25 @@ fn asset(content_type: &'static str, body: &'static str) -> impl IntoResponse {
 #[derive(Deserialize)]
 struct GoalQuery {
     language: Option<String>,
+    topic: Option<String>,
 }
 async fn goal_options(
     Path(section): Path<String>,
     axum::extract::Query(q): axum::extract::Query<GoalQuery>,
 ) -> Result<Json<Value>, AppError> {
+    if section == "standalone" {
+        let language = q.language.as_deref().unwrap_or("en");
+        let topic = q.topic.as_deref().unwrap_or("").trim();
+        if !matches!(language, "en" | "id")
+            || !(3..=160).contains(&topic.chars().count())
+            || topic.chars().any(char::is_control)
+        {
+            return Err(AppError::Invalid);
+        }
+        return Ok(Json(
+            json!({"section":null,"language":language,"variants":goals::variants(None,topic,language),"objective_source":null}),
+        ));
+    }
     let r = syllabi::section(&section).ok_or(AppError::NotFound)?;
     let language = q
         .language
@@ -722,6 +746,64 @@ mod tests {
             call(&r, "POST", "/api/vidiq/balance", "").await.status(),
             403
         );
+    }
+    #[tokio::test]
+    async fn two_supporting_bloom_processes_preserve_the_primary_goal() {
+        let app = app(Store::default());
+        let mut body = json!({"topic":"Temperature and particles","language":"en","brief":{
+            "syllabus_section_id":"cam-0625-26-28-02-1","depth":"intermediate","bloom":"apply","command":"Calculate",
+            "supporting_goals":[{"depth":"intermediate","bloom":"analyze","command":"Deduce"},{"depth":"basic","bloom":"understand","command":"Describe"}]
+        }});
+        let response = call(&app, "POST", "/api/plans", &body.to_string()).await;
+        assert_eq!(response.status(), 201);
+        let p = data(response).await;
+        assert!(
+            p["plan"]["narration_draft"]["learning_goal"]
+                .as_str()
+                .unwrap()
+                .contains("Kelvin temperature")
+        );
+        assert_eq!(
+            p["plan"]["narration_draft"]["bloom_path"][0]["bloom"],
+            "understand"
+        );
+        assert_eq!(
+            p["plan"]["narration_draft"]["bloom_path"][1]["role"],
+            "Primary"
+        );
+        assert_eq!(
+            p["plan"]["narration_draft"]["bloom_path"][2]["bloom"],
+            "analyze"
+        );
+        assert_eq!(
+            p["plan"]["worksheet"]["supporting_tasks"]
+                .as_array()
+                .unwrap()
+                .len(),
+            2
+        );
+        assert_eq!(
+            p["plan"]["outline"][2]["supporting_tasks"],
+            p["plan"]["worksheet"]["supporting_tasks"]
+        );
+        body["brief"]["supporting_goals"][0]["bloom"] = json!("apply");
+        assert_eq!(
+            call(&app, "POST", "/api/plans", &body.to_string())
+                .await
+                .status(),
+            400
+        );
+        let r = data(
+            call(
+                &app,
+                "GET",
+                "/api/goal-options/standalone?language=en&topic=A%20moving%20cart",
+                "",
+            )
+            .await,
+        )
+        .await;
+        assert_eq!(r["variants"].as_array().unwrap().len(), 12);
     }
     #[tokio::test]
     async fn dashboard_and_crud() {

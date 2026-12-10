@@ -333,22 +333,67 @@ pub fn build_tasks(
     }
 }
 
-pub fn options(reference: &Value, language: &str) -> Value {
+pub const BLOOM_ORDER: [&str; 6] = [
+    "remember",
+    "understand",
+    "apply",
+    "analyze",
+    "evaluate",
+    "create",
+];
+#[derive(Clone, Debug, serde::Serialize, Deserialize)]
+pub struct SupportingGoal {
+    pub depth: String,
+    pub bloom: String,
+    pub command: String,
+}
+pub fn variants(reference: Option<&Value>, topic: &str, language: &str) -> Vec<Value> {
     let mut variants = Vec::new();
-    let topic = reference["section"].as_str().unwrap_or_default();
     for depth in ["basic", "intermediate", "advanced"] {
-        let design = crate::learning::build(Some(reference), depth, language);
+        let design = crate::learning::build(reference, depth, language);
         if let Some(verbs) = design["commands"].as_array() {
             for (bloom, label) in crate::narration::processes(depth, language == "id") {
                 for cmd in verbs.iter().filter_map(Value::as_str) {
-                    variants.push(json!({
-                        "depth":depth,"bloom":bloom,"bloom_label":label,"command":cmd,
-                        "goal":goal(Some(reference),topic,cmd,bloom,language)
-                    }));
+                    variants.push(
+                        json!({"depth":depth,"bloom":bloom,"bloom_label":label,"command":cmd,
+                    "goal":goal(reference,topic,cmd,bloom,language)}),
+                    );
                 }
             }
         }
     }
+    variants
+}
+pub fn supports_valid(
+    chosen: &[SupportingGoal],
+    reference: Option<&Value>,
+    depth: &str,
+    primary: &str,
+    language: &str,
+) -> bool {
+    if chosen.len() > 2 {
+        return false;
+    }
+    let primary = if primary.is_empty() {
+        crate::narration::processes(depth, language == "id")[0].0
+    } else {
+        primary
+    };
+    let mut seen = std::collections::HashSet::from([primary]);
+    let options = variants(reference, "Topic", language);
+    chosen.iter().all(|g| {
+        seen.insert(g.bloom.as_str())
+            && options.iter().any(|v| {
+                v["depth"] == g.depth && v["bloom"] == g.bloom && v["command"] == g.command
+            })
+    })
+}
+pub fn options(reference: &Value, language: &str) -> Value {
+    let variants = variants(
+        Some(reference),
+        reference["section"].as_str().unwrap_or_default(),
+        language,
+    );
     let key = reference["section_id"].as_str().unwrap_or_default();
     let anchor = if key == "cam-0625-26-28-02-1" {
         Some("https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=19")
