@@ -4,6 +4,10 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 **Status:** prototipe lokal. Empat tahap saat ini berbasis aturan, bukan agen LLM atau analitik YouTube. Tidak mengambil statistik sungguhan, tidak membuat video, dan tidak bisa memublikasikan apa pun.
 
+## Referensi kurikulum
+
+[Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) mencatat sumber Cambridge, Kurikulum Indonesia, dan IB untuk pemetaan buku dan video pendamping.
+
 ## Jalankan di laptop
 
 Butuh Rust (lihat `rust-toolchain.toml`) dan compiler C untuk dependensi native. Node.js 24 + npm diperlukan hanya saat membangun ulang CSS. CSS hasil kompilasi sudah disertakan, jadi dashboard tidak bergantung pada CDN.
