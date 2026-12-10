@@ -66,6 +66,7 @@ with tempfile.TemporaryDirectory(prefix="creator-video-smoke-") as temp:
         assert status["checklist_generated"] and status["verified"] and status["metadata"]["duration_seconds"]>5
         assert status["metadata"]["parts"]==["Introduction","Main","Closing"]
         assert status["metadata"]["title"] and status["metadata"]["description"]
+        assert "in 5 Minutes" not in status["metadata"]["title"]
         with call(route+"/assets/preview.mp4",None,{"Range":"bytes=0-23"}) as v:
             assert v.status==206 and b"ftyp" in v.read()
         with call(route+"/assets/thumbnail.jpg") as v:

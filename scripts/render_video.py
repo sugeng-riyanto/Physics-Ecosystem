@@ -220,7 +220,10 @@ def main():
         str(plan.get("references",{}).get("official") or ""),
         str(plan.get("book_chapter",{}).get("reading_url") or ""),
     ]), 4700)
-    title=bounded(clean(plan["packaging"]["title"]), 100).replace("<","").replace(">","").strip()
+    title = clean(plan["packaging"]["title"])
+    # Planning presets are not promises about the resulting spoken duration.
+    title = re.sub(r" (?:in|dalam) [0-9]+ (?:minutes?|menit)$", "", title, flags=re.IGNORECASE)
+    title=bounded(title,100).replace("<","").replace(">","").strip()
     description=description.replace("<","").replace(">","")
     tags=["Physics Ecosystem","Physics",("Fisika" if idn else "Physics lesson"),bounded(topic,75)]
     meta={"title":title or bounded(topic,95).replace("<","").replace(">",""),"description":description,"tags":tags,
