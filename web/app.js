@@ -7,12 +7,12 @@ const copy = {
     depth: "Learning depth", basic: "Basic · Remember and understand", intermediate: "Intermediate · Apply and analyse", advanced: "Advanced · Evaluate and create",
     duration: "Target duration", fiveMinutes: "5 minutes · Quick concept", tenMinutes: "10 minutes · Deep concept", fifteenMinutes: "15 minutes · Practical or multi-step",
     angle: "Opening approach", prediction: "Ask for a prediction", demonstration: "Show a demonstration", misconception: "Challenge a misconception",
-    audience: "Audience (optional)", objective: "Learning goal (optional)", export: "Export Markdown",
+    audience: "Audience (optional)", objective: "Learning Goal (auto or edit)", bloom: "Bloom process", command: "Syllabus command word / teaching prompt", hasDraft: "Draft already generated", openExisting: "Open existing draft", duplicate: "This combination already has a draft. Open it rather than creating another.", scriptFields: "Edit narration text", scriptIntro: "Introduction / learning objective", scriptMain: "Main", scriptClose: "Closing", scriptNote: "Editable starter draft. Replace bracketed notes and verify the science before recording.", pendingDraft: "Narration draft not yet generated", worksheet: "Worksheet", answers: "Separate answer key", officialSource: "Open official source", syllabusMap: "Download syllabus map", depthGuide: "Download learning-depth guide", references: "References", guided: "Guided worksheet: use a lesson example. The key gives criteria for open answers.", focusItem: "Focus question", worksheetFields: "Edit worksheet and answer key", scenario: "Scenario", worksheetQuestions: "Questions (three lines)", worksheetAnswers: "Answers (three lines)", worksheetEditNote: "Leave everything blank to keep generated text. To replace a question or answer, provide three questions and three corresponding answers.", worksheetInvalid: "Enter three questions and three matching answers, or leave both fields blank.", export: "Export Markdown",
     stages: {brief: "Brief", idea: "Ideas", packaging: "Packaging", outline: "Outline", production: "Production notes", review: "Human review required"},
     demo: "Local demo", eyebrow: "CREATOR LAB · WORKSPACE 01", hero: "From lesson to video.",
     intro: "Turn a physics topic into ideas, packaging, a shot outline, and a review checklist in one pass.",
     startLabel: "01 · BRIEF", createTitle: "New content plan", topicLabel: "Physics topic", placeholder: "e.g. Why does a pendulum keep time?",
-    languageLabel: "Content language", run: "Generate plan", boundary: "Rule-based drafts only. No live channel data, paid calls, uploads, or publishing.",
+    languageLabel: "Content language", run: "Generate narration draft", boundary: "Rule-based drafts only. No live channel data, paid calls, uploads, or publishing.",
     outLabel: "02 · OUTPUT", plansTitle: "Saved plans", refresh: "Refresh", footer: "Creator Lab · Physics Ecosystem", private: "Drafts stay in this workspace.",
     loading: "Loading plans…", empty: "No plans yet. Enter a topic to create the first draft.", readError: "Could not load plans. Try Refresh.",
     saving: "Generating your plan…", saved: "Plan created.", writeError: "Could not create a plan. Check the topic and try again.", required: "Enter a physics topic.", noData: "No draft details yet.",
@@ -25,12 +25,12 @@ const copy = {
     depth: "Kedalaman belajar", basic: "Dasar · Mengingat dan memahami", intermediate: "Menengah · Menerapkan dan menganalisis", advanced: "Lanjut · Mengevaluasi dan mencipta",
     duration: "Target durasi", fiveMinutes: "5 menit · Ringkas", tenMinutes: "10 menit · Konsep mendalam", fifteenMinutes: "15 menit · Praktikum atau soal bertahap",
     angle: "Cara membuka", prediction: "Minta prediksi", demonstration: "Tampilkan demonstrasi", misconception: "Bahas miskonsepsi",
-    audience: "Audiens (opsional)", objective: "Tujuan belajar (opsional)", export: "Unduh Markdown",
+    audience: "Audiens (opsional)", objective: "Tujuan belajar (otomatis atau edit)", bloom: "Proses kognitif Bloom", command: "Kata kerja soal / panduan belajar", hasDraft: "Draf sudah dibuat", openExisting: "Buka draf yang ada", duplicate: "Kombinasi ini sudah punya draf. Buka draf yang ada.", scriptFields: "Edit teks narasi", scriptIntro: "Pembuka / tujuan belajar", scriptMain: "Isi", scriptClose: "Penutup", scriptNote: "Draf awal yang bisa diedit. Lengkapi catatan dalam kurung dan cek ketepatan konsep sebelum merekam.", pendingDraft: "Draf narasi belum dibuat", worksheet: "Lembar soal", answers: "Kunci jawaban terpisah", officialSource: "Buka sumber resmi", syllabusMap: "Unduh peta silabus", depthGuide: "Unduh panduan kedalaman", references: "Referensi", guided: "Lembar soal terpandu: gunakan contoh pelajaran. Kunci berisi kriteria untuk jawaban terbuka.", focusItem: "Soal fokus", worksheetFields: "Edit lembar soal dan kunci jawaban", scenario: "Skenario", worksheetQuestions: "Soal (tiga baris)", worksheetAnswers: "Jawaban (tiga baris)", worksheetEditNote: "Kosongkan untuk memakai teks otomatis. Jika mengganti satu soal atau jawaban, isi tiga soal dan tiga jawaban pasangannya.", worksheetInvalid: "Isi tiga soal dan tiga jawaban pasangannya, atau kosongkan keduanya.", export: "Unduh Markdown",
     stages: {brief: "Brief", idea: "Ide", packaging: "Kemasan", outline: "Outline", production: "Catatan produksi", review: "Perlu tinjauan manusia"},
     demo: "Demo lokal", eyebrow: "CREATOR LAB · RUANG KERJA 01", hero: "Dari materi ke video.",
     intro: "Ubah topik fisika menjadi ide konten, kemasan video, rancangan adegan, dan daftar periksa dalam satu langkah.",
     startLabel: "01 · BRIEF", createTitle: "Rencana konten baru", topicLabel: "Topik fisika", placeholder: "Contoh: Mengapa bandul bisa mengukur waktu?",
-    languageLabel: "Bahasa konten", run: "Buat rencana", boundary: "Draf berbasis aturan. Tanpa data kanal langsung, panggilan berbayar, unggahan, atau publikasi.",
+    languageLabel: "Bahasa konten", run: "Buat draf narasi", boundary: "Draf berbasis aturan. Tanpa data kanal langsung, panggilan berbayar, unggahan, atau publikasi.",
     outLabel: "02 · HASIL", plansTitle: "Rencana tersimpan", refresh: "Muat ulang", footer: "Creator Lab · Physics Ecosystem", private: "Draf disimpan di ruang kerja ini.",
     loading: "Memuat rencana…", empty: "Belum ada rencana. Masukkan topik untuk membuat draf pertama.", readError: "Rencana tidak dapat dimuat. Coba Muat ulang.",
     saving: "Membuat rencana…", saved: "Rencana dibuat.", writeError: "Rencana tidak dapat dibuat. Periksa topik dan coba lagi.", required: "Masukkan topik fisika.", noData: "Belum ada rincian draf.",
@@ -39,12 +39,65 @@ const copy = {
   },
 };
 const keyLabels = {
-  en: { ideas: "Ideas", packaging: "Packaging", learning_design: "Learning design", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
-  id: { ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
+  en: { narration_draft: "YouTube narration draft", learning_goal: "Learning Goal", introduction: "Introduction", main: "Main", closing: "Closing", ideas: "Ideas", packaging: "Packaging", learning_design: "Learning design", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
+  id: { narration_draft: "Draf narasi YouTube", learning_goal: "Tujuan belajar", introduction: "Pembuka", main: "Isi", closing: "Penutup", ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
 };
 const $ = id => document.getElementById(id);
 let locale = "en", currentStatus = [], plans = [], fetchRevision = 0, busy = false, editingId = null;
 const dictionary = () => copy[locale];
+const bloomByDepth = {basic:["remember","understand"],intermediate:["apply","analyze"],advanced:["evaluate","create"]};
+const bloomNames = {
+  en: {remember:"Remember",understand:"Understand",apply:"Apply",analyze:"Analyze",evaluate:"Evaluate",create:"Create"},
+  id: {remember:"Mengingat",understand:"Memahami",apply:"Menerapkan",analyze:"Menganalisis",evaluate:"Mengevaluasi",create:"Mencipta"},
+};
+const fallbackVerbs = {
+  en:{basic:["Identify","Explain"],intermediate:["Apply","Analyse"],advanced:["Evaluate","Design"]},
+  id:{basic:["Identifikasi","Jelaskan"],intermediate:["Terapkan","Analisis"],advanced:["Evaluasi","Rancang"]},
+};
+let syllabusProfiles = {}, syllabusSections = new Map(), existingDraft = null;
+function setOptions(element, entries, selected) {
+  element.replaceChildren(...entries.map(([value,label]) => {
+    const option = node("option",label); option.value = value; return option;
+  }));
+  if (entries.some(([v]) => v === selected)) element.value = selected;
+}
+function refreshLearning(bloom = $("bloom").value, command = $("command").value) {
+  const depth = $("depth").value;
+  const lang = $("language").value;
+  const id = $("syllabus-section").value;
+  const profile = syllabusProfiles[syllabusSections.get(id)];
+  const verbs = (profile?.language === lang && profile.levels?.[depth]?.commands) || fallbackVerbs[lang][depth];
+  setOptions($("bloom"),bloomByDepth[depth].map(v=>[v,bloomNames[lang][v]]),bloom);
+  setOptions($("command"),verbs.map(v=>[v,v]),command);
+  refreshNarrationStatus();
+}
+function refreshNarrationStatus() {
+  const id = $("syllabus-section").value;
+  const lang = $("language").value;
+  const command = $("command").value;
+  const topic = $("topic").value.trim();
+  const identity = id || "topic:"+topic.replace(/\s+/g," ").toLowerCase();
+  const key = JSON.stringify([identity,$("depth").value,$("bloom").value,command,lang]);
+  existingDraft = topic || id ? plans.find(p=>String(p.id)!==String(editingId) && JSON.stringify(p.plan?.draft_key)===key) : null;
+  const currentHas = !!existingDraft || (editingId != null && plans.some(p=>String(p.id)===String(editingId) && JSON.stringify(p.plan?.draft_key)===key));
+  $("draft-indicator").hidden = !id && !topic;
+  $("brief-references").replaceChildren(referenceRow({references:{official:syllabusProfiles[syllabusSections.get(id)]?.source_url}}));
+  $("draft-exists").checked = currentHas;
+  $("draft-indicator").querySelector("[data-label]").textContent = dictionary()[currentHas ? "hasDraft" : "pendingDraft"];
+  $("open-existing").hidden = !existingDraft;
+  $("submit-plan").disabled = busy || !!existingDraft;
+  $("goal-preview").textContent = topic && command
+    ? (lang === "id" ? "Tujuan otomatis: " : "Automatic goal: ") + (lang === "id" ? command + " dalam konteks “"+topic+"”." : command + " in the context of “"+topic+"”.")
+    : "";
+  document.dispatchEvent(new CustomEvent("narration-drafts", {detail:plans.filter(p=>Array.isArray(p.plan?.draft_key)).map(p=>p.plan.draft_key[0])}));
+}
+document.addEventListener("syllabus-narration-data", ({detail}) => {
+  syllabusProfiles = detail.profiles;
+  syllabusSections = new Map(detail.syllabi.flatMap(s => s.topics.flatMap(t => t.sections.map(x=>[x.id,s.id]))));
+  const brief = plans.find(p=>p.id===editingId)?.plan?.brief;
+  refreshLearning(brief?.bloom,brief?.command);
+});
+
 
 function node(tag, value, className) {
   const el = document.createElement(tag);
@@ -102,6 +155,24 @@ function editMode(plan) {
   $("audience").value = brief?.audience ?? "";
   $("chapter").value = brief?.chapter_id ?? "";
   $("objective").value = brief?.objective ?? "";
+  const draft = plan?.plan?.narration_draft;
+  $("script-intro").value = brief?.narration?.introduction ?? "";
+  $("script-main").value = brief?.narration?.main ?? "";
+  $("script-close").value = brief?.narration?.closing ?? "";
+  for (const [id,key] of [["script-intro","introduction"],["script-main","main"],["script-close","closing"]]) {
+    $(id).placeholder = draft?.[key] ?? "";
+  }
+  $("script-edit").hidden = !plan;
+  $("script-edit").open = !!plan;
+  $("worksheet-edit").hidden = !plan;
+  $("worksheet-edit").open = false;
+  $("worksheet-scenario").value = brief?.worksheet?.scenario ?? "";
+  $("worksheet-questions").value = (brief?.worksheet?.questions ?? []).join("\n");
+  $("worksheet-answers").value = (brief?.worksheet?.answers ?? []).join("\n");
+  $("worksheet-scenario").placeholder = plan?.plan?.worksheet?.scenario ?? "";
+  $("worksheet-questions").placeholder = (plan?.plan?.worksheet?.questions ?? []).join("\n");
+  $("worksheet-answers").placeholder = (plan?.plan?.worksheet?.answer_key ?? []).join("\n");
+  refreshLearning(brief?.bloom || "",brief?.command || "");
   $("cancel-edit").hidden = editingId === null;
   $("submit-plan").querySelector("[data-label]").textContent = dictionary()[editingId === null ? "run" : "update"];
   if (plan) $("topic").focus();
@@ -125,9 +196,51 @@ async function deletePlan(plan) {
   }
 }
 
+function referenceItems(data) {
+  const items = [];
+  const official = data.references?.official || data.syllabus_reference?.source_url;
+  try {
+    const url = new URL(official);
+    if (url.protocol === "https:" && !url.username && !url.password) items.push([dictionary().officialSource,url.href]);
+  } catch { /* Standalone without official source. */ }
+  items.push([dictionary().syllabusMap,"/syllabus-map.md"],[dictionary().depthGuide,"/learning-depth.md"]);
+  return items;
+}
+function referenceRow(data) {
+  const nav = node("div",undefined,"chapter-links");
+  nav.append(node("strong",dictionary().references));
+  for (const [label,url] of referenceItems(data)) {
+    const a = node("a",label);
+    a.href = url;
+    if (url.startsWith("/")) a.download = url.slice(1);
+    else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    nav.append(a);
+  }
+  return nav;
+}
+const plain = value => String(value ?? "").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
+function referenceMarkdown(data) {
+  return [ "## "+dictionary().references, ...referenceItems(data).map(([label,url])=>"- ["+label+"]("+ new URL(url,location.origin).href +")"), "" ];
+}
+function saveMarkdown(file, body) {
+  const url = URL.createObjectURL(new Blob([body],{type:"text/markdown;charset=utf-8"}));
+  const a = node("a"); a.download = file; a.href = url; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportWorksheet(plan, answers) {
+  const ws = plan.plan.worksheet;
+  const lines = ["# "+dictionary()[answers ? "answers" : "worksheet"]+": "+plain(ws.topic),"",
+    prettyName("learning_goal")+": "+plain(ws.learning_goal), plain(ws.focus),
+    dictionary().focusItem+": "+ws.focus_item,"",
+    ...(ws.kind==="guided_worksheet" ? [dictionary().guided,""] : []),
+    plain(ws.scenario),"",
+    ...(answers ? ws.answer_key : ws.questions).flatMap((line,i)=>[(i+1)+". "+plain(line),""]),
+    ...referenceMarkdown(plan.plan),
+  ];
+  saveMarkdown((answers?"answer-key-":"worksheet-")+Number(plan.id)+".md",lines.join("\n"));
+}
 function exportPlan(plan) {
   const data = plan.plan;
-  const plain = value => String(value ?? "").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
   const pack = data.packaging ?? {};
   const out = [
     "# " + plain(pack.title || plan.topic),
@@ -141,6 +254,9 @@ function exportPlan(plan) {
     ...(data.learning_design ? ["## " + prettyName("learning_design"), "", plain(data.learning_design.label),
       (data.learning_design.commands ?? []).map(plain).join(", "), plain(data.learning_design.priority),
       plain(data.learning_design.practical), plain(data.learning_design.evidence), ""] : []),
+    ...(data.narration_draft ? ["## " + prettyName("narration_draft"), dictionary().scriptNote, "",
+      ...["learning_goal","introduction","main","closing"].flatMap(key=>["### "+prettyName(key),plain(data.narration_draft[key]),""])] : []),
+    ...referenceMarkdown(data),
     "## " + prettyName("outline"), "",
     ...(data.outline ?? []).map(beat => "- " + beat.start_seconds + "–" + beat.end_seconds + " s: " + (beat.part ? plain(beat.part) + " · " : "") + plain(beat.narration_beat) + " / " + plain(beat.shot)),
     "", "## " + prettyName("production"), "",
@@ -148,12 +264,7 @@ function exportPlan(plan) {
     "", "## " + prettyName("qa"), "",
     ...(data.qa?.checklist ?? []).map(x => "- [ ] " + plain(x.label)), "",
   ].join("\n");
-  const url = URL.createObjectURL(new Blob([out], {type: "text/markdown;charset=utf-8"}));
-  const download = node("a");
-  download.download = "creator-studio-" + Number(plan.id) + ".md";
-  download.href = url;
-  download.click();
-  setTimeout(() => URL.revokeObjectURL(url),1000);
+  saveMarkdown("creator-studio-" + Number(plan.id) + ".md",out);
 }
 
 function renderPlans(openId) {
@@ -185,7 +296,15 @@ function renderPlans(openId) {
     download.addEventListener("click", () => exportPlan(plan));
     actions.append(edit, download, remove);
     const data = plan.plan;
-    const sections = data && ["learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
+    if (data?.worksheet) {
+      for (const [key,answers] of [["worksheet",false],["answers",true]]) {
+        const button = node("button",dictionary()[key],"subtle");
+        button.type = "button";
+        button.addEventListener("click",()=>exportWorksheet(plan,answers));
+        actions.append(button);
+      }
+    }
+    const sections = data && ["narration_draft", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
     content.append(actions);
     if (data?.syllabus_reference) {
       const ref = data.syllabus_reference;
@@ -209,6 +328,7 @@ function renderPlans(openId) {
       }
       content.append(row);
     }
+    if (data?.narration_draft) content.append(referenceRow(data));
     if (data?.publication_target?.channel_name) content.append(node("p", dictionary().channel + ": " +
       data.publication_target.channel_name + ". " + dictionary().notConnected, "quiet"));
     if (Array.isArray(data?.pipeline)) {
@@ -219,15 +339,25 @@ function renderPlans(openId) {
       }
       content.append(steps);
     }
+    if (data?.narration_draft) content.append(node("p",dictionary().scriptNote,"quiet"));
     if (sections?.length) {
       for (const key of sections) {
         content.append(node("h3", prettyName(key)), renderValue(data[key]));
       }
     } else content.append(renderValue(data));
+    if (data?.worksheet) {
+      const worksheet = node("details");
+      worksheet.append(node("summary",dictionary().worksheet), node("p",data.worksheet.scenario),
+        node("p",data.worksheet.focus+" · "+dictionary().focusItem+": "+data.worksheet.focus_item), renderValue(data.worksheet.questions), referenceRow(data));
+      const key = node("details");
+      key.append(node("summary",dictionary().answers), renderValue(data.worksheet.answer_key), referenceRow(data));
+      content.append(worksheet,key);
+    }
     details.append(summary, content);
     fragment.append(details);
   }
   container.replaceChildren(fragment);
+  refreshNarrationStatus();
 }
 
 function changeLocale(next) {
@@ -253,7 +383,7 @@ async function api(url, options = {}) {
     ...rest, headers: { Accept: "application/json", ...headers },
     cache: "no-store", credentials: "same-origin",
   });
-  if (!res.ok) throw new Error(String(res.status));
+  if (!res.ok) { const body = await res.json().catch(()=>({})); throw new Error(body.code || String(res.status)); }
   return res.status === 204 ? null : res.json();
 }
 
@@ -279,16 +409,30 @@ async function refresh({ announce = true } = {}) {
 $("locale-toggle").addEventListener("click", () => changeLocale(locale === "en" ? "id" : "en"));
 $("cancel-edit").addEventListener("click", () => { if (!busy) editMode(null); });
 $("refresh-plans").addEventListener("click", () => { if (!busy) void refresh(); });
-$("topic").addEventListener("input", event => event.target.setCustomValidity(""));
+$("topic").addEventListener("input", event => { event.target.setCustomValidity(""); refreshNarrationStatus(); });
+for (const id of ["depth","language","syllabus-section"]) $(id).addEventListener("change",()=>refreshLearning());
+for (const id of ["bloom","command"]) $(id).addEventListener("change",refreshNarrationStatus);
+$("open-existing").addEventListener("click", () => {
+  if (busy || !existingDraft) return;
+  const plan = existingDraft;
+  editMode(plan);
+  renderPlans(plan.id);
+});
+refreshLearning();
 $("plan-form").addEventListener("submit", async event => {
   event.preventDefault();
-  if (busy) return;
+  if (busy || existingDraft) return;
   const input = $("topic");
   const topic = input.value.trim();
   if ([...topic].length < 3) {
     input.setCustomValidity(dictionary().required);
     input.reportValidity();
     return;
+  }
+  const lines = id => $(id).value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const questions = lines("worksheet-questions"), answers = lines("worksheet-answers");
+  if ((questions.length || answers.length) && (questions.length !== 3 || answers.length !== 3)) {
+    status("worksheetInvalid","error"); $("worksheet-edit").open = true; $("worksheet-questions").focus(); return;
   }
   busy = true;
   ++fetchRevision;
@@ -304,6 +448,9 @@ $("plan-form").addEventListener("submit", async event => {
       body: JSON.stringify({ topic, language: $("language").value, brief: {
         duration_seconds: Number($("duration").value), angle: $("angle").value,
         audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value, syllabus_section_id: $("syllabus-section").value, depth: $("depth").value,
+        bloom: $("bloom").value, command: $("command").value,
+        worksheet: {scenario:$("worksheet-scenario").value, questions, answers},
+        narration: {introduction:$("script-intro").value, main:$("script-main").value, closing:$("script-close").value},
       }}),
     });
     const created = result?.id != null ? result : result?.record;
@@ -314,12 +461,13 @@ $("plan-form").addEventListener("submit", async event => {
     editMode(null);
     status(isEdit ? "updated" : "saved");
     if (created?.id == null) await refresh({ announce: false });
-  } catch {
-    status("writeError", "error");
+  } catch (error) {
+    if (error.message === "duplicate_draft") { await refresh({announce:false}); status("duplicate","error"); }
+    else status("writeError", "error");
   } finally {
     busy = false;
     input.readOnly = false;
-    $("submit-plan").disabled = false;
+    refreshNarrationStatus();
     $("refresh-plans").disabled = false;
   }
 });

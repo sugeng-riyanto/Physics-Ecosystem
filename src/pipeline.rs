@@ -1,4 +1,4 @@
-use crate::{catalog, learning, syllabi, workflow};
+use crate::{catalog, learning, narration, syllabi, workflow, worksheet};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -19,6 +19,10 @@ pub struct Brief {
     pub chapter_id: String,
     pub syllabus_section_id: String,
     pub depth: String,
+    pub bloom: String,
+    pub command: String,
+    pub narration: narration::Script,
+    pub worksheet: worksheet::Edits,
 }
 impl Default for Brief {
     fn default() -> Self {
@@ -30,6 +34,10 @@ impl Default for Brief {
             chapter_id: String::new(),
             syllabus_section_id: String::new(),
             depth: "intermediate".into(),
+            bloom: String::new(),
+            command: String::new(),
+            narration: narration::Script::default(),
+            worksheet: worksheet::Edits::default(),
         }
     }
 }
@@ -46,6 +54,10 @@ impl Brief {
             || !matches!(self.depth.as_str(), "basic" | "intermediate" | "advanced")
             || !Self::valid_text(&self.audience)
             || !Self::valid_text(&self.objective)
+            || !Self::valid_text(&self.command)
+            || !Self::valid_text(&self.bloom)
+            || !self.narration.valid()
+            || !self.worksheet.valid()
             || !matches!(self.chapter_id.as_str(), "" | catalog::CHAPTER_ID)
             || (!self.syllabus_section_id.is_empty()
                 && (self.syllabus_section_id.len() > 100
@@ -60,7 +72,7 @@ impl Brief {
 }
 
 // One brief, one persisted draft. All steps are local, deterministic and side-effect-free.
-pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
+pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
     let id = language == "id";
     let mut plan = workflow::build_plan(topic, language);
     let title_topic: String = topic.chars().take(49).collect();
@@ -122,6 +134,66 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
     plan["packaging"]["thumbnail_text"] = json!(thumb);
     let reference = syllabi::section(&brief.syllabus_section_id);
     let design = learning::build(reference.as_ref(), &brief.depth, language);
+    let default_bloom = narration::processes(&brief.depth, id)[0].0;
+    if brief.bloom.is_empty() {
+        brief.bloom = default_bloom.into();
+    }
+    if brief.command.is_empty() {
+        brief.command = design["commands"][0].as_str().unwrap_or_default().into();
+    }
+    let goal = if brief.objective.is_empty() {
+        narration::goal(topic, &brief.command, id)
+    } else {
+        brief.objective.clone()
+    };
+    let pause = match duration {
+        300 => 5,
+        900 => 12,
+        _ => 8,
+    };
+    let script = narration::build(
+        topic,
+        &goal,
+        &brief.bloom,
+        &brief.command,
+        &design,
+        pause,
+        id,
+        &brief.narration,
+    );
+    // Editing title or duration does not create a duplicate for a syllabus catalogue selection.
+    let identity = if brief.syllabus_section_id.is_empty() {
+        format!(
+            "topic:{}",
+            topic
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .to_lowercase()
+        )
+    } else {
+        brief.syllabus_section_id.clone()
+    };
+    plan["draft_key"] = json!([identity, brief.depth, brief.bloom, brief.command, language]);
+    plan["worksheet"] = worksheet::build(
+        topic,
+        &brief.syllabus_section_id,
+        &goal,
+        &brief.bloom,
+        &brief.command,
+        id,
+        &brief.worksheet,
+    );
+    plan["references"] = json!({
+        "official": reference.as_ref().and_then(|s|s["source_url"].as_str()),
+        "syllabus_map": "/syllabus-map.md",
+        "learning_depth": "/learning-depth.md",
+    });
+    plan["narration_draft"] = json!({
+        "learning_goal":goal, "bloom": brief.bloom, "command":brief.command,
+        "introduction":script.introduction, "main":script.main, "closing":script.closing
+    });
+
     if let Some(outline) = plan["outline"].as_array_mut() {
         let (intro, closing) = match duration {
             300 => (15, 20),
@@ -161,13 +233,6 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
             outline[1]["narration_beat"] = json!(format!("{beat} {audience}: {}.", brief.audience));
         }
         // Put the answer pause in the timed beat instead of leaving timing to guesswork.
-        let pause = if duration == 300 {
-            5
-        } else if duration == 600 {
-            8
-        } else {
-            12
-        };
         outline[3]["answer_pause_seconds"] = json!(pause);
         outline[3]["narration_beat"] = json!(if id {
             format!(
@@ -190,7 +255,7 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
         outline[2]["practical_focus"] = design["practical"].clone();
         outline[3]["target_evidence"] = design["evidence"].clone();
     }
-    plan["schema_version"] = json!(4);
+    plan["schema_version"] = json!(5);
     plan["learning_design"] = design;
     if let Some(section) = reference {
         plan["syllabus_reference"] = section;
@@ -256,6 +321,10 @@ mod tests {
                 chapter_id: catalog::CHAPTER_ID.into(),
                 syllabus_section_id: String::new(),
                 depth: "intermediate".into(),
+                bloom: String::new(),
+                command: String::new(),
+                narration: narration::Script::default(),
+                worksheet: worksheet::Edits::default(),
             },
         );
         assert_eq!(a["selected_idea"]["id"], "misconception");

@@ -63,6 +63,14 @@
           <option value="intermediate" data-label="intermediate" selected>Intermediate · Apply and analyse</option>
           <option value="advanced" data-label="advanced">Advanced · Evaluate and create</option>
         </select>
+        <label for="bloom" data-label="bloom">Bloom process</label>
+        <select id="bloom" name="bloom"></select>
+        <label for="command" data-label="command">Syllabus command word</label>
+        <select id="command" name="command"></select>
+        <div id="draft-indicator" class="draft-indicator" hidden>
+          <label><input type="checkbox" id="draft-exists" disabled> <span data-label="hasDraft">Draft already generated</span></label>
+          <button id="open-existing" type="button" class="subtle" hidden data-label="openExisting">Open existing draft</button>
+        </div>
         <label for="angle" data-label="angle">Opening approach</label>
         <select id="angle" name="angle">
           <option value="prediction" data-label="prediction">Ask for a prediction</option>
@@ -71,9 +79,30 @@
         </select>
         <label for="audience" data-label="audience">Audience (optional)</label>
         <input id="audience" name="audience" type="text" maxlength="160" autocomplete="off">
-        <label for="objective" data-label="objective">Learning goal (optional)</label>
+        <label for="objective" data-label="objective">Learning Goal (auto or edit)</label>
         <input id="objective" name="objective" type="text" maxlength="160" autocomplete="off">
-        <button id="submit-plan" class="primary" type="submit"><span data-label="run">Generate plan</span><span aria-hidden="true">↗</span></button>
+        <p id="goal-preview" class="quiet" aria-live="polite"></p>
+        <details id="script-edit" hidden>
+          <summary data-label="scriptFields">Edit narration text</summary>
+          <label for="script-intro" data-label="scriptIntro">Introduction / learning objective</label>
+          <textarea id="script-intro" rows="4" maxlength="5000"></textarea>
+          <label for="script-main" data-label="scriptMain">Main</label>
+          <textarea id="script-main" rows="8" maxlength="5000"></textarea>
+          <label for="script-close" data-label="scriptClose">Closing</label>
+          <textarea id="script-close" rows="4" maxlength="5000"></textarea>
+        </details>
+        <details id="worksheet-edit" hidden>
+          <summary data-label="worksheetFields">Edit worksheet and answer key</summary>
+          <label for="worksheet-scenario" data-label="scenario">Scenario</label>
+          <textarea id="worksheet-scenario" rows="3" maxlength="1500"></textarea>
+          <p data-label="worksheetEditNote" class="quiet">Leave a field blank to retain generated text. Edit questions and answers together.</p>
+          <label for="worksheet-questions" data-label="worksheetQuestions">Questions (three lines)</label>
+          <textarea id="worksheet-questions" rows="5" maxlength="4500"></textarea>
+          <label for="worksheet-answers" data-label="worksheetAnswers">Answers (three lines)</label>
+          <textarea id="worksheet-answers" rows="5" maxlength="4500"></textarea>
+        </details>
+        <div id="brief-references"></div>
+        <button id="submit-plan" class="primary" type="submit"><span data-label="run">Generate narration draft</span><span aria-hidden="true">↗</span></button>
         <button id="cancel-edit" type="button" class="subtle" hidden data-label="cancelEdit">Cancel edit</button>
       </form>
       <p class="quiet" data-label="boundary">Rule-based drafts only. No live channel data, paid calls, uploads, or publishing.</p>

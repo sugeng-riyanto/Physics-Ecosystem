@@ -49,3 +49,11 @@ form>label:not(:first-child){margin-top:8px}
 .plan-body .pipeline-steps{list-style:none;display:flex;gap:.42rem;flex-wrap:wrap;padding:0;margin:0 0 1rem}.plan-body .pipeline-steps li{font-size:.8rem;padding:.3rem .58rem;margin:0;border-radius:1rem;background:#e7f4f7;color:#133044}.plan-body .pipeline-steps li.review{background:#fef1cc;color:#603d00}
 
 .chapter-links{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;margin:.7rem 0}.chapter-links a{text-decoration:underline;color:#14618c}
+
+.draft-indicator { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.draft-indicator[hidden], .draft-badge[hidden] { display: none; }
+.draft-indicator label { display: inline-flex; align-items: center; gap: .4rem; }
+.draft-badge { font-size: .75rem; font-weight: 650; padding: .2rem .45rem; border: 1px solid #b9d8bc; border-radius: 7px; background: #edf8ee; color: #205029; }
+#script-edit textarea, #worksheet-edit textarea { width: 100%; border: 1px solid #8ea0ae; border-radius: 8px; padding: .65rem; margin: .35rem 0 .7rem; resize: vertical; }
+#script-edit label, #worksheet-edit label { display: block; }
+.plan-body dd { white-space: pre-wrap; overflow-wrap: anywhere; }

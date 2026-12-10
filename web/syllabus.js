@@ -39,6 +39,7 @@
   let syllabi = [];
   let learning = {};
   let selectedId = "";
+  let drafted = new Set();
   let state = "loading";
   let request = 0;
 
@@ -248,7 +249,10 @@
           use.type = "button";
           use.setAttribute("aria-label", copy.use + ": " + section.title);
           use.addEventListener("click", () => useSection(section, active.language));
-          row.append(tick, use);
+          const generated = el("span", document.documentElement.lang === "id" ? "✓ Draf narasi" : "✓ Narration draft", "draft-badge");
+          generated.dataset.draftSection = section.id;
+          generated.hidden = !drafted.has(section.id);
+          row.append(tick, generated, use);
           rows.append(row);
         }
         details.append(topic.sections.length ? rows : el("p", copy.noSections, "syllabus-note"));
@@ -274,6 +278,7 @@
       if (revision !== request) return;
       syllabi = loaded;
       state = "ready";
+      document.dispatchEvent(new CustomEvent("syllabus-narration-data",{detail:{syllabi,profiles:learning}}));
     } catch {
       if (revision !== request) return;
       state = "error";
@@ -281,6 +286,12 @@
     render();
   }
 
+  document.addEventListener("narration-drafts",({detail})=>{
+    drafted = new Set(detail);
+    for (const badge of root.querySelectorAll("[data-draft-section]")) {
+      badge.hidden = !drafted.has(badge.dataset.draftSection);
+    }
+  });
   new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   void load();
 })();

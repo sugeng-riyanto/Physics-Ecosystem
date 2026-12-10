@@ -1,8 +1,10 @@
 mod catalog;
 mod learning;
+mod narration;
 mod pipeline;
 mod syllabi;
 mod workflow;
+mod worksheet;
 
 use axum::{
     Json, Router,
@@ -56,7 +58,7 @@ impl Local {
             Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(local),
             Err(e) => return Err(e),
         };
-        if f.metadata()?.len() > 8 * 1024 * 1024 {
+        if f.metadata()?.len() > 32 * 1024 * 1024 {
             return Err(io::ErrorKind::InvalidData.into());
         }
         let rows: Vec<Plan> = serde_json::from_reader(BufReader::new(f))?;
@@ -149,6 +151,7 @@ enum AppError {
     Internal,
     NotFound,
     Full,
+    Duplicate,
 }
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
@@ -159,14 +162,24 @@ impl IntoResponse for AppError {
             ),
             Self::Internal => (StatusCode::INTERNAL_SERVER_ERROR, "Storage error."),
             Self::NotFound => (StatusCode::NOT_FOUND, "Draft not found."),
+            Self::Duplicate => (
+                StatusCode::CONFLICT,
+                "A draft already exists for this section, Bloom process, command word and language.",
+            ),
             Self::Full => (StatusCode::CONFLICT, "Demo is full. Delete an older draft."),
         };
-        (code, Json(json!({ "error": error }))).into_response()
+        (code, Json(json!({ "error": error, "code": if matches!(self, Self::Duplicate) { "duplicate_draft" } else { "" } }))).into_response()
     }
 }
 impl From<sqlx::Error> for AppError {
-    fn from(_: sqlx::Error) -> Self {
-        Self::Internal
+    fn from(error: sqlx::Error) -> Self {
+        if error.as_database_error().and_then(|e| e.constraint())
+            == Some("creator_plans_narration_draft_key_uq")
+        {
+            Self::Duplicate
+        } else {
+            Self::Internal
+        }
     }
 }
 
@@ -179,6 +192,23 @@ fn validate(input: Input) -> Result<(String, String, Value), AppError> {
         return Err(AppError::Invalid);
     }
     let brief = input.brief.normalized().ok_or(AppError::Invalid)?;
+    if !brief.bloom.is_empty()
+        && !narration::processes(&brief.depth, input.language == "id")
+            .iter()
+            .any(|(b, _)| *b == brief.bloom)
+    {
+        return Err(AppError::Invalid);
+    }
+    if !brief.command.is_empty() {
+        let reference = syllabi::section(&brief.syllabus_section_id);
+        let design = learning::build(reference.as_ref(), &brief.depth, &input.language);
+        if !design["commands"]
+            .as_array()
+            .is_some_and(|verbs| verbs.iter().any(|verb| verb == &brief.command))
+        {
+            return Err(AppError::Invalid);
+        }
+    }
     let plan = pipeline::run(&topic, &input.language, brief);
     Ok((topic, input.language, plan))
 }
@@ -191,6 +221,18 @@ async fn list(State(store): State<Store>) -> Result<Json<Vec<Plan>>, AppError> {
     Ok(Json(plans))
 }
 
+fn check_unique(local: &Local, plan: &Value, excluding: Option<i64>) -> Result<(), AppError> {
+    if let Some(key) = plan.get("draft_key")
+        && local
+            .plans
+            .values()
+            .any(|r| Some(r.id) != excluding && r.plan.get("draft_key") == Some(key))
+    {
+        return Err(AppError::Duplicate);
+    }
+    Ok(())
+}
+
 async fn create(
     State(store): State<Store>,
     Json(input): Json<Input>,
@@ -199,6 +241,7 @@ async fn create(
     let record = match store {
         Store::Memory(db) => {
             let mut db = db.lock().map_err(|_| AppError::Internal)?;
+            check_unique(&db, &plan, None)?;
             if db.plans.len() >= 100 { return Err(AppError::Full); }
             db.modify(|local| {
                 local.next = local.next.checked_add(1).ok_or(AppError::Full)?;
@@ -242,6 +285,7 @@ async fn update(
     let row = match store {
         Store::Memory(db) => {
             let mut db = db.lock().map_err(|_| AppError::Internal)?;
+            check_unique(&db, &plan, Some(id))?;
             Some(db.modify(|local| {
                 let r = local.plans.get_mut(&id).ok_or(AppError::NotFound)?;
                 r.topic = topic; r.language = language; r.plan = plan;
@@ -376,7 +420,7 @@ fn app(store: Store) -> Router {
         .route("/api/syllabi", get(|| async { Json(syllabi::index()) }))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
-        .layer(DefaultBodyLimit::max(4096))
+        .layer(DefaultBodyLimit::max(128 * 1024))
         .layer(middleware::from_fn(local_headers))
         .with_state(store)
 }
@@ -525,6 +569,64 @@ mod tests {
         fs::remove_file(&path).unwrap();
     }
 
+    async fn narration_dedup(store: Store) {
+        let r = app(store);
+        let mut input = json!({"topic":"Sample motion","language":"en","brief":{
+            "syllabus_section_id":"ib-dp-phy-2025-01-1","depth":"intermediate","bloom":"analyze"
+        }});
+        let payload = input.to_string();
+        let (a, b) = tokio::join!(
+            call(&r, "POST", "/api/plans", &payload),
+            call(&r, "POST", "/api/plans", &payload)
+        );
+        let (created, conflict) = if a.status() == 201 { (a, b) } else { (b, a) };
+        assert_eq!(created.status(), 201);
+        assert_eq!(conflict.status(), 409);
+        assert_eq!(data(conflict).await["code"], "duplicate_draft");
+        let row = data(created).await;
+        let id = row["id"].as_i64().unwrap();
+        assert_eq!(
+            row["plan"]["references"]["official"],
+            "https://ibo.org/programmes/diploma-programme/curriculum/sciences/physics/"
+        );
+        assert_eq!(row["plan"]["worksheet"]["kind"], "worked_example");
+        let path = format!("/api/plans/{id}");
+        input["brief"]["objective"] = json!("Analyse a velocity graph.");
+        input["brief"]["narration"]["main"] = json!("Revised narration with natural pauses.");
+        input["brief"]["worksheet"] =
+            json!({"questions":["Q1","Q2","Q3"],"answers":["A1","A2","A3"]});
+        let edited = call(&r, "PUT", &path, &input.to_string()).await;
+        assert_eq!(edited.status(), 200);
+        let doc = data(edited).await;
+        assert_eq!(
+            doc["plan"]["narration_draft"]["learning_goal"],
+            "Analyse a velocity graph."
+        );
+        assert_eq!(
+            doc["plan"]["narration_draft"]["main"],
+            "Revised narration with natural pauses."
+        );
+        assert_eq!(doc["plan"]["worksheet"]["answer_key"][0], "A1");
+        input["brief"]["bloom"] = json!("create");
+        assert_eq!(
+            call(&r, "PUT", &path, &input.to_string()).await.status(),
+            400
+        );
+        assert_eq!(call(&r, "DELETE", &path, "").await.status(), 204);
+        input["brief"]["bloom"] = json!("analyze");
+        let created = data(call(&r, "POST", "/api/plans", &input.to_string()).await).await;
+        assert!(created["id"].is_i64());
+        assert_eq!(
+            call(&r, "DELETE", &format!("/api/plans/{}", created["id"]), "")
+                .await
+                .status(),
+            204
+        );
+    }
+    #[tokio::test]
+    async fn narration_crud_and_duplicate_race() {
+        narration_dedup(Store::default()).await;
+    }
     #[tokio::test]
     async fn dashboard_and_crud() {
         crud(Store::default()).await;
@@ -585,6 +687,7 @@ mod tests {
         let url = std::env::var("TEST_DATABASE_URL").expect("TEST_DATABASE_URL");
         let pg = PgPool::connect(&url).await.unwrap();
         sqlx::migrate!().run(&pg).await.unwrap();
-        crud(Store::Postgres(pg)).await;
+        crud(Store::Postgres(pg.clone())).await;
+        narration_dedup(Store::Postgres(pg)).await;
     }
 }
