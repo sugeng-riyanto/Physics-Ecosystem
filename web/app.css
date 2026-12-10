@@ -57,3 +57,8 @@ form>label:not(:first-child){margin-top:8px}
 #script-edit textarea, #worksheet-edit textarea { width: 100%; border: 1px solid #8ea0ae; border-radius: 8px; padding: .65rem; margin: .35rem 0 .7rem; resize: vertical; }
 #script-edit label, #worksheet-edit label { display: block; }
 .plan-body dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.output .section-head { flex-wrap: wrap; }
+.plans-toolbar, .plan-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.plan > .plan-actions { padding: 0 .85rem .8rem; margin: 0; }
+.plan > details[open] + .plan-actions { padding-top: .7rem; border-top: 1px solid var(--line); }

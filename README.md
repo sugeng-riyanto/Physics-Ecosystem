@@ -16,6 +16,42 @@ Di Creator Studio pilih bagian silabus, bahasa, kedalaman, proses Bloom dan kata
 
 Narasi Pembuka / Isi / Penutup adalah draf awal untuk ditinjau, belum rekaman. Worksheet dan kunci memiliki unduhan Markdown terpisah, dengan rujukan silabus. Beberapa bagian memakai soal orisinal dengan data dan solusi lengkap; bagian lain memakai latihan terpandu dan kriteria jawaban, untuk dilengkapi dengan contoh pelajaran. Tidak mengunggah ke YouTube maupun menerbitkan draf.
 
+### Cadangan draf
+
+Di **Saved Plans**, pilih **Export JSON** untuk menyimpan satu cadangan yang bisa diimpor kembali. **Export Markdown** hanya untuk dibaca. **Import JSON** memeriksa file, memuatnya ke formulir, dan menunggu **Save imported draft**. Impor membawa brief, suntingan narasi, soal, dan kunci, tetapi tidak membawa ID, status publikasi, atau penanda checklist browser. Kombinasi draf yang sudah ada tetap diblokir; pilih **Open existing draft** daripada menimpanya. Simpan JSON di tempat privat karena dapat memuat kunci jawaban.
+
+### vidIQ opsional pada Creator Studio lokal
+
+Mode **Local (default)** tidak menghubungi vidIQ. Jika ingin melihat koneksi dan saldo, pilih **vidIQ → Check connection and credits**. Ini panggilan utilitas tanpa kredit; pembuatan draf tetap di aplikasi lokal. Adapter tidak memiliki fungsi unggah, publikasi, atau layanan berbayar. API key MCP berbeda dari saldo kredit dan token OAuth ChatGPT. Ikuti [panduan resmi vidIQ MCP](https://support.vidiq.com/en/articles/15082430-vidiq-mcp) untuk membuat/mencabut API key. Kunci tidak disimpan di repo, JSON draf, atau browser.
+
+Di PowerShell buka distro yang menjalankan Studio:
+
+```powershell
+wsl.exe -d PhysicsEcosystem -u creatorstudio
+```
+
+Di prompt WSL, jalankan blok ini sekali. Kunci diketik saat diminta dan tidak tampil. Untuk mengganti kunci berjalan, cabut kunci yang lama di vidIQ dan ulangi blok.
+
+```bash
+(
+  set -eu
+  umask 077
+  dir="$HOME/.config/physics-ecosystem"
+  mkdir -p "$dir"
+  chmod 700 "$dir"
+  tmp="$(mktemp "$dir/.vidiq.XXXXXX")"
+  trap 'rm -f -- "$tmp"' EXIT
+  read -rsp 'vidIQ MCP API key: ' key </dev/tty
+  printf '\n'
+  test -n "$key"
+  printf '%s\n' "$key" > "$tmp"
+  unset key
+  mv -f -- "$tmp" "$dir/vidiq.key"
+)
+```
+
+Aplikasi membaca kunci dari file privat saat tombol cek diklik. Tidak perlu memulai ulang app. Hapus `~/.config/physics-ecosystem/vidiq.key` untuk melepas koneksi lokal; cabut di vidIQ untuk membatalkan otorisasinya.
+
 ## Jalankan di laptop
 
 Butuh Rust (lihat `rust-toolchain.toml`) dan compiler C untuk dependensi native. Node.js 24 + npm diperlukan hanya saat membangun ulang CSS. CSS hasil kompilasi sudah disertakan, jadi dashboard tidak bergantung pada CDN.
@@ -49,10 +85,12 @@ TEST_DATABASE_URL=postgresql://localhost/physics_ecosystem_test cargo test --loc
 ### API lokal
 
 - `GET /api/learning-depth`: profil panduan pembelajaran, tiga tingkat untuk tiap silabus.
-- `GET /api/syllabi`: indeks topik/bagian dari sembilan silabus atau panduan.
+- `GET /api/syllabi`: indeks topik/bagian dari sepuluh silabus atau panduan, termasuk TKA Fisika.
 - `GET /api/catalog`: satu bab percontohan dengan video EN/ID dan tujuan kanal yang sudah ditetapkan, tanpa akses publikasi.
 - `GET /health`: liveness aplikasi, bukan pemeriksaan dependensi.
 - `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`). Opsional: objek `brief` dengan `duration_seconds` (300/600/900), `angle` (`prediction`, `demonstration`, `misconception`), `audience`, `objective`, serta `depth` (`basic`, `intermediate` atau `advanced`) dan rujukan `chapter_id` atau `syllabus_section_id`. Data lama dan permintaan tanpa `brief` tetap didukung.
+- `POST /api/plans/import-preview`: validasi dan pratinjau JSON cadangan versi 1; tidak menyimpan atau memperbarui draf.
+- `POST /api/vidiq/balance`: cek kredit opsional dari loopback; memerlukan header `X-Creator-vidIQ: balance`.
 - `GET /api/plans`: 100 draf terbaru.
 - `GET /api/plans/{id}`, `PUT /api/plans/{id}` dengan bentuk data yang sama, `DELETE /api/plans/{id}`: baca, regenerasi, dan hapus draf.
 

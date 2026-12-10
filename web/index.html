@@ -32,6 +32,16 @@
     <span class="sr-only">No connected channels</span>
     <div class="orbit" aria-hidden="true"><span>+</span><b>✦</b><em></em></div>
   </section>
+  <section class="panel" aria-labelledby="provider-title">
+    <h2 id="provider-title" data-label="providerTitle">Production provider</h2>
+    <label for="provider" data-label="providerLabel">Optional vidIQ connection</label>
+    <select id="provider"><option value="local" data-label="providerLocal">Local (default)</option><option value="vidiq">vidIQ</option></select>
+    <div id="vidiq-control" hidden>
+      <p class="quiet" data-label="providerInfo">Check the vidIQ connection and balance. Drafts still run locally and nothing is uploaded or published.</p>
+      <button type="button" class="subtle" id="vidiq-check" data-label="providerCheck">Check connection and credits</button>
+      <p id="vidiq-feedback" role="status"></p>
+    </div>
+  </section>
   <section id="syllabus-board" aria-label="Syllabus checklist"></section>
   <div class="workspace">
     <section class="panel" aria-labelledby="form-title">
@@ -110,7 +120,12 @@
     <section class="panel output" aria-labelledby="plans-title">
       <header class="section-head">
         <div><p class="eyebrow k" data-label="outLabel">02 · OUTPUT</p><h2 id="plans-title" data-label="plansTitle">Saved plans</h2></div>
-        <button id="refresh-plans" type="button" class="subtle" data-label="refresh">Refresh</button>
+        <div class="plans-toolbar">
+          <button id="new-draft" type="button" class="subtle" data-label="newDraft">New draft</button>
+          <button id="import-draft" type="button" class="subtle" data-label="importDraft">Import JSON</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden>
+          <button id="refresh-plans" type="button" class="subtle" data-label="refresh">Refresh</button>
+        </div>
       </header>
       <p id="status" role="status" class="quiet"></p>
       <div id="plans"></div>

@@ -34,9 +34,12 @@ mod tests {
     use std::collections::HashSet;
 
     #[test]
-    fn nine_syllabi_have_public_sources_and_unique_checklist_items() {
+    fn syllabus_sources_and_checklist_items_are_valid() {
         let syllabi = index().as_array().unwrap();
-        assert_eq!(syllabi.len(), 9);
+        assert_eq!(syllabi.len(), 10);
+        let tka = syllabi.iter().find(|s| s["id"] == "id-tka-fisika").unwrap();
+        assert_eq!(tka["group"], "indonesia");
+        assert_eq!(tka["topics"].as_array().unwrap().len(), 6);
         let mut sections = HashSet::new();
         for syllabus in syllabi {
             let id = syllabus["id"].as_str().unwrap();

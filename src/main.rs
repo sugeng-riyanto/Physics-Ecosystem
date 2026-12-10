@@ -3,6 +3,7 @@ mod learning;
 mod narration;
 mod pipeline;
 mod syllabi;
+mod vidiq;
 mod workflow;
 mod worksheet;
 
@@ -213,6 +214,22 @@ fn validate(input: Input) -> Result<(String, String, Value), AppError> {
     Ok((topic, input.language, plan))
 }
 
+#[derive(Deserialize)]
+struct DraftBackup {
+    format: String,
+    version: u8,
+    draft: Input,
+}
+
+async fn preview_import(Json(backup): Json<DraftBackup>) -> Result<Json<Value>, AppError> {
+    if backup.format != "physics-ecosystem-draft" || backup.version != 1 {
+        return Err(AppError::Invalid);
+    }
+    let (topic, language, plan) = validate(backup.draft)?;
+    // Regenerate from validated input. Persisted IDs, permissions and rendered output are not imported.
+    Ok(Json(json!({"topic":topic,"language":language,"plan":plan})))
+}
+
 async fn list(State(store): State<Store>) -> Result<Json<Vec<Plan>>, AppError> {
     let plans = match store {
         Store::Memory(db) => db.lock().map_err(|_| AppError::Internal)?.plans.values().rev().take(100).cloned().collect(),
@@ -418,6 +435,8 @@ fn app(store: Store) -> Router {
         .route("/learning-depth.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/LEARNING-DEPTH.md")) }))
         .route("/api/learning-depth", get(|| async { Json(learning::profiles()) }))
         .route("/api/syllabi", get(|| async { Json(syllabi::index()) }))
+        .route("/api/vidiq/balance", axum::routing::post(vidiq::check))
+        .route("/api/plans/import-preview", axum::routing::post(preview_import))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
         .layer(DefaultBodyLimit::max(128 * 1024))
@@ -626,6 +645,49 @@ mod tests {
     #[tokio::test]
     async fn narration_crud_and_duplicate_race() {
         narration_dedup(Store::default()).await;
+    }
+    #[tokio::test]
+    async fn versioned_preview_rebuilds_without_creating_or_using_ids() {
+        let r = app(Store::default());
+        let mut payload = json!({"format":"physics-ecosystem-draft","version":1,"draft":{
+            "id":999,"topic":"Import circuit plan","language":"id","status":"published",
+            "plan":{"publishing_enabled":true},
+            "brief":{"syllabus_section_id":"id-tka-fisika-06-5","depth":"intermediate","bloom":"apply","command":"Hitung","narration":{"main":"Narasi revisi."},
+            "worksheet":{"questions":["Soal 1","Soal 2","Soal 3"],"answers":["Jawaban 1","Jawaban 2","Jawaban 3"]}}
+        }});
+        let response = call(
+            &r,
+            "POST",
+            "/api/plans/import-preview",
+            &payload.to_string(),
+        )
+        .await;
+        assert_eq!(response.status(), 200);
+        let d = data(response).await;
+        assert!(d.get("id").is_none());
+        assert_eq!(d["plan"]["narration_draft"]["main"], "Narasi revisi.");
+        assert_eq!(d["plan"]["worksheet"]["answer_key"][0], "Jawaban 1");
+        assert_eq!(d["plan"]["publication_target"]["publishing_enabled"], false);
+        assert_eq!(
+            data(call(&r, "GET", "/api/plans", "").await).await,
+            json!([])
+        );
+        payload["version"] = json!(2);
+        assert_eq!(
+            call(
+                &r,
+                "POST",
+                "/api/plans/import-preview",
+                &payload.to_string()
+            )
+            .await
+            .status(),
+            400
+        );
+        assert_eq!(
+            call(&r, "POST", "/api/vidiq/balance", "").await.status(),
+            403
+        );
     }
     #[tokio::test]
     async fn dashboard_and_crud() {

@@ -328,5 +328,45 @@
         "evidence": "Nyatakan batas kesimpulan dan jelaskan bagaimana eksperimen berikutnya bisa mengujinya."
       }
     }
+  },
+  "id-tka-fisika": {
+    "language": "id",
+    "command_basis": "curriculum_verbs",
+    "source_url": "https://pusmendik.kemendikdasmen.go.id/tka/page/download_file/421264_44#page=33",
+    "command_note": "Kerangka TKA membedakan pemahaman, penerapan, serta analisis dan evaluasi. Pemetaan Bloom dan kata kerja berikut adalah pilihan latihan Creator Studio; 'Rancang' bukan nama level resmi TKA.",
+    "practical_context": "Latihan proses sains: prediksi, pemilihan alat dan variabel, serta analisis tabel atau grafik. Gunakan data latihan atau demonstrasi aman; ini bukan klaim bahwa TKA mewajibkan ujian praktikum langsung.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Identifikasi",
+          "Jelaskan",
+          "Nyatakan"
+        ],
+        "priority": "Kenali besaran, satuan, alat dan prinsip yang berlaku pada contoh sederhana.",
+        "practical": "Baca satu skala alat ukur atau amati satu perubahan yang dapat diukur.",
+        "evidence": "Sebut besaran dan satuan dengan benar serta jelaskan maknanya."
+      },
+      "intermediate": {
+        "commands": [
+          "Terapkan",
+          "Hitung",
+          "Bandingkan",
+          "Analisis"
+        ],
+        "priority": "Pilih hubungan fisika yang tepat dan gunakan data, grafik, tabel atau skema dalam situasi kontekstual.",
+        "practical": "Gunakan tabel hasil pengukuran, grafik gerak, atau data rangkaian DC tegangan rendah.",
+        "evidence": "Tunjukkan alasan memilih hubungan, langkah, hasil, dan satuan yang relevan."
+      },
+      "advanced": {
+        "commands": [
+          "Telaah",
+          "Evaluasi",
+          "Rancang"
+        ],
+        "priority": "Uji klaim dengan bukti, jelaskan asumsi dan nilai batas kesimpulan.",
+        "practical": "Bandingkan dua metode atau rancang pengukuran sederhana dengan variabel kontrol; ini pengayaan belajar.",
+        "evidence": "Hubungkan kesimpulan dengan data, jelaskan keterbatasan, dan ajukan perbaikan yang dapat diuji."
+      }
+    }
   }
 }

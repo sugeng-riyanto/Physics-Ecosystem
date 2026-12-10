@@ -115,6 +115,20 @@ Rujukan historis K13. Sesuaikan kelas X, XI, atau XII dan cek KD pengetahuan ser
 | Menengah | Terapkan, Analisis | Gunakan model dan grafik untuk penyelesaian yang sesuai KD. | Uji satu hubungan, misalnya beban dan pertambahan panjang dalam batas aman. | Sajikan tabel, grafik, dan penjelasan hubungan yang didukung hasil. |
 | Lanjut | Evaluasi, Sajikan | Bandingkan hasil dengan model dan pertimbangkan penerapan serta keterbatasan. | Perbaiki prosedur dan presentasikan kesimpulan dengan satu bukti kuantitatif. | Pertanggungjawabkan pilihan metode dan nyatakan kapan simpulan berlaku. |
 
+## TKA Fisika SMA/MA/Sederajat
+
+[Sumber resmi](https://pusmendik.kemendikdasmen.go.id/tka/page/download_file/421264_44#page=33) · Kata kerja kompetensi dan latihan; bukan glosarium perintah ujian.
+
+Kerangka TKA membedakan pemahaman, penerapan, serta analisis dan evaluasi. Pemetaan Bloom dan kata kerja berikut adalah pilihan latihan Creator Studio; 'Rancang' bukan nama level resmi TKA.
+
+Latihan proses sains: prediksi, pemilihan alat dan variabel, serta analisis tabel atau grafik. Gunakan data latihan atau demonstrasi aman; ini bukan klaim bahwa TKA mewajibkan ujian praktikum langsung.
+
+| Kedalaman | Kata kerja soal / latihan | Konsep inti | Praktikum | Bukti pemahaman |
+| --- | --- | --- | --- | --- |
+| Dasar | Identifikasi, Jelaskan, Nyatakan | Kenali besaran, satuan, alat dan prinsip yang berlaku pada contoh sederhana. | Baca satu skala alat ukur atau amati satu perubahan yang dapat diukur. | Sebut besaran dan satuan dengan benar serta jelaskan maknanya. |
+| Menengah | Terapkan, Hitung, Bandingkan, Analisis | Pilih hubungan fisika yang tepat dan gunakan data, grafik, tabel atau skema dalam situasi kontekstual. | Gunakan tabel hasil pengukuran, grafik gerak, atau data rangkaian DC tegangan rendah. | Tunjukkan alasan memilih hubungan, langkah, hasil, dan satuan yang relevan. |
+| Lanjut | Telaah, Evaluasi, Rancang | Uji klaim dengan bukti, jelaskan asumsi dan nilai batas kesimpulan. | Bandingkan dua metode atau rancang pengukuran sederhana dengan variabel kontrol; ini pengayaan belajar. | Hubungkan kesimpulan dengan data, jelaskan keterbatasan, dan ajukan perbaikan yang dapat diuji. |
+
 ## OSN 2026 · IPA SMP/MTs/Sederajat
 
 [Sumber resmi](https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%20SMP%20Sederajat%202026%20ii.pdf) · Kata kerja latihan; bukan glosarium perintah ujian resmi.

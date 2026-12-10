@@ -764,6 +764,161 @@
     "group": "indonesia"
   },
   {
+    "id": "id-tka-fisika",
+    "title": "TKA Fisika SMA/MA/Sederajat",
+    "source_url": "https://pusmendik.kemendikdasmen.go.id/tka/page/download_file/421264_44#page=33",
+    "topics": [
+      {
+        "title": "Kinematika",
+        "sections": [
+          {
+            "id": "id-tka-fisika-01-1",
+            "title": "Pemilihan alat ukur: jangka sorong, mikrometer sekrup, dan neraca tiga lengan"
+          },
+          {
+            "id": "id-tka-fisika-01-2",
+            "title": "Pembacaan skala, satuan, dan pelaporan angka penting"
+          },
+          {
+            "id": "id-tka-fisika-01-3",
+            "title": "Jarak, perpindahan, kecepatan, dan analisis data GLB/GLBB"
+          },
+          {
+            "id": "id-tka-fisika-01-4",
+            "title": "Gerak parabola dengan acuan bidang horizontal"
+          },
+          {
+            "id": "id-tka-fisika-01-5",
+            "title": "Gerak melingkar beraturan"
+          }
+        ]
+      },
+      {
+        "title": "Dinamika",
+        "sections": [
+          {
+            "id": "id-tka-fisika-02-1",
+            "title": "Hubungan gaya dan gerak: Hukum Newton I, II, dan III"
+          },
+          {
+            "id": "id-tka-fisika-02-2",
+            "title": "Momentum dan impuls dalam konteks sehari-hari"
+          },
+          {
+            "id": "id-tka-fisika-02-3",
+            "title": "Kekekalan momentum dan tumbukan"
+          },
+          {
+            "id": "id-tka-fisika-02-4",
+            "title": "Momen gaya dan momen inersia"
+          }
+        ]
+      },
+      {
+        "title": "Fluida",
+        "sections": [
+          {
+            "id": "id-tka-fisika-03-1",
+            "title": "Tekanan fluida statis, Hukum Pascal, dan Hukum Archimedes"
+          },
+          {
+            "id": "id-tka-fisika-03-2",
+            "title": "Aliran fluida: kontinuitas dan prinsip Bernoulli"
+          }
+        ]
+      },
+      {
+        "title": "Gelombang",
+        "sections": [
+          {
+            "id": "id-tka-fisika-04-1",
+            "title": "Gelombang mekanik dan karakteristik bunyi"
+          },
+          {
+            "id": "id-tka-fisika-04-2",
+            "title": "Sumber bunyi: dawai, pipa organa terbuka dan tertutup"
+          },
+          {
+            "id": "id-tka-fisika-04-3",
+            "title": "Intensitas dan taraf intensitas bunyi"
+          },
+          {
+            "id": "id-tka-fisika-04-4",
+            "title": "Karakteristik gelombang elektromagnetik"
+          },
+          {
+            "id": "id-tka-fisika-04-5",
+            "title": "Diagram sinar dan pembentukan bayangan pada cermin dan lensa"
+          },
+          {
+            "id": "id-tka-fisika-04-6",
+            "title": "Penerapan cahaya pada alat optik"
+          }
+        ]
+      },
+      {
+        "title": "Kalor dan termodinamika",
+        "sections": [
+          {
+            "id": "id-tka-fisika-05-1",
+            "title": "Pengaruh kalor terhadap suhu, perubahan wujud, dan pemuaian"
+          },
+          {
+            "id": "id-tka-fisika-05-2",
+            "title": "Konduksi, konveksi, radiasi, dan faktor perpindahan kalor"
+          },
+          {
+            "id": "id-tka-fisika-05-3",
+            "title": "Efek rumah kaca: mekanisme, dampak, dan upaya penanganan"
+          },
+          {
+            "id": "id-tka-fisika-05-4",
+            "title": "Hukum gas ideal: hubungan tekanan, volume, suhu, dan jumlah gas"
+          },
+          {
+            "id": "id-tka-fisika-05-5",
+            "title": "Proses isobarik, isokhorik, isotermal, dan adiabatik"
+          },
+          {
+            "id": "id-tka-fisika-05-6",
+            "title": "Hubungan kalor, usaha, dan perubahan energi dalam"
+          },
+          {
+            "id": "id-tka-fisika-05-7",
+            "title": "Mesin kalor dan pendingin Carnot"
+          }
+        ]
+      },
+      {
+        "title": "Kelistrikan",
+        "sections": [
+          {
+            "id": "id-tka-fisika-06-1",
+            "title": "Muatan listrik dan Hukum Coulomb"
+          },
+          {
+            "id": "id-tka-fisika-06-2",
+            "title": "Medan dan potensial listrik"
+          },
+          {
+            "id": "id-tka-fisika-06-3",
+            "title": "Medan dan potensial pada konduktor bola berongga dan pelat sejajar"
+          },
+          {
+            "id": "id-tka-fisika-06-4",
+            "title": "Kapasitansi dan energi pada rangkaian kapasitor"
+          },
+          {
+            "id": "id-tka-fisika-06-5",
+            "title": "Rangkaian DC seri–paralel, Hukum Ohm dan Kirchhoff, serta daya"
+          }
+        ]
+      }
+    ],
+    "group": "indonesia",
+    "language": "id"
+  },
+  {
     "id": "osn-smp-ipa-2026",
     "title": "OSN 2026 · IPA SMP/MTs/Sederajat",
     "source_url": "https://pusatprestasinasional.kemendikdasmen.go.id/event/riset-dan-inovasi/smp/olimpiade-sains-nasional-2026-2026-smp",

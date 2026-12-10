@@ -2,6 +2,10 @@
 
 const copy = {
   en: {
+    newDraft:"New draft", openDraft:"View draft", importDraft:"Import JSON", exportDraft:"Export JSON",
+    importReplace:"Replace the current form contents? Saved drafts will not be changed.", importInvalid:"Use a valid Creator Studio draft JSON file under 128 KB.", importReady:"Draft loaded in the form. Review it, then select Save imported draft.", importSave:"Save imported draft",
+    providerTitle:"Production provider", providerLabel:"Optional vidIQ connection", providerLocal:"Local (default)", providerInfo:"Check your vidIQ account and credits. Drafts still run locally. No uploads or publishing.", providerCheck:"Check connection and credits",
+    providerState:{checking:"Checking vidIQ…", missing_key:"Add a vidIQ MCP API key in WSL. Do not paste it in the browser or chat.", invalid_key:"vidIQ rejected the key. Check or replace it in WSL.", unavailable:"Could not verify vidIQ. Check the key or try again.", busy:"A check is already running.", connected:"vidIQ connected. Credits remaining: ", unlimited:"Unlimited"},
     chapterLabel: "Companion chapter", standalone: "Standalone video", chapter01: "AS Level 9702 · Topic 01: Physical Quantities", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
     handoff: "One brief → Ideas → Packaging → Outline → Production notes → Review",
     depth: "Learning depth", basic: "Basic · Remember and understand", intermediate: "Intermediate · Apply and analyse", advanced: "Advanced · Evaluate and create",
@@ -20,6 +24,10 @@ const copy = {
     ready: "Ready", draft: "Draft", completed: "Completed", pending: "Pending",
   },
   id: {
+    newDraft:"Draf baru", openDraft:"Buka draf", importDraft:"Impor JSON", exportDraft:"Ekspor JSON",
+    importReplace:"Ganti isi formulir saat ini? Draf yang tersimpan tidak berubah.", importInvalid:"Gunakan berkas JSON draf Creator Studio yang valid, maksimal 128 KB.", importReady:"Draf sudah dimuat ke formulir. Periksa, lalu pilih Simpan draf impor.", importSave:"Simpan draf impor",
+    providerTitle:"Penyedia produksi", providerLabel:"Koneksi vidIQ opsional", providerLocal:"Lokal (default)", providerInfo:"Cek akun dan kredit vidIQ. Pembuatan draf tetap lokal. Tidak ada unggahan atau publikasi.", providerCheck:"Cek koneksi dan kredit",
+    providerState:{checking:"Memeriksa vidIQ…", missing_key:"Pasang API key vidIQ MCP di WSL. Jangan tempel di browser atau chat.", invalid_key:"Kunci ditolak vidIQ. Periksa atau ganti di WSL.", unavailable:"Koneksi vidIQ belum bisa diverifikasi. Periksa kunci atau coba lagi.", busy:"Pemeriksaan lain sedang berjalan.", connected:"vidIQ terhubung. Sisa kredit: ", unlimited:"Tak terbatas"},
     chapterLabel: "Bab pendamping", standalone: "Video tanpa bab", chapter01: "AS Level 9702 · Topik 01: Besaran Fisika", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
     handoff: "Satu brief → Ide → Kemasan → Outline → Catatan produksi → Tinjauan",
     depth: "Kedalaman belajar", basic: "Dasar · Mengingat dan memahami", intermediate: "Menengah · Menerapkan dan menganalisis", advanced: "Lanjut · Mengevaluasi dan mencipta",
@@ -43,6 +51,7 @@ const keyLabels = {
   id: { narration_draft: "Draf narasi YouTube", learning_goal: "Tujuan belajar", introduction: "Pembuka", main: "Isi", closing: "Penutup", ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
 };
 const $ = id => document.getElementById(id);
+let isImport = false;
 let locale = "en", currentStatus = [], plans = [], fetchRevision = 0, busy = false, editingId = null;
 const dictionary = () => copy[locale];
 const bloomByDepth = {basic:["remember","understand"],intermediate:["apply","analyze"],advanced:["evaluate","create"]};
@@ -142,7 +151,8 @@ function renderValue(value, depth = 0) {
   return node("span", String(value));
 }
 
-function editMode(plan) {
+function editMode(plan, importing = false) {
+  isImport = importing;
   editingId = plan?.id ?? null;
   $("topic").value = plan?.topic ?? "";
   if (plan) $("language").value = plan.language;
@@ -173,8 +183,8 @@ function editMode(plan) {
   $("worksheet-questions").placeholder = (plan?.plan?.worksheet?.questions ?? []).join("\n");
   $("worksheet-answers").placeholder = (plan?.plan?.worksheet?.answer_key ?? []).join("\n");
   refreshLearning(brief?.bloom || "",brief?.command || "");
-  $("cancel-edit").hidden = editingId === null;
-  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[editingId === null ? "run" : "update"];
+  $("cancel-edit").hidden = editingId === null && !isImport;
+  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[isImport ? "importSave" : editingId === null ? "run" : "update"];
   if (plan) $("topic").focus();
 }
 
@@ -192,6 +202,7 @@ async function deletePlan(plan) {
     status("deleteError", "error");
   } finally {
     busy = false;
+    refreshNarrationStatus();
     $("refresh-plans").disabled = false;
   }
 }
@@ -267,6 +278,14 @@ function exportPlan(plan) {
   saveMarkdown("creator-studio-" + Number(plan.id) + ".md",out);
 }
 
+function exportBackup(plan) {
+  const data = {format:"physics-ecosystem-draft", version:1, draft:{topic:plan.topic,language:plan.language,brief:{...(plan.plan?.brief ?? {})}}};
+  // Compatibility with the oldest untimed briefs; the current app only supports these presets.
+  if (![300,600,900].includes(data.draft.brief.duration_seconds)) data.draft.brief.duration_seconds = 600;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+  const a = node("a"); a.download = "physics-draft-"+Number(plan.id)+".json"; a.href=url; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 function renderPlans(openId) {
   const container = $("plans");
   const open = new Set([...container.querySelectorAll("details[open]")].map(el => el.dataset.planId));
@@ -276,7 +295,8 @@ function renderPlans(openId) {
     if (!plan || typeof plan !== "object") continue;
     const id = String(plan.id ?? "");
     const title = plan.topic ?? dictionary().noData;
-    const details = node("details", undefined, "plan");
+    const card = node("article", undefined, "plan");
+    const details = node("details");
     details.dataset.planId = id;
     details.open = open.has(id);
     const summary = node("summary", title);
@@ -290,11 +310,15 @@ function renderPlans(openId) {
     const edit = node("button", dictionary().edit, "subtle");
     const remove = node("button", dictionary().delete, "subtle");
     const download = node("button", dictionary().export, "subtle");
-    edit.type = remove.type = download.type = "button";
+    const backup = node("button",dictionary().exportDraft,"subtle");
+    const view = node("button",dictionary().openDraft,"subtle");
+    edit.type = remove.type = download.type = backup.type = view.type = "button";
+    view.addEventListener("click", () => { details.open = true; summary.focus(); });
+    backup.addEventListener("click", () => exportBackup(plan));
     edit.addEventListener("click", () => { if (!busy) editMode(plan); });
     remove.addEventListener("click", () => void deletePlan(plan));
     download.addEventListener("click", () => exportPlan(plan));
-    actions.append(edit, download, remove);
+    actions.append(view, edit, backup, download, remove);
     const data = plan.plan;
     if (data?.worksheet) {
       for (const [key,answers] of [["worksheet",false],["answers",true]]) {
@@ -305,7 +329,7 @@ function renderPlans(openId) {
       }
     }
     const sections = data && ["narration_draft", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
-    content.append(actions);
+
     if (data?.syllabus_reference) {
       const ref = data.syllabus_reference;
       content.append(node("p", ref.syllabus + " · " + ref.topic + " · " + ref.section, "quiet"));
@@ -354,7 +378,8 @@ function renderPlans(openId) {
       content.append(worksheet,key);
     }
     details.append(summary, content);
-    fragment.append(details);
+    card.append(details,actions);
+    fragment.append(card);
   }
   container.replaceChildren(fragment);
   refreshNarrationStatus();
@@ -369,11 +394,12 @@ function changeLocale(next) {
   }
   const button = $("locale-toggle");
   button.textContent = locale === "en" ? "Bahasa Indonesia" : "English";
-  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[editingId === null ? "run" : "update"];
+  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[isImport ? "importSave" : editingId === null ? "run" : "update"];
   button.lang = locale === "en" ? "id" : "en";
   $("topic").placeholder = dictionary().placeholder;
   $("topic").setCustomValidity("");
   status(...currentStatus);
+  renderProvider();
   renderPlans();
 }
 
@@ -407,6 +433,30 @@ async function refresh({ announce = true } = {}) {
 }
 
 $("locale-toggle").addEventListener("click", () => changeLocale(locale === "en" ? "id" : "en"));
+function mayReplaceForm() {
+  return !$("topic").value.trim() || window.confirm(dictionary().importReplace);
+}
+$("new-draft").addEventListener("click",()=> {
+  if (busy || !mayReplaceForm()) return;
+  editMode(null); status(""); $("topic").focus();
+});
+$("import-draft").addEventListener("click",()=> { if (!busy) $("import-file").click(); });
+$("import-file").addEventListener("change",async event=>{
+  const field = event.target;
+  const file = field.files[0];
+  field.value = "";
+  if (!file || busy || !mayReplaceForm()) return;
+  if (file.size > 128 * 1024) { status("importInvalid","error"); return; }
+  busy = true;
+  $("import-draft").disabled = true;
+  try {
+    const body = await file.text();
+    const staged = await api("/api/plans/import-preview",{method:"POST",headers:{"Content-Type":"application/json"},body});
+    editMode(staged,true);
+    status("importReady");
+  } catch { status("importInvalid","error"); }
+  finally { busy = false; $("import-draft").disabled = false; refreshNarrationStatus(); }
+});
 $("cancel-edit").addEventListener("click", () => { if (!busy) editMode(null); });
 $("refresh-plans").addEventListener("click", () => { if (!busy) void refresh(); });
 $("topic").addEventListener("input", event => { event.target.setCustomValidity(""); refreshNarrationStatus(); });
@@ -473,3 +523,25 @@ $("plan-form").addEventListener("submit", async event => {
 });
 
 void refresh();
+
+let providerResult = null, providerRevision = 0;
+function renderProvider() {
+  const labels = dictionary().providerState;
+  const enabled = $("provider").value === "vidiq";
+  $("vidiq-control").hidden = !enabled;
+  $("vidiq-check").disabled = providerResult?.state === "checking";
+  $("vidiq-feedback").textContent = !providerResult ? "" : providerResult.state === "connected"
+    ? labels.connected + (providerResult.unlimited ? labels.unlimited : String(providerResult.credits))
+    : labels[providerResult.state] || labels.unavailable;
+}
+$("provider").value = "local";
+$("provider").addEventListener("change", () => { ++providerRevision; providerResult = null; renderProvider(); });
+$("vidiq-check").addEventListener("click", async () => {
+  if ($("provider").value !== "vidiq" || providerResult?.state === "checking") return;
+  const request = ++providerRevision;
+  providerResult = {state:"checking"};
+  renderProvider();
+  const result = await api("/api/vidiq/balance",{method:"POST",headers:{"X-Creator-vidIQ":"balance"}}).catch(()=>({state:"unavailable"}));
+  if (request === providerRevision) { providerResult = result; renderProvider(); }
+});
+renderProvider();

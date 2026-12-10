@@ -13,6 +13,7 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 | [Kurikulum Indonesia · CP IPA SMP (Fase D)](#id-cp-ipa) | ID | 5 | 16 |
 | [Kurikulum Indonesia · CP Fisika SMA/MA](#id-cp-fisika) | ID | 5 | 18 |
 | [K13 · KI/KD Fisika SMA/MA (2018, historis)](#id-k13-fisika-2018) | ID | 3 | 12 |
+| [TKA Fisika SMA/MA/Sederajat](#id-tka-fisika) | ID | 6 | 29 |
 | [OSN 2026 · IPA SMP/MTs/Sederajat](#osn-smp-ipa-2026) | ID | 6 | 18 |
 | [OSK/OSN 2026 · Fisika SMA](#osn-sma-fisika-2026) | ID | 6 | 19 |
 
@@ -296,6 +297,59 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 2. Relativitas, kuantum, teknologi digital, dan nuklir
 3. Bedakan rangkaian arus searah dan bolak-balik
 4. Hubungkan model kuantum, inti, dan aplikasi teknologi
+
+
+<a id="id-tka-fisika"></a>
+## TKA Fisika SMA/MA/Sederajat
+
+[Sumber resmi](https://pusmendik.kemendikdasmen.go.id/tka/page/download_file/421264_44#page=33)
+
+### 1. Kinematika
+
+1. Pemilihan alat ukur: jangka sorong, mikrometer sekrup, dan neraca tiga lengan
+2. Pembacaan skala, satuan, dan pelaporan angka penting
+3. Jarak, perpindahan, kecepatan, dan analisis data GLB/GLBB
+4. Gerak parabola dengan acuan bidang horizontal
+5. Gerak melingkar beraturan
+
+### 2. Dinamika
+
+1. Hubungan gaya dan gerak: Hukum Newton I, II, dan III
+2. Momentum dan impuls dalam konteks sehari-hari
+3. Kekekalan momentum dan tumbukan
+4. Momen gaya dan momen inersia
+
+### 3. Fluida
+
+1. Tekanan fluida statis, Hukum Pascal, dan Hukum Archimedes
+2. Aliran fluida: kontinuitas dan prinsip Bernoulli
+
+### 4. Gelombang
+
+1. Gelombang mekanik dan karakteristik bunyi
+2. Sumber bunyi: dawai, pipa organa terbuka dan tertutup
+3. Intensitas dan taraf intensitas bunyi
+4. Karakteristik gelombang elektromagnetik
+5. Diagram sinar dan pembentukan bayangan pada cermin dan lensa
+6. Penerapan cahaya pada alat optik
+
+### 5. Kalor dan termodinamika
+
+1. Pengaruh kalor terhadap suhu, perubahan wujud, dan pemuaian
+2. Konduksi, konveksi, radiasi, dan faktor perpindahan kalor
+3. Efek rumah kaca: mekanisme, dampak, dan upaya penanganan
+4. Hukum gas ideal: hubungan tekanan, volume, suhu, dan jumlah gas
+5. Proses isobarik, isokhorik, isotermal, dan adiabatik
+6. Hubungan kalor, usaha, dan perubahan energi dalam
+7. Mesin kalor dan pendingin Carnot
+
+### 6. Kelistrikan
+
+1. Muatan listrik dan Hukum Coulomb
+2. Medan dan potensial listrik
+3. Medan dan potensial pada konduktor bola berongga dan pelat sejajar
+4. Kapasitansi dan energi pada rangkaian kapasitor
+5. Rangkaian DC seri–paralel, Hukum Ohm dan Kirchhoff, serta daya
 
 
 <a id="osn-smp-ipa-2026"></a>
