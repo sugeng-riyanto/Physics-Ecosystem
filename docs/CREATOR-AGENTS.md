@@ -19,3 +19,10 @@ Alur: **brief → ide → packaging → outline → catatan produksi → review 
 4. **Tinjau lalu rilis.** Simpan snapshot final (video, judul, deskripsi, visibilitas, channel dan waktu). Owner menyetujui snapshot persis itu. Untuk publikasi kemudian gunakan OAuth dengan scope yang sesuai, kunci idempotensi, rekonsiliasi status, dan audit. Kredensial publish terpisah dari read-only. Saat koneksi gagal, jangan unggah ulang sebelum status pertama jelas.
 
 **Kriteria P0:** satu topik fisika dapat menjadi draf lengkap untuk ditinjau dari dashboard, tanpa akses jaringan saat runtime. **Kriteria P1:** pemilik melihat data resmi kanal sendiri, bukan data fixture. Perlu OAuth proyek milik pemilik sebelum P1 dapat diuji nyata. Penerapan VPS/public, agen AI dan upload YouTube belum dibuka.
+
+
+## Buku fisika × YouTube
+
+Buku adalah sumber utama. Satu bab dapat memiliki versi video EN/ID atau beberapa jenis video (konsep, demonstrasi, latihan). Jangan membuat video baru apabila aset yang tepat sudah tayang. Katalog awal memasangkan ringkasan **AS Level 9702 Topik 01** dengan dua video yang sudah tayang. Memilih bab menambahkan tautan balik ke bacaan pada draf deskripsi. Aplikasi belum membaca isi bab secara otomatis dan belum mengubah halaman buku atau membuat QR.
+
+Tujuan kanal tunggal: [Physics Ecosystem](https://studio.youtube.com/channel/UCwWKL24pCVZB0EgMgQkN8vA) (`UCwWKL24pCVZB0EgMgQkN8vA`). ID ini bukan kredensial. Status saat ini **target only**: aplikasi ini sendiri belum diberi akses OAuth. Koneksi yang dipakai untuk publikasi sebelumnya tidak memberikan token ke aplikasi baru. Saat upload diimplementasikan, cocokkan kanal OAuth dengan ID ini, jangan kirim draf otomatis, dan catat URL setelah YouTube mengonfirmasi visibilitas. Setelah disetujui, antrean boleh mengunggah dan menayangkan **versi yang disetujui itu** tanpa klik ulang. Untuk integrasi sendiri, lihat [videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert), termasuk batas visibilitas untuk proyek API yang belum diaudit.

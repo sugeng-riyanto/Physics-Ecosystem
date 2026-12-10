@@ -36,6 +36,11 @@
       <h2 id="form-title" data-label="createTitle">New content plan</h2>
       <form id="plan-form">
         <p class="quiet" data-label="handoff">One brief → Ideas → Packaging → Outline → Production notes → Review</p>
+        <label for="chapter" data-label="chapterLabel">Companion chapter</label>
+        <select id="chapter" name="chapter">
+          <option value="" data-label="standalone">Standalone video</option>
+          <option value="as9702-topic-01" data-label="chapter01">AS Level 9702 · Topic 01: Physical Quantities</option>
+        </select>
         <label for="topic" data-label="topicLabel">Physics topic</label>
         <input id="topic" name="topic" type="text" minlength="3" maxlength="160" autocomplete="off" required placeholder="e.g. Why does a pendulum keep time?">
         <label for="language" data-label="languageLabel">Content language</label>

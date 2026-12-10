@@ -2,6 +2,7 @@
 
 const copy = {
   en: {
+    chapterLabel: "Companion chapter", standalone: "Standalone video", chapter01: "AS Level 9702 · Topic 01: Physical Quantities", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
     handoff: "One brief → Ideas → Packaging → Outline → Production notes → Review",
     duration: "Target duration", oneMinute: "1 minute", threeMinutes: "3 minutes", fiveMinutes: "5 minutes",
     angle: "Opening approach", prediction: "Ask for a prediction", demonstration: "Show a demonstration", misconception: "Challenge a misconception",
@@ -18,6 +19,7 @@ const copy = {
     ready: "Ready", draft: "Draft", completed: "Completed", pending: "Pending",
   },
   id: {
+    chapterLabel: "Bab pendamping", standalone: "Video tanpa bab", chapter01: "AS Level 9702 · Topik 01: Besaran Fisika", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
     handoff: "Satu brief → Ide → Kemasan → Outline → Catatan produksi → Tinjauan",
     duration: "Target durasi", oneMinute: "1 menit", threeMinutes: "3 menit", fiveMinutes: "5 menit",
     angle: "Cara membuka", prediction: "Minta prediksi", demonstration: "Tampilkan demonstrasi", misconception: "Bahas miskonsepsi",
@@ -93,6 +95,7 @@ function editMode(plan) {
   $("duration").value = String(brief?.duration_seconds ?? 300);
   $("angle").value = brief?.angle ?? "prediction";
   $("audience").value = brief?.audience ?? "";
+  $("chapter").value = brief?.chapter_id ?? "";
   $("objective").value = brief?.objective ?? "";
   $("cancel-edit").hidden = editingId === null;
   $("submit-plan").querySelector("[data-label]").textContent = dictionary()[editingId === null ? "run" : "update"];
@@ -125,6 +128,10 @@ function exportPlan(plan) {
     "# " + plain(pack.title || plan.topic),
     "", dictionary().boundary, "", "## " + prettyName("packaging"),
     plain(pack.description), "", plain(pack.thumbnail_concept), "",
+    ...(data.book_chapter ? [plain(data.book_chapter.chapter), plain(data.book_chapter.reading_url),
+      plain(data.book_chapter.existing_video_for_language), ""] : []),
+    ...(data.publication_target ? [dictionary().channel + ": " + plain(data.publication_target.channel_name),
+      dictionary().notConnected, ""] : []),
     "## " + prettyName("outline"), "",
     ...(data.outline ?? []).map(beat => "- " + beat.start_seconds + "–" + beat.end_seconds + " s: " + plain(beat.narration_beat) + " / " + plain(beat.shot)),
     "", "## " + prettyName("production"), "",
@@ -171,6 +178,26 @@ function renderPlans(openId) {
     const data = plan.plan;
     const sections = data && ["ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
     content.append(actions);
+    const chapter = data?.book_chapter;
+    if (chapter) {
+      const row = node("div", undefined, "chapter-links");
+      row.append(node("strong", chapter.chapter));
+      for (const [key,label,host] of [
+        ["reading_url", dictionary().reading, "sugeng-riyanto.github.io"],
+        ["existing_video_for_language", dictionary().previousVideo, "www.youtube.com"],
+      ]) {
+        try {
+          const u = new URL(chapter[key]);
+          if (u.protocol !== "https:" || u.hostname !== host || u.username || u.password) continue;
+          const a = node("a", label);
+          a.href = u.href; a.target = "_blank"; a.rel = "noopener";
+          row.append(a);
+        } catch { /* invalid saved link */ }
+      }
+      content.append(row);
+    }
+    if (data?.publication_target?.channel_name) content.append(node("p", dictionary().channel + ": " +
+      data.publication_target.channel_name + ". " + dictionary().notConnected, "quiet"));
     if (Array.isArray(data?.pipeline)) {
       const steps = node("ol", undefined, "pipeline-steps");
       for (const step of data.pipeline) {
@@ -263,7 +290,7 @@ $("plan-form").addEventListener("submit", async event => {
       method: isEdit ? "PUT" : "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ topic, language: $("language").value, brief: {
         duration_seconds: Number($("duration").value), angle: $("angle").value,
-        audience: $("audience").value, objective: $("objective").value,
+        audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value,
       }}),
     });
     const created = result?.id != null ? result : result?.record;

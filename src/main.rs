@@ -1,3 +1,4 @@
+mod catalog;
 mod pipeline;
 mod workflow;
 
@@ -263,6 +264,14 @@ fn app(store: Store) -> Router {
                 Json(json!({"status":"ok","service":"physics-ecosystem","mode":"local_demo"}))
             }),
         )
+        .route("/api/catalog", get(|| async { Json(json!({
+            "publication_target": catalog::target(),
+            "chapters": [{
+                "id": catalog::CHAPTER_ID,
+                "en": catalog::chapter(catalog::CHAPTER_ID, "en").expect("known chapter"),
+                "id_locale": catalog::chapter(catalog::CHAPTER_ID, "id").expect("known chapter")
+            }]
+        })) }))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
         .layer(DefaultBodyLimit::max(4096))

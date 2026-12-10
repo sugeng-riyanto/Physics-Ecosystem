@@ -1,4 +1,4 @@
-use crate::workflow;
+use crate::{catalog, workflow};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -16,6 +16,7 @@ pub struct Brief {
     pub angle: String,
     pub audience: String,
     pub objective: String,
+    pub chapter_id: String,
 }
 impl Default for Brief {
     fn default() -> Self {
@@ -24,6 +25,7 @@ impl Default for Brief {
             angle: default_angle(),
             audience: String::new(),
             objective: String::new(),
+            chapter_id: String::new(),
         }
     }
 }
@@ -39,6 +41,7 @@ impl Brief {
             )
             || !Self::valid_text(&self.audience)
             || !Self::valid_text(&self.objective)
+            || !matches!(self.chapter_id.as_str(), "" | catalog::CHAPTER_ID)
         {
             return None;
         }
@@ -143,6 +146,20 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
     }
     plan["schema_version"] = json!(2);
     plan["brief"] = json!(brief);
+    plan["publication_target"] = catalog::target();
+    if let Some(chapter) = catalog::chapter(&brief.chapter_id, language) {
+        let link = chapter["reading_url"].as_str().expect("known reading link");
+        let description = plan["packaging"]["description"]
+            .as_str()
+            .unwrap_or_default();
+        let cta = if id {
+            "Baca bab pendamping"
+        } else {
+            "Read the companion chapter"
+        };
+        plan["packaging"]["description"] = json!(format!("{description}\n\n{cta}: {link}"));
+        plan["book_chapter"] = chapter;
+    }
     plan["selected_idea"] = chosen_idea;
     plan["production"] = json!({
         "duration_seconds": duration,
@@ -178,6 +195,7 @@ mod tests {
                 duration_seconds: 60,
                 audience: "SMP".into(),
                 objective: "Jelaskan amplitudo.".into(),
+                chapter_id: catalog::CHAPTER_ID.into(),
             },
         );
         assert_eq!(a["selected_idea"]["id"], "misconception");
@@ -196,6 +214,14 @@ mod tests {
         assert_eq!(a["outline"][3]["answer_pause_seconds"], 3);
         assert_eq!(a["brief"]["audience"], "SMP");
         assert_eq!(a["qa"]["can_publish"], false);
+        assert_eq!(a["book_chapter"]["chapter_id"], catalog::CHAPTER_ID);
+        assert!(
+            a["packaging"]["description"]
+                .as_str()
+                .unwrap()
+                .contains("ASA-Summaries")
+        );
+        assert_eq!(a["publication_target"]["channel_id"], catalog::CHANNEL_ID);
         assert_eq!(a["pipeline"][5]["state"], "needs_human_review");
     }
 
