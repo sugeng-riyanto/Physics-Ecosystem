@@ -16,3 +16,5 @@
 #voice-takes a{display:inline-block;color:#442797}
 #voice-status[data-state=recording]{color:#a5273c;font-weight:750}
 @media(max-width:540px){.voice-choices{grid-template-columns:1fr;gap:.3rem}}
+
+#voice-takes .voice-audio-pending{display:none}

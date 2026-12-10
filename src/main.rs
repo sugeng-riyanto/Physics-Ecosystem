@@ -7,6 +7,7 @@ mod quality;
 mod source;
 mod syllabi;
 mod video;
+mod voice_storage;
 mod vidiq;
 mod workflow;
 mod worksheet;
@@ -444,7 +445,11 @@ async fn goal_options(
     }
     Ok(Json(goals::options(&r, language)))
 }
+#[cfg(test)]
 fn app(store: Store) -> Router {
+    app_with_voice(store, voice_storage::Database(None))
+}
+fn app_with_voice(store: Store, voice: voice_storage::Database) -> Router {
     Router::new()
         .route(
             "/",
@@ -505,7 +510,11 @@ fn app(store: Store) -> Router {
         .route("/api/plans/{id}/video/assets/{file}", get(video::asset))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
+        .route("/api/voice/takes", get(voice_storage::list))
+        .route("/api/voice/takes", axum::routing::post(voice_storage::save).layer(DefaultBodyLimit::max(8 * 1024 * 1024)))
+        .route("/api/voice/takes/{id}", get(voice_storage::audio).delete(voice_storage::delete))
         .layer(DefaultBodyLimit::max(128 * 1024))
+        .layer(axum::Extension(voice))
         .layer(middleware::from_fn(local_headers))
         .with_state(store)
 }
@@ -549,7 +558,7 @@ async fn main() -> Result<(), &'static str> {
             .local_addr()
             .map_err(|_| "Unable to read bind address.")?
     );
-    axum::serve(listener, app(store))
+    axum::serve(listener, app_with_voice(store, voice_storage::connect().await?))
         .await
         .map_err(|_| "HTTP server stopped.")
 }
