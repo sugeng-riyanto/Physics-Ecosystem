@@ -8,7 +8,8 @@
     en: {
       title: "Syllabus checklist", eyebrow: "CURRICULUM",
       intro: "Browse topics, track your progress, or start a content plan from a section.",
-      select: "Syllabus", source: "Open official source", done: "completed",
+      select: "Syllabus", source: "Open official source", done: "completed", map: "Download syllabus map",
+      groups: {cambridge: "Cambridge", ib: "International Baccalaureate", indonesia: "Kurikulum Indonesia", osn: "OSN Indonesia"},
       use: "Use for a plan", loading: "Loading syllabi…",
       error: "Syllabi could not be loaded.", retry: "Try again",
       empty: "No syllabi available yet.", noTopics: "No topics in this syllabus.",
@@ -19,7 +20,8 @@
     id: {
       title: "Daftar periksa silabus", eyebrow: "KURIKULUM",
       intro: "Jelajahi topik, catat kemajuan, atau buat rencana konten dari satu bagian silabus.",
-      select: "Silabus", source: "Buka sumber resmi", done: "selesai",
+      select: "Silabus", source: "Buka sumber resmi", done: "selesai", map: "Unduh peta silabus",
+      groups: {cambridge: "Cambridge", ib: "International Baccalaureate", indonesia: "Kurikulum Indonesia", osn: "OSN Indonesia"},
       use: "Pakai untuk rencana", loading: "Memuat silabus…",
       error: "Silabus tidak dapat dimuat.", retry: "Coba lagi",
       empty: "Belum ada silabus.", noTopics: "Silabus ini belum memiliki topik.",
@@ -70,7 +72,7 @@
   function normalize(raw) {
     if (!Array.isArray(raw)) throw Error("Invalid syllabus response");
     return raw.filter(s => s && typeof s.id === "string" && typeof s.title === "string").map(s => ({
-      id: s.id, title: s.title, sourceUrl: s.source_url, language: s.language === "id" ? "id" : "en",
+      id: s.id, title: s.title, group: s.group, sourceUrl: s.source_url, language: s.language === "id" ? "id" : "en",
       topics: (Array.isArray(s.topics) ? s.topics : []).filter(t => t && typeof t.title === "string").map(t => ({
         title: t.title,
         sections: (Array.isArray(t.sections) ? t.sections : []).filter(x => x && typeof x.id === "string" && typeof x.title === "string"),
@@ -133,11 +135,21 @@
       selectedId = active.id;
       const select = el("select");
       select.id = "syllabus-picker";
+      const groups = new Map();
       for (const syllabus of syllabi) {
         const option = el("option", syllabus.title);
         option.value = syllabus.id;
         option.lang = syllabus.language;
-        select.append(option);
+        const label = Object.hasOwn(copy.groups, syllabus.group) ? copy.groups[syllabus.group] : "";
+        if (label) {
+          if (!groups.has(label)) {
+            const group = el("optgroup");
+            group.label = label;
+            groups.set(label, group);
+            select.append(group);
+          }
+          groups.get(label).append(option);
+        } else select.append(option);
       }
       select.value = selectedId;
       select.addEventListener("change", () => { selectedId = select.value; render(true); });
@@ -149,6 +161,10 @@
       controls.append(control);
       const source = officialLink(active, copy);
       if (source) controls.append(source);
+      const mapLink = el("a", copy.map, "syllabus-source");
+      mapLink.href = "/syllabus-map.md";
+      mapLink.download = "Physics-Ecosystem-Syllabus-Map.md";
+      controls.append(mapLink);
       content.append(controls);
 
       const sections = active.topics.flatMap(t => t.sections);

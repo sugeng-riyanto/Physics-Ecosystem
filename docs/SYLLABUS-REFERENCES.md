@@ -27,4 +27,6 @@ Nama dokumen masukan membantu menemukan referensi asli. Tautan Drive tidak dican
 
 ## Checklist di Creator Studio
 
+[Peta lengkap topik dan bagian yang tersedia di Creator Studio](SYLLABUS-MAP.md) disusun dari dataset aplikasi yang sama.
+
 Pemetaan navigasi ada di [`data/syllabi.json`](../data/syllabi.json): Silabus → Topik → Bagian. Ini pengelompokan editorial untuk merencanakan konten, **bukan salinan silabus atau daftar lengkap tujuan resmi**. Cek edisi, tingkat, dan nomor tujuan di dokumen sumber saat menyusun materi. Centang menandai kemajuan pribadi di browser yang sama dan bisa dilepas; centang tidak menandai sertifikasi, keselarasan resmi, atau status tayang. ID bagian yang sudah digunakan harus dipertahankan agar checklist tidak hilang saat indeks ditata ulang.

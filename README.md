@@ -6,7 +6,7 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 ## Referensi kurikulum
 
-[Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) mencakup Cambridge, Kurikulum Indonesia, IB, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
+[Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) dan [Peta Silabus per Topik dan Bagian](docs/SYLLABUS-MAP.md) mencakup Cambridge, Kurikulum Indonesia, IB, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
 
 ## Jalankan di laptop
 

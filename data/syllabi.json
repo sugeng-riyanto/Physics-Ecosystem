@@ -1,102 +1,97 @@
 [
   {
-    "id": "cam-9702-25-27",
-    "title": "Cambridge AS & A Level Physics 9702 (2025–2027)",
-    "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
+    "id": "cam-0893-fw",
+    "title": "Cambridge Lower Secondary Science 0893",
+    "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/science/",
     "topics": [
       {
-        "title": "Physical quantities and experimental skills",
+        "title": "Scientific enquiry in context",
         "sections": [
           {
-            "id": "cam-9702-25-27-01-1",
-            "title": "SI units, dimensions, and conversions"
+            "id": "cam-0893-fw-01-1",
+            "title": "Questions, predictions, and fair tests"
           },
           {
-            "id": "cam-9702-25-27-01-2",
-            "title": "Uncertainties, graphs, and vectors"
+            "id": "cam-0893-fw-01-2",
+            "title": "Measurement, graphs, and evidence-based conclusions"
+          },
+          {
+            "id": "cam-0893-fw-01-3",
+            "title": "Repeat readings and compare the strength of conclusions"
           }
         ]
       },
       {
-        "title": "AS mechanics",
+        "title": "Physics",
         "sections": [
           {
-            "id": "cam-9702-25-27-02-1",
-            "title": "Kinematics, dynamics, and equilibrium"
+            "id": "cam-0893-fw-02-1",
+            "title": "Motion, forces, and energy transfer"
           },
           {
-            "id": "cam-9702-25-27-02-2",
-            "title": "Momentum, work, energy, and power"
+            "id": "cam-0893-fw-02-2",
+            "title": "Sound, light, electricity, and magnetism"
+          },
+          {
+            "id": "cam-0893-fw-02-3",
+            "title": "Simple circuit models and how components affect a circuit"
           }
         ]
       },
       {
-        "title": "AS materials and waves",
+        "title": "Chemistry",
         "sections": [
           {
-            "id": "cam-9702-25-27-03-1",
-            "title": "Deformation and material properties"
+            "id": "cam-0893-fw-03-1",
+            "title": "Particle models and material properties"
           },
           {
-            "id": "cam-9702-25-27-03-2",
-            "title": "Waves, interference, and diffraction"
+            "id": "cam-0893-fw-03-2",
+            "title": "Changes in matter and separating mixtures"
+          },
+          {
+            "id": "cam-0893-fw-03-3",
+            "title": "Compare properties and choose a suitable separation method"
           }
         ]
       },
       {
-        "title": "AS electricity and particles",
+        "title": "Biology",
         "sections": [
           {
-            "id": "cam-9702-25-27-04-1",
-            "title": "Current, resistance, and DC circuits"
+            "id": "cam-0893-fw-04-1",
+            "title": "Cells, organs, and body functions"
           },
           {
-            "id": "cam-9702-25-27-04-2",
-            "title": "Atomic structure and fundamental particles"
+            "id": "cam-0893-fw-04-2",
+            "title": "Biodiversity and ecosystems"
+          },
+          {
+            "id": "cam-0893-fw-04-3",
+            "title": "Food webs, habitat changes, and observations"
           }
         ]
       },
       {
-        "title": "A Level mechanics and thermal physics",
+        "title": "Earth and space",
         "sections": [
           {
-            "id": "cam-9702-25-27-05-1",
-            "title": "Circular motion, gravitation, and oscillations"
+            "id": "cam-0893-fw-05-1",
+            "title": "Earth, the Moon, and the Solar System"
           },
           {
-            "id": "cam-9702-25-27-05-2",
-            "title": "Ideal gases and thermodynamic processes"
-          }
-        ]
-      },
-      {
-        "title": "A Level fields and circuits",
-        "sections": [
-          {
-            "id": "cam-9702-25-27-06-1",
-            "title": "Electric fields, capacitance, and magnetic fields"
+            "id": "cam-0893-fw-05-2",
+            "title": "Resources and the impact of human activity"
           },
           {
-            "id": "cam-9702-25-27-06-2",
-            "title": "Electromagnetic induction and alternating currents"
-          }
-        ]
-      },
-      {
-        "title": "A Level modern physics and applications",
-        "sections": [
-          {
-            "id": "cam-9702-25-27-07-1",
-            "title": "Quantum physics and nuclear processes"
-          },
-          {
-            "id": "cam-9702-25-27-07-2",
-            "title": "Medical imaging, astronomy, and cosmology"
+            "id": "cam-0893-fw-05-3",
+            "title": "Use a model to explain a repeating sky pattern"
           }
         ]
       }
     ],
-    "language": "en"
+    "language": "en",
+    "group": "cambridge"
   },
   {
     "id": "cam-0625-26-28",
@@ -113,6 +108,14 @@
           {
             "id": "cam-0625-26-28-01-2",
             "title": "Energy, power, momentum, and pressure"
+          },
+          {
+            "id": "cam-0625-26-28-01-3",
+            "title": "Read distance–time and speed–time graphs"
+          },
+          {
+            "id": "cam-0625-26-28-01-4",
+            "title": "Use a moment balance to solve an equilibrium problem"
           }
         ]
       },
@@ -126,6 +129,10 @@
           {
             "id": "cam-0625-26-28-02-2",
             "title": "Heating and thermal energy transfer"
+          },
+          {
+            "id": "cam-0625-26-28-02-3",
+            "title": "Compare conduction, convection, and radiation in an everyday object"
           }
         ]
       },
@@ -139,6 +146,10 @@
           {
             "id": "cam-0625-26-28-03-2",
             "title": "Sound and the electromagnetic spectrum"
+          },
+          {
+            "id": "cam-0625-26-28-03-3",
+            "title": "Ray diagrams and interpreting a wave trace"
           }
         ]
       },
@@ -152,6 +163,10 @@
           {
             "id": "cam-0625-26-28-04-2",
             "title": "Magnetic fields, motors, and induction"
+          },
+          {
+            "id": "cam-0625-26-28-04-3",
+            "title": "Series and parallel circuits; household electrical safety"
           }
         ]
       },
@@ -165,6 +180,10 @@
           {
             "id": "cam-0625-26-28-05-2",
             "title": "Decay, half-life, and radiation safety"
+          },
+          {
+            "id": "cam-0625-26-28-05-3",
+            "title": "Distinguish background radiation from measured count rate"
           }
         ]
       },
@@ -178,204 +197,295 @@
           {
             "id": "cam-0625-26-28-06-2",
             "title": "Stars, galaxies, and cosmological evidence"
+          },
+          {
+            "id": "cam-0625-26-28-06-3",
+            "title": "Use observations to compare models of stellar evolution"
           }
         ]
       }
     ],
-    "language": "en"
+    "language": "en",
+    "group": "cambridge"
   },
   {
-    "id": "cam-0893-fw",
-    "title": "Cambridge Lower Secondary Science 0893",
-    "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/science/",
+    "id": "cam-9702-25-27",
+    "title": "Cambridge AS & A Level Physics 9702 (2025–2027)",
+    "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
     "topics": [
       {
-        "title": "Scientific enquiry in context",
+        "title": "Physical quantities and experimental skills",
         "sections": [
           {
-            "id": "cam-0893-fw-01-1",
-            "title": "Questions, predictions, and fair tests"
+            "id": "cam-9702-25-27-01-1",
+            "title": "SI units, dimensions, and conversions"
           },
           {
-            "id": "cam-0893-fw-01-2",
-            "title": "Measurement, graphs, and evidence-based conclusions"
+            "id": "cam-9702-25-27-01-2",
+            "title": "Uncertainties, graphs, and vectors"
+          },
+          {
+            "id": "cam-9702-25-27-01-3",
+            "title": "Estimate uncertainty from an instrument or repeated readings"
+          },
+          {
+            "id": "cam-9702-25-27-01-4",
+            "title": "Dimensional checks and limitations of dimensional arguments"
           }
         ]
       },
       {
-        "title": "Physics",
+        "title": "AS mechanics",
         "sections": [
           {
-            "id": "cam-0893-fw-02-1",
-            "title": "Motion, forces, and energy transfer"
+            "id": "cam-9702-25-27-02-1",
+            "title": "Kinematics, dynamics, and equilibrium"
           },
           {
-            "id": "cam-0893-fw-02-2",
-            "title": "Sound, light, electricity, and magnetism"
+            "id": "cam-9702-25-27-02-2",
+            "title": "Momentum, work, energy, and power"
+          },
+          {
+            "id": "cam-9702-25-27-02-3",
+            "title": "Use free-body diagrams and graph gradients"
+          },
+          {
+            "id": "cam-9702-25-27-02-4",
+            "title": "Apply conservation of momentum in a new context"
           }
         ]
       },
       {
-        "title": "Chemistry",
+        "title": "AS materials and waves",
         "sections": [
           {
-            "id": "cam-0893-fw-03-1",
-            "title": "Particle models and material properties"
+            "id": "cam-9702-25-27-03-1",
+            "title": "Deformation and material properties"
           },
           {
-            "id": "cam-0893-fw-03-2",
-            "title": "Changes in matter and separating mixtures"
+            "id": "cam-9702-25-27-03-2",
+            "title": "Waves, interference, and diffraction"
+          },
+          {
+            "id": "cam-9702-25-27-03-3",
+            "title": "Stress, strain, and elastic energy"
+          },
+          {
+            "id": "cam-9702-25-27-03-4",
+            "title": "Use path difference to predict interference"
           }
         ]
       },
       {
-        "title": "Biology",
+        "title": "AS electricity and particles",
         "sections": [
           {
-            "id": "cam-0893-fw-04-1",
-            "title": "Cells, organs, and body functions"
+            "id": "cam-9702-25-27-04-1",
+            "title": "Current, resistance, and DC circuits"
           },
           {
-            "id": "cam-0893-fw-04-2",
-            "title": "Biodiversity and ecosystems"
+            "id": "cam-9702-25-27-04-2",
+            "title": "Atomic structure and fundamental particles"
+          },
+          {
+            "id": "cam-9702-25-27-04-3",
+            "title": "Internal resistance, potential dividers, and Kirchhoff’s laws"
+          },
+          {
+            "id": "cam-9702-25-27-04-4",
+            "title": "Use conservation ideas in particle interactions"
           }
         ]
       },
       {
-        "title": "Earth and space",
+        "title": "A Level mechanics and thermal physics",
         "sections": [
           {
-            "id": "cam-0893-fw-05-1",
-            "title": "Earth, the Moon, and the Solar System"
+            "id": "cam-9702-25-27-05-1",
+            "title": "Circular motion, gravitation, and oscillations"
           },
           {
-            "id": "cam-0893-fw-05-2",
-            "title": "Resources and the impact of human activity"
+            "id": "cam-9702-25-27-05-2",
+            "title": "Ideal gases and thermodynamic processes"
+          },
+          {
+            "id": "cam-9702-25-27-05-3",
+            "title": "Circular forces, gravitation, and orbital reasoning"
+          },
+          {
+            "id": "cam-9702-25-27-05-4",
+            "title": "Compare gas processes using pressure–volume graphs"
+          }
+        ]
+      },
+      {
+        "title": "A Level fields and circuits",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-06-1",
+            "title": "Electric fields, capacitance, and magnetic fields"
+          },
+          {
+            "id": "cam-9702-25-27-06-2",
+            "title": "Electromagnetic induction and alternating currents"
+          },
+          {
+            "id": "cam-9702-25-27-06-3",
+            "title": "Capacitor charging and energy"
+          },
+          {
+            "id": "cam-9702-25-27-06-4",
+            "title": "Magnetic forces and interpreting induced-emf graphs"
+          }
+        ]
+      },
+      {
+        "title": "A Level modern physics and applications",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-07-1",
+            "title": "Quantum physics and nuclear processes"
+          },
+          {
+            "id": "cam-9702-25-27-07-2",
+            "title": "Medical imaging, astronomy, and cosmology"
+          },
+          {
+            "id": "cam-9702-25-27-07-3",
+            "title": "The photoelectric effect and evidence for wave–particle behaviour"
+          },
+          {
+            "id": "cam-9702-25-27-07-4",
+            "title": "Radioactive decay and mass–energy in nuclear reactions"
+          },
+          {
+            "id": "cam-9702-25-27-07-5",
+            "title": "Use physical evidence to compare astronomical models"
           }
         ]
       }
     ],
-    "language": "en"
+    "language": "en",
+    "group": "cambridge"
   },
   {
-    "id": "id-cp-fisika",
-    "title": "Kurikulum Indonesia · CP Fisika SMA/MA",
-    "source_url": "https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/sd-sma/fisika/",
+    "id": "ib-dp-phy-2025",
+    "title": "IB Diploma Programme Physics (SL/HL, first assessment 2025)",
+    "source_url": "https://ibo.org/programmes/diploma-programme/curriculum/sciences/physics/",
     "topics": [
       {
-        "title": "Keterampilan proses",
+        "title": "Space, time, and motion",
         "sections": [
           {
-            "id": "id-cp-fisika-01-1",
-            "title": "Pengukuran dan perencanaan penyelidikan"
+            "id": "ib-dp-phy-2025-01-1",
+            "title": "Kinematics, forces, and momentum"
           },
           {
-            "id": "id-cp-fisika-01-2",
-            "title": "Analisis data dan komunikasi hasil"
+            "id": "ib-dp-phy-2025-01-2",
+            "title": "Energy, rotation, and relativity at the appropriate level"
+          },
+          {
+            "id": "ib-dp-phy-2025-01-3",
+            "title": "Graphical models of motion and constraints on a physical system"
+          },
+          {
+            "id": "ib-dp-phy-2025-01-4",
+            "title": "Distinguish momentum from energy conservation"
           }
         ]
       },
       {
-        "title": "Gerak dan gaya",
+        "title": "Particulate and thermal models",
         "sections": [
           {
-            "id": "id-cp-fisika-02-1",
-            "title": "Vektor, kinematika, dan dinamika"
+            "id": "ib-dp-phy-2025-02-1",
+            "title": "Thermal energy transfer and gases"
           },
           {
-            "id": "id-cp-fisika-02-2",
-            "title": "Momentum, energi, dan penerapan mekanika"
+            "id": "ib-dp-phy-2025-02-2",
+            "title": "Thermodynamics and basic circuits"
+          },
+          {
+            "id": "ib-dp-phy-2025-02-3",
+            "title": "Pressure, volume, and particle-level explanations"
+          },
+          {
+            "id": "ib-dp-phy-2025-02-4",
+            "title": "Reason about circuit observations using energy transfers"
           }
         ]
       },
       {
-        "title": "Fluida dan termal",
+        "title": "Wave behaviour",
         "sections": [
           {
-            "id": "id-cp-fisika-03-1",
-            "title": "Fluida diam dan bergerak"
+            "id": "ib-dp-phy-2025-03-1",
+            "title": "Oscillations, wave models, and wave phenomena"
           },
           {
-            "id": "id-cp-fisika-03-2",
-            "title": "Kalor dan termodinamika"
+            "id": "ib-dp-phy-2025-03-2",
+            "title": "Interference, resonance, and the Doppler effect"
+          },
+          {
+            "id": "ib-dp-phy-2025-03-3",
+            "title": "Model wave superposition and standing waves"
           }
         ]
       },
       {
-        "title": "Getaran dan gelombang",
+        "title": "Fields",
         "sections": [
           {
-            "id": "id-cp-fisika-04-1",
-            "title": "Gelombang mekanik dan superposisi"
+            "id": "ib-dp-phy-2025-04-1",
+            "title": "Gravitational, electric, and magnetic fields"
           },
           {
-            "id": "id-cp-fisika-04-2",
-            "title": "Bunyi dan penerapan gelombang"
+            "id": "ib-dp-phy-2025-04-2",
+            "title": "Motion in fields and electromagnetic induction"
+          },
+          {
+            "id": "ib-dp-phy-2025-04-3",
+            "title": "Compare force, field strength, and potential"
           }
         ]
       },
       {
-        "title": "Kelistrikan, magnet, dan fisika modern",
+        "title": "Atomic and nuclear physics",
         "sections": [
           {
-            "id": "id-cp-fisika-05-1",
-            "title": "Rangkaian, medan, dan induksi"
+            "id": "ib-dp-phy-2025-05-1",
+            "title": "Atomic models, quantum physics, and radioactivity"
           },
           {
-            "id": "id-cp-fisika-05-2",
-            "title": "Kuantum, teknologi modern, dan dasar digital"
+            "id": "ib-dp-phy-2025-05-2",
+            "title": "Fission, fusion, and applications"
+          },
+          {
+            "id": "ib-dp-phy-2025-05-3",
+            "title": "Explain a measurement using an atomic or nuclear model"
+          }
+        ]
+      },
+      {
+        "title": "Scientific investigation",
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-06-1",
+            "title": "Planning and collecting evidence"
+          },
+          {
+            "id": "ib-dp-phy-2025-06-2",
+            "title": "Analysis, evaluation, and communication"
+          },
+          {
+            "id": "ib-dp-phy-2025-06-3",
+            "title": "Use uncertainty and assumptions to judge an investigation"
           }
         ]
       }
     ],
-    "language": "id"
-  },
-  {
-    "id": "id-k13-fisika-2018",
-    "title": "K13 · KI/KD Fisika SMA/MA (2018, historis)",
-    "source_url": "https://peraturan.go.id/id/permendikbud-no-37-tahun-2018",
-    "topics": [
-      {
-        "title": "Kelas X",
-        "sections": [
-          {
-            "id": "id-k13-fisika-2018-01-1",
-            "title": "Pengukuran, gerak, dan hukum Newton"
-          },
-          {
-            "id": "id-k13-fisika-2018-01-2",
-            "title": "Energi, momentum, dan getaran"
-          }
-        ]
-      },
-      {
-        "title": "Kelas XI",
-        "sections": [
-          {
-            "id": "id-k13-fisika-2018-02-1",
-            "title": "Rotasi, elastisitas, fluida, dan termal"
-          },
-          {
-            "id": "id-k13-fisika-2018-02-2",
-            "title": "Gelombang, bunyi, cahaya, dan alat optik"
-          }
-        ]
-      },
-      {
-        "title": "Kelas XII",
-        "sections": [
-          {
-            "id": "id-k13-fisika-2018-03-1",
-            "title": "Listrik, magnet, dan radiasi elektromagnetik"
-          },
-          {
-            "id": "id-k13-fisika-2018-03-2",
-            "title": "Relativitas, kuantum, teknologi digital, dan nuklir"
-          }
-        ]
-      }
-    ],
-    "language": "id"
+    "language": "en",
+    "group": "ib"
   },
   {
     "id": "id-cp-ipa",
@@ -392,6 +502,10 @@
           {
             "id": "id-cp-ipa-01-2",
             "title": "Eksperimen, representasi data, dan evaluasi"
+          },
+          {
+            "id": "id-cp-ipa-01-3",
+            "title": "Bandingkan ketelitian alat dan kualitas data"
           }
         ]
       },
@@ -405,6 +519,10 @@
           {
             "id": "id-cp-ipa-02-2",
             "title": "Suhu, kalor, dan perpindahan energi"
+          },
+          {
+            "id": "id-cp-ipa-02-3",
+            "title": "Jelaskan perubahan wujud dengan model partikel"
           }
         ]
       },
@@ -418,6 +536,14 @@
           {
             "id": "id-cp-ipa-03-2",
             "title": "Getaran, gelombang, listrik, dan magnet"
+          },
+          {
+            "id": "id-cp-ipa-03-3",
+            "title": "Gunakan contoh sehari-hari untuk membedakan gaya, kerja, dan energi"
+          },
+          {
+            "id": "id-cp-ipa-03-4",
+            "title": "Sambungkan rangkaian sederhana dan tafsirkan hasilnya"
           }
         ]
       },
@@ -431,6 +557,10 @@
           {
             "id": "id-cp-ipa-04-2",
             "title": "Interaksi ekosistem dan bioteknologi"
+          },
+          {
+            "id": "id-cp-ipa-04-3",
+            "title": "Pakai bagan atau model untuk menjelaskan satu proses dalam organisme"
           }
         ]
       },
@@ -444,126 +574,57 @@
           {
             "id": "id-cp-ipa-05-2",
             "title": "Lingkungan dan mitigasi perubahan iklim"
+          },
+          {
+            "id": "id-cp-ipa-05-3",
+            "title": "Pakai model untuk menjelaskan fase Bulan atau gerhana"
           }
         ]
       }
     ],
-    "language": "id"
+    "language": "id",
+    "group": "indonesia"
   },
   {
-    "id": "ib-dp-phy-2025",
-    "title": "IB Diploma Programme Physics (SL/HL, asesmen mulai 2025)",
-    "source_url": "https://ibo.org/programmes/diploma-programme/curriculum/sciences/physics/",
+    "id": "id-cp-fisika",
+    "title": "Kurikulum Indonesia · CP Fisika SMA/MA",
+    "source_url": "https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/sd-sma/fisika/",
     "topics": [
       {
-        "title": "Space, time, and motion",
+        "title": "Keterampilan proses",
         "sections": [
           {
-            "id": "ib-dp-phy-2025-01-1",
-            "title": "Kinematics, forces, and momentum"
+            "id": "id-cp-fisika-01-1",
+            "title": "Pengukuran dan perencanaan penyelidikan"
           },
           {
-            "id": "ib-dp-phy-2025-01-2",
-            "title": "Energy, rotation, and relativity at the appropriate level"
+            "id": "id-cp-fisika-01-2",
+            "title": "Analisis data dan komunikasi hasil"
+          },
+          {
+            "id": "id-cp-fisika-01-3",
+            "title": "Tafsirkan gradien, satuan, dan ketidakpastian hasil"
           }
         ]
       },
       {
-        "title": "Particulate and thermal models",
+        "title": "Gerak dan gaya",
         "sections": [
           {
-            "id": "ib-dp-phy-2025-02-1",
-            "title": "Thermal energy transfer and gases"
+            "id": "id-cp-fisika-02-1",
+            "title": "Vektor, kinematika, dan dinamika"
           },
           {
-            "id": "ib-dp-phy-2025-02-2",
-            "title": "Thermodynamics and basic circuits"
-          }
-        ]
-      },
-      {
-        "title": "Wave behaviour",
-        "sections": [
-          {
-            "id": "ib-dp-phy-2025-03-1",
-            "title": "Oscillations, wave models, and wave phenomena"
+            "id": "id-cp-fisika-02-2",
+            "title": "Momentum, energi, dan penerapan mekanika"
           },
           {
-            "id": "ib-dp-phy-2025-03-2",
-            "title": "Interference, resonance, and the Doppler effect"
-          }
-        ]
-      },
-      {
-        "title": "Fields",
-        "sections": [
-          {
-            "id": "ib-dp-phy-2025-04-1",
-            "title": "Gravitational, electric, and magnetic fields"
+            "id": "id-cp-fisika-02-3",
+            "title": "Gunakan diagram gaya dan grafik gerak"
           },
           {
-            "id": "ib-dp-phy-2025-04-2",
-            "title": "Motion in fields and electromagnetic induction"
-          }
-        ]
-      },
-      {
-        "title": "Atomic and nuclear physics",
-        "sections": [
-          {
-            "id": "ib-dp-phy-2025-05-1",
-            "title": "Atomic models, quantum physics, and radioactivity"
-          },
-          {
-            "id": "ib-dp-phy-2025-05-2",
-            "title": "Fission, fusion, and applications"
-          }
-        ]
-      },
-      {
-        "title": "Scientific investigation",
-        "sections": [
-          {
-            "id": "ib-dp-phy-2025-06-1",
-            "title": "Planning and collecting evidence"
-          },
-          {
-            "id": "ib-dp-phy-2025-06-2",
-            "title": "Analysis, evaluation, and communication"
-          }
-        ]
-      }
-    ],
-    "language": "en"
-  },
-  {
-    "id": "osn-sma-fisika-2026",
-    "title": "OSK/OSN 2026 · Fisika SMA",
-    "source_url": "https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf#page=61",
-    "topics": [
-      {
-        "title": "Dasar pemecahan masalah",
-        "sections": [
-          {
-            "id": "osn-sma-fisika-2026-01-1",
-            "title": "Estimasi, satuan, dimensi, dan vektor"
-          },
-          {
-            "id": "osn-sma-fisika-2026-01-2",
-            "title": "Pemodelan, grafik, dan pengecekan batas hasil"
-          }
-        ]
-      },
-      {
-        "title": "Mekanika olimpiade",
-        "sections": [
-          {
-            "id": "osn-sma-fisika-2026-02-1",
-            "title": "Kinematika, dinamika, gravitasi, dan gerak melingkar"
-          },
-          {
-            "id": "osn-sma-fisika-2026-02-2",
-            "title": "Konservasi, tumbukan, rotasi, dan keseimbangan"
+            "id": "id-cp-fisika-02-4",
+            "title": "Pilih model konservasi energi atau momentum"
           }
         ]
       },
@@ -571,12 +632,20 @@
         "title": "Fluida dan termal",
         "sections": [
           {
-            "id": "osn-sma-fisika-2026-03-1",
-            "title": "Hidrostatika dan aliran fluida"
+            "id": "id-cp-fisika-03-1",
+            "title": "Fluida diam dan bergerak"
           },
           {
-            "id": "osn-sma-fisika-2026-03-2",
-            "title": "Kalor, gas ideal, dan termodinamika"
+            "id": "id-cp-fisika-03-2",
+            "title": "Kalor dan termodinamika"
+          },
+          {
+            "id": "id-cp-fisika-03-3",
+            "title": "Terapkan model tekanan, gaya apung, atau kontinuitas"
+          },
+          {
+            "id": "id-cp-fisika-03-4",
+            "title": "Bandingkan model perpindahan kalor"
           }
         ]
       },
@@ -584,43 +653,115 @@
         "title": "Getaran dan gelombang",
         "sections": [
           {
-            "id": "osn-sma-fisika-2026-04-1",
-            "title": "Osilasi, gelombang, dan resonansi"
+            "id": "id-cp-fisika-04-1",
+            "title": "Gelombang mekanik dan superposisi"
           },
           {
-            "id": "osn-sma-fisika-2026-04-2",
-            "title": "Resonansi dan analisis bentuk gelombang"
+            "id": "id-cp-fisika-04-2",
+            "title": "Bunyi dan penerapan gelombang"
+          },
+          {
+            "id": "id-cp-fisika-04-3",
+            "title": "Jelaskan resonansi dan batas pendekatan model"
           }
         ]
       },
       {
-        "title": "Listrik dan magnet",
+        "title": "Kelistrikan, magnet, dan fisika modern",
         "sections": [
           {
-            "id": "osn-sma-fisika-2026-05-1",
-            "title": "Elektrostatika dan rangkaian"
+            "id": "id-cp-fisika-05-1",
+            "title": "Rangkaian, medan, dan induksi"
           },
           {
-            "id": "osn-sma-fisika-2026-05-2",
-            "title": "Gaya magnet dan induksi"
-          }
-        ]
-      },
-      {
-        "title": "Praktikum",
-        "sections": [
-          {
-            "id": "osn-sma-fisika-2026-06-1",
-            "title": "Perancangan pengukuran dan eksperimen"
+            "id": "id-cp-fisika-05-2",
+            "title": "Kuantum, teknologi modern, dan dasar digital"
           },
           {
-            "id": "osn-sma-fisika-2026-06-2",
-            "title": "Keterampilan eksperimen dan analisis data"
+            "id": "id-cp-fisika-05-3",
+            "title": "Bedakan medan, gaya, dan sumber induksi"
+          },
+          {
+            "id": "id-cp-fisika-05-4",
+            "title": "Pilih contoh penerapan fisika modern atau teknologi digital"
           }
         ]
       }
     ],
-    "language": "id"
+    "language": "id",
+    "group": "indonesia"
+  },
+  {
+    "id": "id-k13-fisika-2018",
+    "title": "K13 · KI/KD Fisika SMA/MA (2018, historis)",
+    "source_url": "https://peraturan.go.id/id/permendikbud-no-37-tahun-2018",
+    "topics": [
+      {
+        "title": "Kelas X",
+        "sections": [
+          {
+            "id": "id-k13-fisika-2018-01-1",
+            "title": "Pengukuran, gerak, dan hukum Newton"
+          },
+          {
+            "id": "id-k13-fisika-2018-01-2",
+            "title": "Energi, momentum, dan getaran"
+          },
+          {
+            "id": "id-k13-fisika-2018-01-3",
+            "title": "Gerak lurus, parabola, dan melingkar melalui grafik atau model"
+          },
+          {
+            "id": "id-k13-fisika-2018-01-4",
+            "title": "Tumbukan dan osilasi pada studi kasus"
+          }
+        ]
+      },
+      {
+        "title": "Kelas XI",
+        "sections": [
+          {
+            "id": "id-k13-fisika-2018-02-1",
+            "title": "Rotasi, elastisitas, fluida, dan termal"
+          },
+          {
+            "id": "id-k13-fisika-2018-02-2",
+            "title": "Gelombang, bunyi, cahaya, dan alat optik"
+          },
+          {
+            "id": "id-k13-fisika-2018-02-3",
+            "title": "Keseimbangan benda tegar dan penerapan fluida"
+          },
+          {
+            "id": "id-k13-fisika-2018-02-4",
+            "title": "Tafsirkan gejala gelombang dan pembentukan bayangan"
+          }
+        ]
+      },
+      {
+        "title": "Kelas XII",
+        "sections": [
+          {
+            "id": "id-k13-fisika-2018-03-1",
+            "title": "Listrik, magnet, dan radiasi elektromagnetik"
+          },
+          {
+            "id": "id-k13-fisika-2018-03-2",
+            "title": "Relativitas, kuantum, teknologi digital, dan nuklir"
+          },
+          {
+            "id": "id-k13-fisika-2018-03-3",
+            "title": "Bedakan rangkaian arus searah dan bolak-balik"
+          },
+          {
+            "id": "id-k13-fisika-2018-03-4",
+            "title": "Hubungkan model kuantum, inti, dan aplikasi teknologi"
+          }
+        ]
+      }
+    ],
+    "language": "id",
+    "group": "indonesia"
   },
   {
     "id": "osn-smp-ipa-2026",
@@ -637,6 +778,10 @@
           {
             "id": "osn-smp-ipa-2026-01-2",
             "title": "Variabel, tabel, grafik, dan interpretasi"
+          },
+          {
+            "id": "osn-smp-ipa-2026-01-3",
+            "title": "Tentukan variabel kontrol dan baca hasil eksperimen"
           }
         ]
       },
@@ -650,6 +795,10 @@
           {
             "id": "osn-smp-ipa-2026-02-2",
             "title": "Kerja, energi, suhu, dan kalor"
+          },
+          {
+            "id": "osn-smp-ipa-2026-02-3",
+            "title": "Gabungkan tekanan, gaya, dan energi dalam satu soal"
           }
         ]
       },
@@ -663,6 +812,10 @@
           {
             "id": "osn-smp-ipa-2026-03-2",
             "title": "Listrik, magnet, dan rangkaian dasar"
+          },
+          {
+            "id": "osn-smp-ipa-2026-03-3",
+            "title": "Gunakan diagram sinar atau skema rangkaian untuk menguji dugaan"
           }
         ]
       },
@@ -676,6 +829,10 @@
           {
             "id": "osn-smp-ipa-2026-04-2",
             "title": "Perubahan fisika dan kimia"
+          },
+          {
+            "id": "osn-smp-ipa-2026-04-3",
+            "title": "Bandingkan jenis perubahan melalui bukti pengamatan"
           }
         ]
       },
@@ -689,6 +846,10 @@
           {
             "id": "osn-smp-ipa-2026-05-2",
             "title": "Hereditas, ekologi, dan respons lingkungan"
+          },
+          {
+            "id": "osn-smp-ipa-2026-05-3",
+            "title": "Tafsirkan pola pewarisan atau data ekosistem"
           }
         ]
       },
@@ -702,10 +863,130 @@
           {
             "id": "osn-smp-ipa-2026-06-2",
             "title": "Soal integrasi IPA dan penalaran berbasis bukti"
+          },
+          {
+            "id": "osn-smp-ipa-2026-06-3",
+            "title": "Periksa asumsi model Bumi–Bulan–Matahari dalam soal"
           }
         ]
       }
     ],
-    "language": "id"
+    "language": "id",
+    "group": "osn"
+  },
+  {
+    "id": "osn-sma-fisika-2026",
+    "title": "OSK/OSN 2026 · Fisika SMA",
+    "source_url": "https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf#page=61",
+    "topics": [
+      {
+        "title": "Dasar pemecahan masalah",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-01-1",
+            "title": "Estimasi, satuan, dimensi, dan vektor"
+          },
+          {
+            "id": "osn-sma-fisika-2026-01-2",
+            "title": "Pemodelan, grafik, dan pengecekan batas hasil"
+          },
+          {
+            "id": "osn-sma-fisika-2026-01-3",
+            "title": "Pilih pendekatan pemecahan masalah dan uji dimensi jawaban"
+          }
+        ]
+      },
+      {
+        "title": "Mekanika olimpiade",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-02-1",
+            "title": "Kinematika, dinamika, gravitasi, dan gerak melingkar"
+          },
+          {
+            "id": "osn-sma-fisika-2026-02-2",
+            "title": "Konservasi, tumbukan, rotasi, dan keseimbangan"
+          },
+          {
+            "id": "osn-sma-fisika-2026-02-3",
+            "title": "Tumbukan dan gerak pusat massa"
+          },
+          {
+            "id": "osn-sma-fisika-2026-02-4",
+            "title": "Rotasi, syarat kesetimbangan, dan momentum sudut"
+          }
+        ]
+      },
+      {
+        "title": "Fluida dan termal",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-03-1",
+            "title": "Hidrostatika dan aliran fluida"
+          },
+          {
+            "id": "osn-sma-fisika-2026-03-2",
+            "title": "Kalor, gas ideal, dan termodinamika"
+          },
+          {
+            "id": "osn-sma-fisika-2026-03-3",
+            "title": "Hubungkan tekanan, aliran, dan kekekalan energi"
+          }
+        ]
+      },
+      {
+        "title": "Getaran dan gelombang",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-04-1",
+            "title": "Osilasi, gelombang, dan resonansi"
+          },
+          {
+            "id": "osn-sma-fisika-2026-04-2",
+            "title": "Resonansi dan analisis bentuk gelombang"
+          },
+          {
+            "id": "osn-sma-fisika-2026-04-3",
+            "title": "Gunakan persamaan osilasi dan tafsirkan fase dari grafik"
+          }
+        ]
+      },
+      {
+        "title": "Listrik dan magnet",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-05-1",
+            "title": "Elektrostatika dan rangkaian"
+          },
+          {
+            "id": "osn-sma-fisika-2026-05-2",
+            "title": "Gaya magnet dan induksi"
+          },
+          {
+            "id": "osn-sma-fisika-2026-05-3",
+            "title": "Tafsirkan hubungan fluks, gaya, dan gaya gerak listrik induksi"
+          }
+        ]
+      },
+      {
+        "title": "Praktikum",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-06-1",
+            "title": "Perancangan pengukuran dan eksperimen"
+          },
+          {
+            "id": "osn-sma-fisika-2026-06-2",
+            "title": "Keterampilan eksperimen dan analisis data"
+          },
+          {
+            "id": "osn-sma-fisika-2026-06-3",
+            "title": "Lineariskan data, analisis galat, dan uji model praktikum"
+          }
+        ]
+      }
+    ],
+    "language": "id",
+    "group": "osn"
   }
 ]
