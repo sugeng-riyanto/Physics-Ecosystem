@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Studio · Physics Ecosystem</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/voice.css">
+<script src="/voice.js" defer></script>
+</head>
+<body>
+<main class="shell voice-page">
+  <a href="/" class="voice-back">← Creator Studio</a>
+  <h1>Rekam sampel suara Bro</h1>
+  <p>Pilih bahasa dan gaya, baca teksnya, lalu dengarkan sebelum mengunduh. Mikrofon baru diminta setelah tombol <strong>Mulai rekam</strong> ditekan.</p>
+  <section class="panel voice-instructions" aria-labelledby="voice-rules">
+    <h2 id="voice-rules">Sebelum mulai</h2>
+    <ol>
+      <li>Pakai ruangan tenang, tanpa musik. Jaga mikrofon sekitar 15–20 cm dari mulut dan sedikit menyamping.</li>
+      <li><strong>/</strong> berarti jeda pendek sekitar ½ detik; <strong>//</strong> sekitar 1 detik. Jangan dibaca. Huruf kapital pada ejaan bantu menandai tekanan, bukan volume.</li>
+      <li>Sisakan sekitar satu detik hening di awal dan akhir. Bicara seperti menjelaskan ke satu murid; jika salah, berhenti, tarik napas, lalu ulangi satu kalimat.</li>
+      <li>Mulai dari <strong>Santai</strong> untuk kedua bahasa. Rekam semangat, profesional, lalu formal. Jangan memaksakan suara lebih rendah atau aksen yang membuat Bro tegang.</li>
+    </ol>
+  </section>
+  <section class="panel voice-recorder" aria-labelledby="sample-title">
+    <div class="voice-choices">
+      <label for="voice-lang">Bahasa</label>
+      <select id="voice-lang"><option value="id">Bahasa Indonesia</option><option value="en">English · American pronunciation</option></select>
+      <label for="voice-style">Gaya</label>
+      <select id="voice-style">
+        <option value="casual">Santai · ngobrol dengan murid</option>
+        <option value="bright">Semangat · pembuka dan ajakan</option>
+        <option value="pro">Profesional · menjelaskan konsep</option>
+        <option value="formal">Formal · metode dan kesimpulan</option>
+      </select>
+    </div>
+    <h2 id="sample-title">Teks baca</h2>
+    <p id="voice-direction"></p>
+    <div id="voice-script" aria-live="polite"></div>
+    <details id="voice-help" hidden>
+      <summary>Ejaan bantu dan pengucapan Amerika</summary>
+      <p>Ejaan ini pendekatan praktis, bukan pengganti bunyi asli. Untuk <strong>th</strong>, ujung lidah sedikit di antara gigi: <strong>think</strong> tanpa getar, <strong>this</strong> dengan getar. Jangan gulung bunyi <strong>r</strong> Inggris. <strong>uh</strong> ringan dan pendek. Bunyi <strong>ae</strong> pada <em>graph</em> ada di antara a dan e. Jika ejaan bantu memperlambat, dengarkan kata dan tirukan satu frasa dulu.</p>
+      <div id="voice-word-list"></div>
+    </details>
+    <div class="voice-actions">
+      <button id="voice-start" class="primary" type="button">Mulai rekam</button>
+      <button id="voice-stop" class="subtle" type="button" disabled>Berhenti</button>
+      <span id="voice-time" aria-label="Waktu rekaman">0:00</span>
+    </div>
+    <p id="voice-status" role="status" aria-live="polite">Siap. Belum merekam.</p>
+    <p class="voice-privacy">Rekaman hanya tersimpan sementara di tab ini. Unduh sebelum menutup atau memuat ulang halaman. Tidak dikirim ke server, vidIQ, atau YouTube.</p>
+    <div id="voice-takes"></div>
+  </section>
+</main>
+</body>
+</html>

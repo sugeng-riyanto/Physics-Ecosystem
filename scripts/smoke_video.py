@@ -74,7 +74,8 @@ with tempfile.TemporaryDirectory(prefix="creator-video-smoke-") as temp:
         with call(route+"/assets/captions.vtt") as v:
             cc=v.read()
             assert cc.startswith(b"WEBVTT")
-            words = " ".join(line for line in cc.decode("utf-8").splitlines() if line and "-->" not in line)\n            assert "Start with this." in words and "Now take that one step further." in words
+            words = " ".join(line for line in cc.decode("utf-8").splitlines() if line and "-->" not in line)
+            assert "Start with this." in words and "Now take that one step further." in words
         try:
             data(route+"/publish",{"version":status["version"],"privacy":"public","audience":"general","reviewed":True,"checks":["audio","visual","lesson","rights"]},opt)
             raise AssertionError("Must not publish without credentials in the isolated profile")

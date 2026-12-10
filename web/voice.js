@@ -1,0 +1,188 @@
+"use strict";
+
+const scripts = {
+  id: {
+    casual: {direction:"Hangat dan ringan, seperti ngobrol dengan satu murid. Boleh tersenyum sedikit.", text:[
+      "Pernah lihat dua orang mengukur benda yang sama, / tapi hasilnya tidak persis sama? // Itu wajar.",
+      "Yang penting, kita tahu apa yang diukur, / alat apa yang dipakai, / dan sejauh mana hasilnya bisa dipercaya.",
+      "Ayo mulai dengan satu contoh yang dekat: / mengukur lama ayunan bandul dengan stopwatch."
+    ]},
+    bright: {direction:"Lebih berenergi di kalimat pertama. Turunkan tempo saat mengajak murid berpikir.", text:[
+      "Siap? // Hari ini kita punya tantangan kecil: / bisakah kita mengukur ayunan bandul dengan lebih konsisten?",
+      "Sebelum lihat hasilnya, coba tebak. / Lebih baik mengukur satu ayunan, / atau sepuluh ayunan sekaligus? //",
+      "Simpan dugaanmu. / Kita akan uji dengan data, / lalu lihat alasannya bersama."
+    ]},
+    pro: {direction:"Jelas dan stabil. Beri ruang setelah angka, satuan, atau ide baru.", text:[
+      "Periode adalah waktu yang dibutuhkan bandul untuk satu ayunan lengkap. //",
+      "Jika sepuluh ayunan memerlukan dua puluh detik, / rata-ratanya dua detik per ayunan.",
+      "Mengukur beberapa ayunan mengurangi pengaruh waktu reaksi terhadap setiap ayunan. / Karena itu, catat jumlah ayunan dan waktu totalnya."
+    ]},
+    formal: {direction:"Tenang, tegas, dan netral. Jangan mengejar tempo pembawa berita.", text:[
+      "Dalam percobaan ini, panjang bandul merupakan variabel yang diubah. / Periode merupakan variabel yang diukur. //",
+      "Untuk membandingkan data secara adil, / gunakan sudut pelepasan kecil yang serupa dan ulangi pengukuran.",
+      "Kesimpulan harus mengikuti data. / Jika penyebaran hasilnya besar, / jelaskan keterbatasan pengukuran sebelum membuat klaim."
+    ]}
+  },
+  en: {
+    casual:{direction:"Santai seperti mengobrol. Tekan kata utama, bukan setiap suku kata.",text:[
+      "Have you ever tried to time a swing? // It sounds easy, / until you try it twice.",
+      "The two readings may be different. / That does not mean you did it wrong.",
+      "Let’s look at what we measured, / and see how we can make a better estimate."
+    ],cue:[
+      "hav yuh EV-er traid tuh TAIM uh SWING? // it SAUNDZ EE-zee / un-TIL yuh TRAI it TWAIS.",
+      "dhuh TOO REE-dingz mei bee DIF-rent. / dhat duz naat MEEN yuh DID it RONG.",
+      "lets LOOK et wat wee MEH-zherd / en SEE hau wee ken MEIK uh BEH-der ES-tuh-mit."
+    ],words:["swing","reading","measure","estimate"]},
+    bright:{direction:"Senyum di pembuka. Beri jeda sungguhan sebelum dan sesudah prediksi.",text:[
+      "Here’s a quick challenge. // Can you predict what will happen if we make the pendulum longer?",
+      "Will it swing faster, / slower, / or at the same rate? // Take a moment before you answer.",
+      "Keep your prediction in mind. / Now let’s test it and see how the evidence fits."
+    ],cue:[
+      "heerz uh KWIK CHA-lenj. // ken yuh pruh-DIKT wat wil HA-pen if wee MEIK dhuh PEN-juh-luhm LONG-er?",
+      "wil it SWING FAS-ter / SLOH-er / or et dhuh SEIM REIT? // TEIK uh MOH-ment bih-FOR yuh AN-ser.",
+      "keep yer pruh-DIK-shuhn in MAIND. / nau lets TEST it en SEE hau dhi EH-vuh-dens FITS."
+    ],words:["challenge","predict","pendulum","evidence"]},
+    pro:{direction:"Tempo stabil; baca angka, istilah, dan satuan dengan jelas. Jangan meniru nada robot.",text:[
+      "The period is the time for one complete swing. //",
+      "Suppose ten swings take twenty seconds. / Divide the total time by ten, / and you get two seconds per swing.",
+      "Timing several swings reduces the effect of reaction time. / It does not remove every source of error."
+    ],cue:[
+      "dhuh PEER-ee-uhd iz dhuh TAIM fer WUN kum-PLEET SWING. //",
+      "suh-POHZ TEN swingz teik TWEN-tee SEH-kundz. / dih-VAID dhuh TOH-tuhl taim bai ten / en yuh GET TOO SEH-kundz per swing.",
+      "TAI-ming SEV-rul swingz rih-DOO-siz dhi ih-FEKT uhv ree-AK-shuhn taim. / it duz naat rih-MOOV EV-ree SORS uhv ER-er."
+    ],words:["period","complete","divide","reaction","error"]},
+    formal:{direction:"Rapi dan netral, seperti membaca metode praktikum. Turunkan nada saat menutup kalimat.",text:[
+      "In this investigation, we change the length of the pendulum / and measure its period. //",
+      "Keep the release angle small and consistent. / Repeat each measurement and record the units.",
+      "The conclusion should follow the evidence. / If the readings vary, / explain the uncertainty before making a claim."
+    ],cue:[
+      "in dhis in-ves-tuh-GEI-shuhn, wee CHEINJ dhuh LENGTH uhv dhuh PEN-juh-luhm / en MEH-zher its PEER-ee-uhd. //",
+      "keep dhuh rih-LEES AN-guhl SMAWL en kuhn-SIS-tent. / rih-PEET eech MEH-zher-ment en rih-KORD dhuh YOO-nits.",
+      "dhuh kuhn-KLOO-zhuhn shud FAH-loh dhi EH-vuh-dens. / if dhuh REE-dingz VAIR-ee / ik-SPLEIN dhi uhn-SER-tuhn-tee bih-FOR MEI-king uh KLEIM."
+    ],words:["investigation","length","consistent","conclusion","uncertainty"]}
+  }
+};
+const $=id=>document.getElementById(id);
+const active=() => scripts[$("voice-lang").value][$("voice-style").value];
+let recording=null, stream=null, timer=null, started=false, busy=false, began=0, pending=0, chunks=[];
+const speech=window.speechSynthesis;
+function element(tag,value) {
+  const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el;
+}
+function status(text, state="") {
+  $("voice-status").textContent=text; $("voice-status").dataset.state=state;
+}
+function lock(value) {
+  busy=value; $("voice-start").disabled=value; $("voice-stop").disabled=!value;
+  $("voice-lang").disabled=value; $("voice-style").disabled=value;
+  for (const b of $("voice-word-list").querySelectorAll("button")) b.disabled=value;
+}
+function excuse(){
+  if(!speech || typeof SpeechSynthesisUtterance==="undefined") return null;
+  return speech.getVoices().find(v=>v.lang.toLowerCase()==="en-us"&&v.localService);
+}
+function show(){
+  const sample=active();
+  $("voice-direction").textContent=sample.direction;
+  $("voice-help").hidden=!sample.cue;
+  $("voice-help").open=!!sample.cue;
+  const script=$("voice-script");script.replaceChildren();
+  const en=$("voice-lang").value==="en";
+  sample.text.forEach((line,i)=>{
+    const para=element("p",line);para.lang=en?"en-US":"id";
+    if(sample.cue)para.append(element("small",sample.cue[i]));
+    para.querySelector("small")?.classList.add("voice-cue");
+    script.append(para);
+  });
+  const words=$("voice-word-list");words.replaceChildren();
+  if(!en)return;
+  if(!excuse()){
+    words.append(element("p","Suara contoh Amerika lokal belum tersedia di browser ini. Ejaan bantu tetap bisa dipakai."));
+    return;
+  }
+  words.append(element("p","Klik kata untuk mendengar contoh suara Amerika dari browser, bukan rekaman Bro."));
+  for(const word of sample.words){
+    const b=element("button",word);b.type="button";b.className="subtle";b.disabled=busy;b.lang="en-US";
+    b.addEventListener("click",()=>{
+      if(busy)return;
+      const voice=excuse();if(!voice)return;
+      speech.cancel();
+      const item=new SpeechSynthesisUtterance(word);item.voice=voice;item.lang="en-US";item.rate=.83;speech.speak(item);
+    });
+    words.append(b);
+  }
+}
+function release(){
+  clearInterval(timer);
+  timer=null;
+  stream?.getTracks().forEach(t=>t.stop());
+  stream=null;
+  recording=null;started=false;lock(false);
+}
+function stop(){
+  ++pending;
+  if (recording?.state==="recording") { recording.stop(); clearInterval(timer); }
+  else {release();status("Dibatalkan. Tidak ada rekaman baru.");}
+}
+async function start(){
+  if(busy)return;
+  if(!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder==="undefined"){
+    status("Perekam tidak tersedia. Buka halaman ini di Chrome atau Edge pada PC Bro.");return;
+  }
+  speech?.cancel();
+  const run=++pending;
+  const name=$("voice-lang").value+"-"+$("voice-style").value;
+  const label=$("voice-lang").selectedOptions[0].textContent+" · "+$("voice-style").selectedOptions[0].textContent;
+  lock(true);
+  status("Izinkan mikrofon di browser. Kamera tidak dipakai.");
+  try{
+    const got=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+    if(run!==pending){got.getTracks().forEach(t=>t.stop());return;}
+    stream=got;
+    const supported=["audio/webm;codecs=opus","audio/mp4","audio/ogg;codecs=opus"].find(x=>MediaRecorder.isTypeSupported(x));
+    const recorder=new MediaRecorder(stream,supported ? {mimeType:supported} : undefined);
+    recording=recorder;chunks=[];
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    recorder.onerror=()=>{status("Perekaman gagal. Cek mikrofon lalu coba lagi.");release();};
+    recorder.onstop=()=>{
+      const type=recorder.mimeType || chunks[0]?.type || "application/octet-stream";
+      const extension=type.includes("mp4")?"m4a":type.includes("ogg")?"ogg":"webm";
+      const elapsed=Math.floor((Date.now()-began)/1000);
+      const blob=new Blob(chunks,{type});
+      chunks=[];release();
+      if(blob.size<100){status("Belum ada cukup audio. Mulai lagi dan baca teksnya.");return;}
+      const link=URL.createObjectURL(blob),take=element("article");
+      take.append(element("strong",label+" · "+elapsed+" detik"));
+      const audio=element("audio");audio.controls=true;audio.preload="metadata";audio.src=link;
+      const save=element("a","Unduh rekaman");save.href=link;save.download="PhysicsEcosystem-suara-"+name+"-"+Date.now()+"."+extension;
+      const discard=element("button","Hapus take");discard.type="button";discard.className="subtle";
+      discard.addEventListener("click",()=>{ URL.revokeObjectURL(link);take.remove(); });
+      take.append(audio,save,element("span"," "),discard);$("voice-takes").prepend(take);
+      status("Rekaman selesai. Dengarkan, lalu unduh jika sudah cocok.");
+    };
+    for(let i=3;i>0;i--){
+      if(run!==pending)return;
+      status("Mulai dalam "+i+"…");
+      await new Promise(resolve=>setTimeout(resolve,1000));
+    }
+    if(run!==pending)return;
+    began=Date.now();started=true;recorder.start(1000);
+    $("voice-time").textContent="0:00";
+    status("Merekam. Baca dengan tenang.","recording");
+    timer=setInterval(()=>{
+      const n=Math.floor((Date.now()-began)/1000);
+      $("voice-time").textContent=Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+      if(n>=180)stop();
+    },250);
+  }catch(e){
+    if(run!==pending)return;
+    release();
+    status(e.name==="NotAllowedError"?"Izin mikrofon belum diberikan. Izinkan di browser lalu coba lagi.":"Mikrofon tidak bisa dibuka. Periksa perangkat lalu coba lagi.");
+  }
+}
+for(const id of ["voice-lang","voice-style"]) $(id).addEventListener("change",show);
+speech?.addEventListener("voiceschanged",show);
+$("voice-start").addEventListener("click",start);
+$("voice-stop").addEventListener("click",stop);
+window.addEventListener("pagehide",()=>{if(started&&recording?.state==="recording") recording.stop();release();});
+show();

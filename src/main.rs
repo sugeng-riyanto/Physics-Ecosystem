@@ -379,12 +379,21 @@ async fn local_headers(req: Request, next: Next) -> Response {
         }
     }
     let is_api = req.uri().path().starts_with("/api/");
+    let is_voice = req.uri().path() == "/voice-studio";
     let mut res = next.run(req).await;
     let headers = res.headers_mut();
     if is_api {
         headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
     }
-    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+    if is_voice {
+        headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+        headers.insert(
+            "permissions-policy",
+            HeaderValue::from_static("microphone=(self), camera=()"),
+        );
+    } else {
+        headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+    }
     headers.insert(
         header::X_CONTENT_TYPE_OPTIONS,
         HeaderValue::from_static("nosniff"),
@@ -482,6 +491,9 @@ fn app(store: Store) -> Router {
                 "id_locale": catalog::chapter(catalog::CHAPTER_ID, "id").expect("known chapter")
             }]
         })) }))
+        .route("/voice-studio", get(|| async { asset("text/html; charset=utf-8",include_str!("../web/voice.html")) }))
+        .route("/voice.js", get(|| async { asset("text/javascript; charset=utf-8",include_str!("../web/voice.js")) }))
+        .route("/voice.css", get(|| async { asset("text/css; charset=utf-8",include_str!("../web/voice.css")) }))
         .route("/syllabus.js", get(|| async { asset("text/javascript; charset=utf-8", include_str!("../web/syllabus.js")) }))
         .route("/syllabus.css", get(|| async { asset("text/css; charset=utf-8", include_str!("../web/syllabus.css")) }))
         .route("/syllabus-map.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/SYLLABUS-MAP.md")) }))
