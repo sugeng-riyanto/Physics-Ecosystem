@@ -1,7 +1,7 @@
 # Video Production | Audio, Slides, and Timing
 
 **Catatan riset dan keputusan desain · 10 Desember 2026**  
-**Status:** rencana integrasi. Creator Studio sudah membuat brief dan outline bertimestamp; aplikasi belum merender MP4, memanggil layanan narasi, atau mengunggah ke YouTube.
+**Status:** Creator Studio sudah membuat brief, outline bertimestamp, draf teks narasi, serta worksheet dan kunci terpisah. Aplikasi belum menghasilkan audio, merender MP4, atau mengunggah ke YouTube.
 
 ## Apa yang diketahui dari vidIQ
 
@@ -21,6 +21,10 @@
 | Visual | SVG/Canvas dengan aset lokal; foto atau demo nyata jika membantu | Diagram, label, rumus, panah, grafik, dan animasi original yang mengikuti isyarat waktu |
 | Perakitan dan QA | [FFmpeg](https://ffmpeg.org/documentation.html) untuk render dan mix; ffprobe untuk verifikasi | MP4 pratinjau, subtitle terpisah, dan durasi akhir. Turunkan musik saat narasi berjalan; jangan menutup suara atau menghapus jeda latihan |
 | Publikasi | Physics Ecosystem saja; persetujuan atas versi final | Periksa video, judul, deskripsi, kanal, dan visibilitas yang disetujui sebelum mengirim; verifikasi URL setelah tayang |
+
+## Dari tujuan belajar ke naskah dan latihan
+
+Gunakan [alur Creator Studio](CREATOR-AGENTS.md#draf-narasi-dan-worksheet-dari-silabus) untuk memilih silabus, proses Bloom, dan kata kerja. Ambil contoh orisinal dari pelajaran, cocokkan dengan Learning Goal, lalu siapkan visual pendukung dan satu latihan. Saat cek akhir, pastikan contoh yang dijelaskan dan latihan menguji tujuan yang sama tanpa membocorkan jawaban sebelum jeda. Unduh worksheet siswa dan kunci guru secara terpisah. Jangan anggap panjang draf teks sudah memenuhi target waktu: ukur ulang setelah direkam.
 
 ## Alur waktu dan gaya visual
 
