@@ -11,6 +11,8 @@
 
 Alur: **brief → ide → packaging → outline → catatan produksi → review manusia**. Pilihan pembuka menentukan ide, judul, thumbnail, serta adegan pertama. Durasi mengatur timeline, termasuk jeda soal. Satu draf menyimpan hasil dan tahapan, dapat diedit atau diekspor ke Markdown. Tahap produksi hanya menyiapkan arahan; tidak membuat narasi, media, atau unggahan. UI dan API memakai data yang sama. Antarmuka bahasa draf EN/ID tidak memerlukan layanan eksternal.
 
+Lihat [Catatan Produksi Video](VIDEO-PRODUCTION.md) untuk temuan vidIQ, sinkronisasi audio dan animasi, serta rencana render lokal.
+
 ## Tahap berikutnya, urut menurut manfaat
 
 1. **Riset kanal, read-only.** Tambahkan adapter resmi [YouTube Data API](https://developers.google.com/youtube/v3) dan [YouTube Analytics API](https://developers.google.com/youtube/analytics); pisahkan statistik publik dan statistik kanal sendiri yang memerlukan OAuth dan persetujuan pemilik. Simpan waktu pengambilan, rentang tanggal, dan sumber. Untuk video baru gunakan perbandingan umur publikasi setara, bukan ranking angka mentah. Kuota, timeout, exponential backoff, cache, dan pembatalan job harus eksplisit.
