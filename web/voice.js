@@ -66,6 +66,7 @@ const $=id=>document.getElementById(id);
 const active=() => scripts[$("voice-lang").value][$("voice-style").value];
 let recording=null, stream=null, timer=null, started=false, busy=false, began=0, pending=0, chunks=[];
 const speech=window.speechSynthesis;
+let exampleRun=0, exampleTimer=null, examplePlaying=false;
 function element(tag,value) {
   const el=document.createElement(tag);if(value!==undefined)el.textContent=value;return el;
 }
@@ -76,10 +77,50 @@ function lock(value) {
   busy=value; $("voice-start").disabled=value; $("voice-stop").disabled=!value;
   $("voice-lang").disabled=value; $("voice-style").disabled=value;
   for (const b of $("voice-word-list").querySelectorAll("button")) b.disabled=value;
+  syncExample();
 }
 function excuse(){
   if(!speech || typeof SpeechSynthesisUtterance==="undefined") return null;
-  return speech.getVoices().find(v=>v.lang.toLowerCase()==="en-us"&&v.localService);
+  const voices=speech.getVoices().filter(v=>v.lang.toLowerCase()==="en-us"&&v.localService);
+  return voices.find(v=>/natural/i.test(v.name)) || voices[0];
+}
+function syncExample(){
+  const unavailable=!excuse();
+  $("voice-play").disabled=busy||unavailable;
+  $("voice-play-slow").disabled=busy||unavailable;
+  $("voice-play-stop").disabled=!examplePlaying;
+}
+function stopExample(message=""){
+  ++exampleRun; clearTimeout(exampleTimer); exampleTimer=null;
+  examplePlaying=false; speech?.cancel();
+  $("voice-example-status").textContent=message;
+  syncExample();
+}
+function playExample(slow){
+  if(busy)return;
+  const voice=excuse();
+  if(!voice)return;
+  stopExample();
+  const run=exampleRun, style=$("voice-style").value;
+  const parts=active().text.flatMap(line=>{
+    const tokens=line.split(/(\/\/|\/)/);
+    return tokens.flatMap((token,index)=>index%2||!token.trim()?[]:[{
+      text:token.trim(), pause:tokens[index+1]==="//"?850:tokens[index+1]?320:430
+    }]);
+  });
+  examplePlaying=true; syncExample();
+  $("voice-example-status").textContent=slow?"Memutar contoh pelan…":"Memutar contoh…";
+  function next(i){
+    if(run!==exampleRun)return;
+    if(i>=parts.length){stopExample("Selesai. Coba baca satu frasa dulu.");return;}
+    const item=new SpeechSynthesisUtterance(parts[i].text);
+    item.voice=voice; item.lang="en-US";
+    item.rate=slow?.78:({casual:.93,bright:1,pro:.94,formal:.89}[style]||.93);
+    item.onend=()=>{if(run===exampleRun)exampleTimer=setTimeout(()=>next(i+1),parts[i].pause);};
+    item.onerror=()=>{if(run===exampleRun)stopExample("Audio tidak bisa diputar. Coba buka halaman ini di Edge atau Chrome.");};
+    speech.speak(item);
+  }
+  next(0);
 }
 function show(){
   const sample=active();
@@ -88,6 +129,9 @@ function show(){
   $("voice-help").open=!!sample.cue;
   const script=$("voice-script");script.replaceChildren();
   const en=$("voice-lang").value==="en";
+  $("voice-example").hidden=!en;
+  if(!examplePlaying)$("voice-example-status").textContent=en&&!excuse()?"Suara Amerika lokal belum tersedia di browser ini. Coba Edge atau Chrome.":"";
+  syncExample();
   sample.text.forEach((line,i)=>{
     const para=element("p",line);para.lang=en?"en-US":"id";
     if(sample.cue)para.append(element("small",sample.cue[i]));
@@ -106,7 +150,7 @@ function show(){
     b.addEventListener("click",()=>{
       if(busy)return;
       const voice=excuse();if(!voice)return;
-      speech.cancel();
+      stopExample();
       const item=new SpeechSynthesisUtterance(word);item.voice=voice;item.lang="en-US";item.rate=.83;speech.speak(item);
     });
     words.append(b);
@@ -129,7 +173,7 @@ async function start(){
   if(!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder==="undefined"){
     status("Perekam tidak tersedia. Buka halaman ini di Chrome atau Edge pada PC Bro.");return;
   }
-  speech?.cancel();
+  stopExample();
   const run=++pending;
   const name=$("voice-lang").value+"-"+$("voice-style").value;
   const label=$("voice-lang").selectedOptions[0].textContent+" · "+$("voice-style").selectedOptions[0].textContent;
@@ -180,9 +224,12 @@ async function start(){
     status(e.name==="NotAllowedError"?"Izin mikrofon belum diberikan. Izinkan di browser lalu coba lagi.":"Mikrofon tidak bisa dibuka. Periksa perangkat lalu coba lagi.");
   }
 }
-for(const id of ["voice-lang","voice-style"]) $(id).addEventListener("change",show);
+for(const id of ["voice-lang","voice-style"]) $(id).addEventListener("change",()=>{stopExample();show();});
 speech?.addEventListener("voiceschanged",show);
+$("voice-play").addEventListener("click",()=>playExample(false));
+$("voice-play-slow").addEventListener("click",()=>playExample(true));
+$("voice-play-stop").addEventListener("click",()=>stopExample("Contoh dihentikan."));
 $("voice-start").addEventListener("click",start);
 $("voice-stop").addEventListener("click",stop);
-window.addEventListener("pagehide",()=>{if(started&&recording?.state==="recording") recording.stop();release();});
+window.addEventListener("pagehide",()=>{stopExample();if(started&&recording?.state==="recording") recording.stop();release();});
 show();
