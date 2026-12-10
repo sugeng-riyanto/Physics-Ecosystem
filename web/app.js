@@ -13,7 +13,7 @@ const copy = {
     importReplace:"Replace the current form contents? Saved drafts will not be changed.", importInvalid:"Use a valid Creator Studio draft JSON file under 128 KB.", importReady:"Draft loaded in the form. Review it, then select Save imported draft.", importSave:"Save imported draft",
     providerTitle:"Optional vidIQ utilities", providerLabel:"Optional vidIQ connection", providerLocal:"Local (default)", providerInfo:"Check your vidIQ account and credits. Drafts still run locally. No uploads or publishing.", providerCheck:"Check connection and credits",
     providerState:{checking:"Checking vidIQ…", missing_key:"Add a vidIQ MCP API key in WSL. Do not paste it in the browser or chat.", invalid_key:"vidIQ rejected the key. Check or replace it in WSL.", unavailable:"Could not verify vidIQ. Check the key or try again.", busy:"A check is already running.", connected:"vidIQ connected. Credits remaining: ", unlimited:"Unlimited"},
-    chapterLabel: "Book link for video description (optional)", standalone: "No book link", chapterHint:"Adds a link to the YouTube description. To use a book as source material, read a file or link above.", chapter01: "AS Level 9702 · Topic 01: Physical Quantities", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
+    chapterLabel: "Book link for video description (optional)", standalone: "No book link", chapterHint:"Adds a link to the YouTube description. To use a book as source material, read a file or link above.", bookPractical: "Practical work", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
     handoff: "One brief → Ideas → Packaging → Outline → Production notes → Review",
     depth: "Learning depth", basic: "Basic · Remember and understand", intermediate: "Intermediate · Apply and analyse", advanced: "Advanced · Evaluate and create",
     duration: "Planning duration (not a render limit)", fiveMinutes: "5 minutes · Quick concept", tenMinutes: "10 minutes · Deep concept", fifteenMinutes: "15 minutes · Practical or multi-step",
@@ -42,7 +42,7 @@ const copy = {
     importReplace:"Ganti isi formulir saat ini? Draf yang tersimpan tidak berubah.", importInvalid:"Gunakan berkas JSON draf Creator Studio yang valid, maksimal 128 KB.", importReady:"Draf sudah dimuat ke formulir. Periksa, lalu pilih Simpan draf impor.", importSave:"Simpan draf impor",
     providerTitle:"Alat vidIQ opsional", providerLabel:"Koneksi vidIQ opsional", providerLocal:"Lokal (default)", providerInfo:"Cek akun dan kredit vidIQ. Pembuatan draf tetap lokal. Tidak ada unggahan atau publikasi.", providerCheck:"Cek koneksi dan kredit",
     providerState:{checking:"Memeriksa vidIQ…", missing_key:"Pasang API key vidIQ MCP di WSL. Jangan tempel di browser atau chat.", invalid_key:"Kunci ditolak vidIQ. Periksa atau ganti di WSL.", unavailable:"Koneksi vidIQ belum bisa diverifikasi. Periksa kunci atau coba lagi.", busy:"Pemeriksaan lain sedang berjalan.", connected:"vidIQ terhubung. Sisa kredit: ", unlimited:"Tak terbatas"},
-    chapterLabel: "Link buku di deskripsi video (opsional)", standalone: "Tanpa link buku", chapterHint:"Menambahkan link ke deskripsi YouTube. Untuk memakai isi bukunya, baca file atau tautan di atas.", chapter01: "AS Level 9702 · Topik 01: Besaran Fisika", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
+    chapterLabel: "Link buku di deskripsi video (opsional)", standalone: "Tanpa link buku", chapterHint:"Menambahkan link ke deskripsi YouTube. Untuk memakai isi bukunya, baca file atau tautan di atas.", bookPractical: "Praktikum", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
     handoff: "Satu brief → Ide → Kemasan → Outline → Catatan produksi → Tinjauan",
     depth: "Kedalaman belajar", basic: "Dasar · Mengingat dan memahami", intermediate: "Menengah · Menerapkan dan menganalisis", advanced: "Lanjut · Mengevaluasi dan mencipta",
     duration: "Durasi rencana (bukan durasi render)", fiveMinutes: "5 menit · Ringkas", tenMinutes: "10 menit · Konsep mendalam", fifteenMinutes: "15 menit · Praktikum atau soal bertahap",
@@ -588,7 +588,13 @@ function changeLocale(next) {
   document.documentElement.lang = locale;
   for (const element of document.querySelectorAll("[data-label]")) {
     const key = element.dataset.label;
-    if (Object.hasOwn(dictionary(), key)) element.textContent = dictionary()[key];
+    if (Object.hasOwn(dictionary(), key)) {
+      if (element.tagName === "OPTGROUP") element.label = dictionary()[key];
+      else element.textContent = dictionary()[key];
+    }
+  }
+  for (const option of $("chapter").querySelectorAll("[data-book-en]")) {
+    option.textContent = locale === "id" ? option.dataset.bookId : option.dataset.bookEn;
   }
   const button = $("locale-toggle");
   button.textContent = locale === "en" ? "Bahasa Indonesia" : "English";

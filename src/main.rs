@@ -401,7 +401,7 @@ async fn local_headers(req: Request, next: Next) -> Response {
     res
 }
 
-fn asset(content_type: &'static str, body: &'static str) -> impl IntoResponse {
+fn asset(content_type: &'static str, body: impl IntoResponse) -> impl IntoResponse {
     (
         [
             (header::CONTENT_TYPE, content_type),
@@ -451,7 +451,7 @@ fn app(store: Store) -> Router {
             get(|| async {
                 asset(
                     "text/html; charset=utf-8",
-                    include_str!("../web/index.html"),
+                    include_str!("../web/index.html").replace("<!-- BOOK_CHAPTER_OPTIONS -->", &catalog::options_html()),
                 )
             }),
         )
@@ -485,11 +485,7 @@ fn app(store: Store) -> Router {
         )
         .route("/api/catalog", get(|| async { Json(json!({
             "publication_target": catalog::target(),
-            "chapters": [{
-                "id": catalog::CHAPTER_ID,
-                "en": catalog::chapter(catalog::CHAPTER_ID, "en").expect("known chapter"),
-                "id_locale": catalog::chapter(catalog::CHAPTER_ID, "id").expect("known chapter")
-            }]
+            "chapters": catalog::index()
         })) }))
         .route("/voice-studio", get(|| async { asset("text/html; charset=utf-8",include_str!("../web/voice.html")) }))
         .route("/voice.js", get(|| async { asset("text/javascript; charset=utf-8",include_str!("../web/voice.js")) }))

@@ -70,7 +70,7 @@ impl Brief {
             || !Self::valid_text(&self.bloom)
             || !self.narration.valid()
             || !self.worksheet.valid()
-            || !matches!(self.chapter_id.as_str(), "" | catalog::CHAPTER_ID)
+            || (!self.chapter_id.is_empty() && !catalog::known_chapter(&self.chapter_id))
             || (!self.syllabus_section_id.is_empty()
                 && (self.syllabus_section_id.len() > 100
                     || syllabi::section(&self.syllabus_section_id).is_none()))
@@ -596,6 +596,15 @@ mod tests {
         );
         assert_eq!(a["publication_target"]["channel_id"], catalog::CHANNEL_ID);
         assert_eq!(a["pipeline"][5]["state"], "needs_human_review");
+    }
+
+    #[test]
+    fn selected_book_chapter_reaches_description() {
+        let p = run("Waves", "en", Brief { chapter_id: "as9702-topic-08".into(), ..Brief::default() });
+        let description = p["packaging"]["description"].as_str().unwrap();
+        assert!(description.contains("Read the companion chapter: https://sugeng-riyanto.github.io/ASA-Summaries/topic-08-waves.html"));
+        assert!(!description.contains("topic-01-physical-quantities"));
+        assert_eq!(p["book_chapter"]["source_fetched_by_app"], false);
     }
 
     #[test]
