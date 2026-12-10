@@ -1,3 +1,44 @@
 # Physics Ecosystem — Creator Studio
 
-Ruang kerja independen untuk merencanakan video edukasi fisika.
+Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judul, arahan thumbnail, outline, dan pemeriksaan sebelum publikasi. Proyek ini berdiri sendiri, bukan bagian ScanGrade atau ScanMeet, dan tidak berafiliasi dengan vidIQ.
+
+**Status:** prototipe lokal. Empat tahap saat ini berbasis aturan, bukan agen LLM atau analitik YouTube. Tidak mengambil statistik sungguhan, tidak membuat video, dan tidak bisa memublikasikan apa pun.
+
+## Jalankan di laptop
+
+Butuh Rust (lihat `rust-toolchain.toml`) dan compiler C untuk dependensi native. Node.js 24 + npm diperlukan hanya saat membangun ulang CSS. CSS hasil kompilasi sudah disertakan, jadi dashboard tidak bergantung pada CDN.
+
+```bash
+cargo run --locked
+```
+
+Buka **http://127.0.0.1:8080**. Coba topik **Besaran Fisika dan Satuan**, pilih Bahasa Indonesia, lalu buat rencana. Mode default menyimpan maksimal 100 draf di memori; isinya hilang saat aplikasi dihentikan. **Jangan ekspos server demo ini ke internet**, karena belum memiliki login maupun RBAC.
+
+Untuk mengubah frontend:
+
+```bash
+npm ci --ignore-scripts
+npm run css:build
+cargo fmt --check
+cargo test --locked
+```
+
+### PostgreSQL opsional
+
+Pakai database kosong dan khusus proyek ini. Isi `DATABASE_URL` hanya di environment lokal. Jika disetel, kegagalan koneksi atau migrasi menghentikan startup (tidak diam-diam kembali ke memori). Jangan arahkan ke database ScanGrade, ScanMeet, atau produksi tanpa provisioning terpisah. Untuk VPS: sambung dari sesi privat melalui jalur terenkripsi; aplikasi prototipe tetap loopback-only.
+
+```bash
+# Contoh dengan database lokal khusus dan autentikasi dev yang telah disiapkan.
+DATABASE_URL=postgresql://localhost/physics_ecosystem cargo run --locked
+# Jalankan tes ini hanya pada database tes kosong dan disposable.
+TEST_DATABASE_URL=postgresql://localhost/physics_ecosystem_test cargo test --locked postgres_crud -- --ignored
+```
+
+### API lokal
+
+- `GET /health`: liveness aplikasi, bukan pemeriksaan dependensi.
+- `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`).
+- `GET /api/plans`: 100 draf terbaru.
+- `GET /api/plans/{id}`, `PUT /api/plans/{id}` dengan bentuk data yang sama, `DELETE /api/plans/{id}`: baca, regenerasi, dan hapus draf.
+
+Lihat [rencana integrasi](docs/CREATOR-AGENTS.md). Fondasi ini tidak memerlukan kunci Google, vidIQ maupun layanan AI untuk dicoba.

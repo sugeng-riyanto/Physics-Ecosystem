@@ -1,0 +1,6 @@
+{
+  "name": "physics-ecosystem-assets",
+  "private": true,
+  "scripts": { "css:build": "tailwindcss -i ./web/tailwind.input.css -o ./web/tailwind.css --minify" },
+  "devDependencies": { "@tailwindcss/cli": "^4.1.0", "tailwindcss": "^4.1.0" }
+}

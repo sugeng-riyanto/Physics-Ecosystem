@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Creator Lab · Physics Ecosystem</title>
+<link rel="stylesheet" href="/tailwind.css">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="/" aria-label="Physics Ecosystem, home">
+      <span class="mark" aria-hidden="true">✦</span><span>Physics <b>Ecosystem</b></span>
+    </a>
+    <div class="top-end">
+      <span class="badge"><i aria-hidden="true"></i><span data-label="demo">Local demo</span></span>
+      <button id="locale-toggle" type="button" class="subtle" lang="id">Bahasa Indonesia</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="shell">
+  <section class="hero" aria-labelledby="app-title">
+    <p class="eyebrow" data-label="eyebrow">CREATOR LAB · WORKSPACE 01</p>
+    <h1 id="app-title" data-label="hero">From lesson to video.</h1>
+    <p class="hero-copy" data-label="intro">Turn a physics topic into ideas, packaging, a shot outline, and a review checklist in one pass.</p>
+    <span class="sr-only">No connected channels</span>
+    <div class="orbit" aria-hidden="true"><span>+</span><b>✦</b><em></em></div>
+  </section>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="form-title">
+      <p class="eyebrow k" data-label="startLabel">01 · BRIEF</p>
+      <h2 id="form-title" data-label="createTitle">New content plan</h2>
+      <form id="plan-form">
+        <label for="topic" data-label="topicLabel">Physics topic</label>
+        <input id="topic" name="topic" type="text" minlength="3" maxlength="160" autocomplete="off" required placeholder="e.g. Why does a pendulum keep time?">
+        <label for="language" data-label="languageLabel">Content language</label>
+        <select id="language" name="language">
+          <option value="en">English</option><option value="id">Bahasa Indonesia</option>
+        </select>
+        <button id="submit-plan" class="primary" type="submit"><span data-label="run">Generate plan</span><span aria-hidden="true">↗</span></button>
+        <button id="cancel-edit" type="button" class="subtle" hidden data-label="cancelEdit">Cancel edit</button>
+      </form>
+      <p class="quiet" data-label="boundary">Rule-based drafts only. No live channel data, paid calls, uploads, or publishing.</p>
+    </section>
+    <section class="panel output" aria-labelledby="plans-title">
+      <header class="section-head">
+        <div><p class="eyebrow k" data-label="outLabel">02 · OUTPUT</p><h2 id="plans-title" data-label="plansTitle">Saved plans</h2></div>
+        <button id="refresh-plans" type="button" class="subtle" data-label="refresh">Refresh</button>
+      </header>
+      <p id="status" role="status" class="quiet"></p>
+      <div id="plans"></div>
+      <noscript>Enable JavaScript to generate and view plans. Aktifkan JavaScript untuk membuat dan melihat rencana.</noscript>
+    </section>
+  </div>
+</main>
+<footer class="shell footer"><span data-label="footer">Creator Lab · Physics Ecosystem</span><span data-label="private">Drafts stay in this workspace.</span></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Modul Creator Studio dan urutan pengembangan
+
+## Yang berjalan sekarang
+
+| Tahap | Hasil | Batas sekarang |
+| --- | --- | --- |
+| Ide | Tiga sudut untuk satu topik | Berbasis aturan; bukan estimasi permintaan |
+| Packaging | Judul, varian, arahan thumbnail, deskripsi | Tidak ada skor CTR atau rekomendasi yang diklaim dari data |
+| Outline | Lima bagian bertimestamp, shot list, jeda latihan | Belum menulis naskah penuh, suara, maupun render video |
+| QA | Daftar cek fakta, hak aset, aksesibilitas, persetujuan | Pemeriksaan manusia belum digantikan |
+
+Alur: **topik → ide → packaging → outline → draf untuk ditinjau**. UI dan API memakai data yang sama. Antarmuka bahasa draf EN/ID tidak memerlukan layanan eksternal.
+
+## Tahap berikutnya, urut menurut manfaat
+
+1. **Riset kanal, read-only.** Tambahkan adapter resmi [YouTube Data API](https://developers.google.com/youtube/v3) dan [YouTube Analytics API](https://developers.google.com/youtube/analytics); pisahkan statistik publik dan statistik kanal sendiri yang memerlukan OAuth dan persetujuan pemilik. Simpan waktu pengambilan, rentang tanggal, dan sumber. Untuk video baru gunakan perbandingan umur publikasi setara, bukan ranking angka mentah. Kuota, timeout, exponential backoff, cache, dan pembatalan job harus eksplisit.
+2. **Ruang kerja dan hak akses.** Pisahkan workspace/tenant pada setiap query. Terapkan owner, editor, reviewer dan viewer di backend. Tambahkan auth, sesi server, CSRF untuk mutasi, audit, penghapusan akses, retensi, dan uji penolakan lintas workspace. Rahasia hanya di secret store. Tidak ada akun produksi atau database bersama di tahap demo.
+3. **Agen naskah, visual dan QA.** Satu worker per tugas yang dapat diputar ulang; input/output berversi dan tervalidasi. Gunakan adaptor model dengan mode fixture, limit biaya dan durasi, cancel, retry terbatas, serta review fakta dan latihan fisika. Anggap hasil riset dan masukan model sebagai data tak tepercaya. FFmpeg untuk render lokal dan subtitle; gunakan suara/aset hanya dengan izin pemilik. Narasi dan audio bukan fitur otomatis pada demo.
+4. **Tinjau lalu rilis.** Simpan snapshot final (video, judul, deskripsi, visibilitas, channel dan waktu). Owner menyetujui snapshot persis itu. Untuk publikasi kemudian gunakan OAuth dengan scope yang sesuai, kunci idempotensi, rekonsiliasi status, dan audit. Kredensial publish terpisah dari read-only. Saat koneksi gagal, jangan unggah ulang sebelum status pertama jelas.
+
+**Kriteria P0:** satu topik fisika dapat menjadi draf lengkap untuk ditinjau dari dashboard, tanpa akses jaringan saat runtime. **Kriteria P1:** pemilik melihat data resmi kanal sendiri, bukan data fixture. Perlu OAuth proyek milik pemilik sebelum P1 dapat diuji nyata. Penerapan VPS/public, agen AI dan upload YouTube belum dibuka.
