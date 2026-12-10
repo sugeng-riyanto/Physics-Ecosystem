@@ -20,29 +20,21 @@
     </a>
     <div class="top-end">
       <span class="badge"><i aria-hidden="true"></i><span data-label="demo">Local demo</span></span>
+      <span class="badge" data-label="buildLabel">Syllabus Auto-complete</span>
       <button id="locale-toggle" type="button" class="subtle" lang="id">Bahasa Indonesia</button>
     </div>
   </div>
 </header>
 <main id="main" class="shell">
-  <section class="hero" aria-labelledby="app-title">
-    <p class="eyebrow" data-label="eyebrow">CREATOR LAB · WORKSPACE 01</p>
-    <h1 id="app-title" data-label="hero">From lesson to video.</h1>
-    <p class="hero-copy" data-label="intro">Turn a physics topic into ideas, packaging, a shot outline, and a review checklist in one pass.</p>
-    <span class="sr-only">No connected channels</span>
-    <div class="orbit" aria-hidden="true"><span>+</span><b>✦</b><em></em></div>
-  </section>
-  <section class="panel" aria-labelledby="provider-title">
-    <h2 id="provider-title" data-label="providerTitle">Production provider</h2>
-    <label for="provider" data-label="providerLabel">Optional vidIQ connection</label>
-    <select id="provider"><option value="local" data-label="providerLocal">Local (default)</option><option value="vidiq">vidIQ</option></select>
-    <div id="vidiq-control" hidden>
-      <p class="quiet" data-label="providerInfo">Check the vidIQ connection and balance. Drafts still run locally and nothing is uploaded or published.</p>
-      <button type="button" class="subtle" id="vidiq-check" data-label="providerCheck">Check connection and credits</button>
-      <p id="vidiq-feedback" role="status"></p>
-    </div>
-  </section>
-  <section id="syllabus-board" aria-label="Syllabus checklist"></section>
+  <header class="creator-intro" aria-labelledby="app-title">
+    <h1 id="app-title" data-label="hero">Create a physics lesson</h1>
+    <p data-label="intro">Choose a topic, make a video, then review it with the matching worksheet.</p>
+    <nav aria-label="Creator workflow" class="quick-flow">
+      <a href="#form-title" data-label="quickTopic">1 · Choose material</a>
+      <a href="#submit-plan" data-label="quickGenerate">2 · Generate</a>
+      <a href="#plans-title" data-label="quickReview">3 · Review results</a>
+    </nav>
+  </header>
   <div class="workspace">
     <section class="panel" aria-labelledby="form-title">
       <p class="eyebrow k" data-label="startLabel">01 · BRIEF</p>
@@ -50,6 +42,12 @@
       <p class="quiet" data-label="simpleFlow">Pick a syllabus section or type a topic. Add material if you have it, then generate and review the clip before publishing.</p>
       <form id="plan-form">
         <input id="syllabus-section" type="hidden" name="syllabus-section">
+        <div id="catalogue-autocomplete" class="form-detail">
+          <label for="catalogue-search" data-label="catalogueSearch">Find a syllabus topic or practical</label>
+          <input id="catalogue-search" type="search" autocomplete="off" maxlength="160" aria-controls="catalogue-results" aria-describedby="catalogue-hint">
+          <p id="catalogue-hint" class="quiet" data-label="catalogueHint">Search across all syllabi by programme, topic, section, or practical activity.</p>
+          <div id="catalogue-results" role="region" aria-live="polite"></div>
+        </div>
         <label for="topic" data-label="topicLabel">Physics topic</label>
         <input id="topic" name="topic" type="text" minlength="3" maxlength="160" autocomplete="off" required placeholder="e.g. Why does a pendulum keep time?">
         <label for="language" data-label="languageLabel">Content language</label>
@@ -69,7 +67,20 @@
           <textarea id="source-note" maxlength="3500" rows="5"></textarea>
         </details>
         <label for="objective" data-label="objective">Learning Goal (auto or edit)</label>
-        <input id="objective" name="objective" type="text" maxlength="160" autocomplete="off">
+        <input id="objective" name="objective" type="text" maxlength="160" autocomplete="off" aria-describedby="goal-preview">
+        <p id="goal-preview" class="quiet" aria-live="polite"></p>
+        <div id="goal-options-panel" class="form-detail" hidden>
+          <p id="goal-case" class="quiet"></p>
+          <button id="use-goal" type="button" class="subtle" data-label="useGoal">Use suggested goal</button>
+          <details>
+            <summary id="goal-options-count" data-label="allGoals">Explore all available objectives</summary>
+            <label for="goal-variant" data-label="chooseGoal">Depth · Bloom · Command word</label>
+            <select id="goal-variant"></select>
+            <p id="goal-variant-text" class="quiet"></p>
+            <button id="apply-goal-variant" type="button" class="subtle" data-label="applyGoal">Apply this combination</button>
+          </details>
+          <div id="goal-source"></div>
+        </div>
         <details id="advanced-brief" class="form-detail">
           <summary data-label="advancedBrief">Advanced: level, timing, audience and format</summary>
         <label for="chapter" data-label="chapterLabel">Companion chapter</label>
@@ -106,7 +117,6 @@
           <label><input type="checkbox" id="draft-exists" disabled> <span data-label="hasDraft">Draft already generated</span></label>
           <button id="open-existing" type="button" class="subtle" hidden data-label="openExisting">Open existing draft</button>
         </div>
-        <p id="goal-preview" class="quiet" aria-live="polite"></p>
         <details id="script-edit" hidden>
           <summary data-label="scriptFields">Edit narration text</summary>
           <label for="script-intro" data-label="scriptIntro">Introduction / learning objective</label>
@@ -148,6 +158,20 @@
       <noscript>Enable JavaScript to generate and view plans. Aktifkan JavaScript untuk membuat dan melihat rencana.</noscript>
     </section>
   </div>
+  <details class="panel full-catalogue">
+    <summary data-label="browseFull">Browse full syllabi and practical work</summary>
+    <section id="syllabus-board" aria-label="Syllabus checklist"></section>
+  </details>
+  <details class="panel auxiliary-provider">
+    <summary data-label="providerTitle">Optional vidIQ utilities</summary>
+    <label for="provider" data-label="providerLabel">Optional vidIQ connection</label>
+    <select id="provider"><option value="local" data-label="providerLocal">Local (default)</option><option value="vidiq">vidIQ</option></select>
+    <div id="vidiq-control" hidden>
+      <p class="quiet" data-label="providerInfo">Check the vidIQ connection and balance. Drafts still run locally and nothing is uploaded or published.</p>
+      <button type="button" class="subtle" id="vidiq-check" data-label="providerCheck">Check connection and credits</button>
+      <p id="vidiq-feedback" role="status"></p>
+    </div>
+  </details>
 </main>
 <footer class="shell footer"><span data-label="footer">Creator Lab · Physics Ecosystem</span><span data-label="private">Drafts stay in this workspace.</span></footer>
 </body>

@@ -1,4 +1,5 @@
 mod catalog;
+mod goals;
 mod learning;
 mod narration;
 mod pipeline;
@@ -382,9 +383,34 @@ async fn local_headers(req: Request, next: Next) -> Response {
 }
 
 fn asset(content_type: &'static str, body: &'static str) -> impl IntoResponse {
-    ([(header::CONTENT_TYPE, content_type)], body)
+    (
+        [
+            (header::CONTENT_TYPE, content_type),
+            (header::CACHE_CONTROL, "no-store"),
+        ],
+        body,
+    )
 }
 
+#[derive(Deserialize)]
+struct GoalQuery {
+    language: Option<String>,
+}
+async fn goal_options(
+    Path(section): Path<String>,
+    axum::extract::Query(q): axum::extract::Query<GoalQuery>,
+) -> Result<Json<Value>, AppError> {
+    let r = syllabi::section(&section).ok_or(AppError::NotFound)?;
+    let language = q
+        .language
+        .as_deref()
+        .or_else(|| r["syllabus_language"].as_str())
+        .unwrap_or("en");
+    if !matches!(language, "en" | "id") {
+        return Err(AppError::Invalid);
+    }
+    Ok(Json(goals::options(&r, language)))
+}
 fn app(store: Store) -> Router {
     Router::new()
         .route(
@@ -437,6 +463,7 @@ fn app(store: Store) -> Router {
         .route("/syllabus-map.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/SYLLABUS-MAP.md")) }))
         .route("/learning-depth.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/LEARNING-DEPTH.md")) }))
         .route("/api/learning-depth", get(|| async { Json(learning::profiles()) }))
+        .route("/api/goal-options/{section}", get(goal_options))
         .route("/api/syllabi", get(|| async { Json(syllabi::index()) }))
         .route("/api/vidiq/balance", axum::routing::post(vidiq::check))
         .route("/api/plans/import-preview", axum::routing::post(preview_import))

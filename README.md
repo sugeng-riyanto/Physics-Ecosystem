@@ -12,6 +12,8 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 ## Draf video dan lembar kerja
 
+Lihat [panduan Auto-complete](docs/SYLLABUS-AUTOCOMPLETE.md) untuk pencarian silabus, tujuan konkret, dan hubungan narasi–worksheet.
+
 Di Creator Studio pilih bagian silabus, bahasa, kedalaman, proses Bloom dan kata kerja. Learning Goal terisi pada draf bila tidak ditulis manual. Buat, buka, edit, atau hapus draf; satu kombinasi hanya punya satu draf. Badge daftar silabus berasal dari draf yang benar-benar tersimpan dan terpisah dari checklist kemajuan belajar. Draf lama tetap dapat dibuka dan bisa ditingkatkan lewat Edit → Simpan.
 
 Narasi Pembuka / Isi / Penutup adalah draf awal untuk ditinjau, belum rekaman. Worksheet dan kunci memiliki unduhan Markdown terpisah, dengan rujukan silabus. Beberapa bagian memakai soal orisinal dengan data dan solusi lengkap; bagian lain memakai latihan terpandu dan kriteria jawaban, untuk dilengkapi dengan contoh pelajaran. Tidak mengunggah ke YouTube maupun menerbitkan draf.

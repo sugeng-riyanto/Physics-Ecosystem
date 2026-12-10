@@ -1,0 +1,1070 @@
+{
+  "cam-0893-fw-01-1": {
+    "case": "two trials of a toy car on different slopes",
+    "measure": "the car's mean travel time"
+  },
+  "cam-0893-fw-01-2": {
+    "case": "a graph of repeated ruler measurements",
+    "measure": "the range of the readings"
+  },
+  "cam-0893-fw-01-3": {
+    "case": "two groups' ruler readings with different scatter",
+    "measure": "the mean and range of each set"
+  },
+  "cam-0893-fw-02-1": {
+    "case": "a cart accelerating when pushed",
+    "measure": "the cart's change in speed"
+  },
+  "cam-0893-fw-02-2": {
+    "case": "a torch and a buzzer in separate circuits",
+    "measure": "the elapsed time before each signal is detected"
+  },
+  "cam-0893-fw-02-3": {
+    "case": "two lamps powered by one battery",
+    "measure": "the current at a labelled point"
+  },
+  "cam-0893-fw-03-1": {
+    "case": "a particle diagram of ice melting",
+    "measure": "the temperature change from the readings"
+  },
+  "cam-0893-fw-03-2": {
+    "case": "a mixture of sand and salt",
+    "measure": "the mass of salt recovered"
+  },
+  "cam-0893-fw-03-3": {
+    "case": "two mixtures with different component properties",
+    "measure": "the fraction recovered by a separation method"
+  },
+  "cam-0893-fw-04-1": {
+    "case": "a diagram linking a leaf cell to the leaf",
+    "measure": "the number of labelled structures"
+  },
+  "cam-0893-fw-04-2": {
+    "case": "a comparison of species counted in two habitats",
+    "measure": "the difference in species counts"
+  },
+  "cam-0893-fw-04-3": {
+    "case": "a simplified pond food web after a habitat change",
+    "measure": "the change in the observed population"
+  },
+  "cam-0893-fw-05-1": {
+    "case": "a scale sketch of Earth, Moon and Sun",
+    "measure": "the time between two matching observations"
+  },
+  "cam-0893-fw-05-2": {
+    "case": "two school waste-reduction proposals",
+    "measure": "the fraction of waste avoided"
+  },
+  "cam-0893-fw-05-3": {
+    "case": "a sequence of Moon observations",
+    "measure": "the interval between matching phases"
+  },
+  "cam-0893-fw-pr-01": {
+    "case": "a ramp with repeated toy-car trials",
+    "measure": "the mean time for each ramp height"
+  },
+  "cam-0893-fw-pr-02": {
+    "case": "water displacement around a submerged solid",
+    "measure": "the density of the solid"
+  },
+  "cam-0893-fw-pr-03": {
+    "case": "two dry-cell lamp circuits",
+    "measure": "the voltage across each lamp"
+  },
+  "cam-0893-fw-pr-04": {
+    "case": "warm water cooling in two safe containers",
+    "measure": "the mean temperature decrease per minute"
+  },
+  "cam-0625-26-28-01-1": {
+    "case": "a trolley test with a ruler, timer and balance point",
+    "measure": "the average speed from distance and time"
+  },
+  "cam-0625-26-28-01-2": {
+    "case": "a trolley descending a ramp and colliding with a stop",
+    "measure": "the change in the trolley's momentum"
+  },
+  "cam-0625-26-28-01-3": {
+    "case": "a pair of labelled distance–time and speed–time graphs",
+    "measure": "the speed from the distance–time gradient"
+  },
+  "cam-0625-26-28-01-4": {
+    "case": "two loads on a level pivoted rule",
+    "measure": "the moment of one load about the pivot"
+  },
+  "cam-0625-26-28-02-1": {
+    "case": "a gas warmed in a rigid container and a heated metal strip",
+    "measure": "the Kelvin temperature corresponding to a Celsius reading"
+  },
+  "cam-0625-26-28-02-2": {
+    "case": "a metal block cooling under controlled conditions",
+    "measure": "the temperature fall over the chosen interval"
+  },
+  "cam-0625-26-28-02-3": {
+    "case": "a lidded container versus an open container with different surfaces",
+    "measure": "the difference between their cooling rates"
+  },
+  "cam-0625-26-28-03-1": {
+    "case": "a ray entering a transparent block then passing through a lens",
+    "measure": "the angle of refraction from a given diagram"
+  },
+  "cam-0625-26-28-03-2": {
+    "case": "a sound waveform and an electromagnetic spectrum diagram",
+    "measure": "the period read from the waveform"
+  },
+  "cam-0625-26-28-03-3": {
+    "case": "a ray sketch beside an oscilloscope trace",
+    "measure": "the frequency inferred from the time base"
+  },
+  "cam-0625-26-28-04-1": {
+    "case": "a simple DC circuit with a resistor and a measuring instrument",
+    "measure": "the current from a given voltage and resistance"
+  },
+  "cam-0625-26-28-04-2": {
+    "case": "a current-carrying wire and a moving magnet demonstration",
+    "measure": "the change in meter reading during the motion"
+  },
+  "cam-0625-26-28-04-3": {
+    "case": "two lamps in series and then in parallel",
+    "measure": "the current in a branch from supplied readings"
+  },
+  "cam-0625-26-28-05-1": {
+    "case": "an isotope symbol and atom diagram",
+    "measure": "the number of neutrons in the nucleus"
+  },
+  "cam-0625-26-28-05-2": {
+    "case": "a radioactive decay curve with a stated background",
+    "measure": "the half-life read from the corrected curve"
+  },
+  "cam-0625-26-28-05-3": {
+    "case": "detector counts with and without a source",
+    "measure": "the background-corrected count rate"
+  },
+  "cam-0625-26-28-06-1": {
+    "case": "a diagram of Earth, Moon and Sun at two positions",
+    "measure": "the time between observations or orbital positions"
+  },
+  "cam-0625-26-28-06-2": {
+    "case": "measurements of spectra from distant galaxies",
+    "measure": "a wavelength shift from the supplied lines"
+  },
+  "cam-0625-26-28-06-3": {
+    "case": "a comparison of two star spectra and brightness records",
+    "measure": "the difference in their measured brightness"
+  },
+  "cam-0625-26-28-pr-01": {
+    "case": "repeated readings from a ruler or caliper",
+    "measure": "the mean and range of the measurements"
+  },
+  "cam-0625-26-28-pr-02": {
+    "case": "a pendulum or a balanced metre rule",
+    "measure": "the period per swing from a timed set"
+  },
+  "cam-0625-26-28-pr-03": {
+    "case": "cooling curves for two containers",
+    "measure": "the temperature change per minute over one interval"
+  },
+  "cam-0625-26-28-pr-04": {
+    "case": "voltages and currents measured across a resistor",
+    "measure": "the resistance from voltage and current"
+  },
+  "cam-0625-26-28-pr-05": {
+    "case": "a ray trace through a clear block",
+    "measure": "the angle from the normal for each ray"
+  },
+  "cam-0625-26-28-pr-06": {
+    "case": "an original apparatus sketch and measurement table",
+    "measure": "the mean and spread of the supplied readings"
+  },
+  "cam-9702-25-27-01-1": {
+    "case": "an equation with a mixture of SI prefixes and units",
+    "measure": "the equivalent quantity in SI units"
+  },
+  "cam-9702-25-27-01-2": {
+    "case": "repeated timing data and a labelled vector sketch",
+    "measure": "the uncertainty inferred from repeated measurements"
+  },
+  "cam-9702-25-27-01-3": {
+    "case": "a scale reading compared with repeated readings",
+    "measure": "the half-range of the repeated measurements"
+  },
+  "cam-9702-25-27-01-4": {
+    "case": "a proposed formula for the period of an oscillator",
+    "measure": "the dimensions of each term"
+  },
+  "cam-9702-25-27-02-1": {
+    "case": "a lifting system that accelerates then comes to rest",
+    "measure": "the acceleration from a velocity–time graph"
+  },
+  "cam-9702-25-27-02-2": {
+    "case": "a trolley delivering momentum and work during a collision",
+    "measure": "the change in kinetic energy or momentum"
+  },
+  "cam-9702-25-27-02-3": {
+    "case": "a trolley's free-body diagram and velocity–time graph",
+    "measure": "the acceleration inferred from the gradient"
+  },
+  "cam-9702-25-27-02-4": {
+    "case": "two trolleys sticking together in a straight-line collision",
+    "measure": "the final common velocity from momentum conservation"
+  },
+  "cam-9702-25-27-03-1": {
+    "case": "a wire loaded and unloaded within its elastic range",
+    "measure": "the gradient of the force–extension graph"
+  },
+  "cam-9702-25-27-03-2": {
+    "case": "a double-slit pattern with measured fringe spacing",
+    "measure": "the wavelength from supplied apparatus readings"
+  },
+  "cam-9702-25-27-03-3": {
+    "case": "a wire with known area, extension and force",
+    "measure": "the energy stored using the force–extension graph"
+  },
+  "cam-9702-25-27-03-4": {
+    "case": "two coherent sources reaching one point by unequal paths",
+    "measure": "the path difference in wavelengths"
+  },
+  "cam-9702-25-27-04-1": {
+    "case": "a series–parallel DC network",
+    "measure": "the equivalent resistance and supply current"
+  },
+  "cam-9702-25-27-04-2": {
+    "case": "a nuclide and a particle classification diagram",
+    "measure": "the proton or neutron number from the nuclide notation"
+  },
+  "cam-9702-25-27-04-3": {
+    "case": "a loaded cell and a variable potential divider",
+    "measure": "the internal resistance from terminal voltage against current"
+  },
+  "cam-9702-25-27-04-4": {
+    "case": "a simple interaction with stated incoming and outgoing charges",
+    "measure": "the unknown charge required by conservation"
+  },
+  "cam-9702-25-27-05-1": {
+    "case": "a model satellite orbit and a spring oscillation",
+    "measure": "the centripetal acceleration for the satellite"
+  },
+  "cam-9702-25-27-05-2": {
+    "case": "a gas compressed between two measured states",
+    "measure": "the change in internal energy from heat and work"
+  },
+  "cam-9702-25-27-05-3": {
+    "case": "orbital measurements for two satellites",
+    "measure": "the orbital acceleration inferred from speed and radius"
+  },
+  "cam-9702-25-27-05-4": {
+    "case": "a pressure–volume diagram with two different paths",
+    "measure": "the work represented by the area under one path"
+  },
+  "cam-9702-25-27-06-1": {
+    "case": "a charged particle between plates or in a magnetic field",
+    "measure": "the force on the particle under the stated conditions"
+  },
+  "cam-9702-25-27-06-2": {
+    "case": "an induction coil with a time-varying magnetic flux",
+    "measure": "the mean induced emf over a stated time interval"
+  },
+  "cam-9702-25-27-06-3": {
+    "case": "a capacitor charging through a series resistor",
+    "measure": "the stored energy at the measured voltage"
+  },
+  "cam-9702-25-27-06-4": {
+    "case": "magnetic force and induced-emf graphs from separate trials",
+    "measure": "the change in flux linkage over a chosen interval"
+  },
+  "cam-9702-25-27-07-1": {
+    "case": "a photoelectric graph and a separate nuclear decay record",
+    "measure": "a threshold frequency from the graph"
+  },
+  "cam-9702-25-27-07-2": {
+    "case": "a comparison of scan signals or redshift observations",
+    "measure": "the wavelength change from two supplied measurements"
+  },
+  "cam-9702-25-27-07-3": {
+    "case": "a plot of photoelectron kinetic energy against frequency",
+    "measure": "the threshold frequency or work function from the graph"
+  },
+  "cam-9702-25-27-07-4": {
+    "case": "a corrected count-rate curve or a stated nuclear mass deficit",
+    "measure": "the half-life or energy equivalent from supplied data"
+  },
+  "cam-9702-25-27-07-5": {
+    "case": "two astronomical models tested against a set of observations",
+    "measure": "the discrepancy between a prediction and a measurement"
+  },
+  "cam-9702-25-27-pr-01": {
+    "case": "a set of repeated readings for a timed motion",
+    "measure": "the mean and absolute uncertainty of a measured time"
+  },
+  "cam-9702-25-27-pr-02": {
+    "case": "a spring-extension graph from an AS practical setup",
+    "measure": "the gradient and its unit"
+  },
+  "cam-9702-25-27-pr-03": {
+    "case": "two approaches to measure a trolley's acceleration",
+    "measure": "the repeatability indicated by each set of readings"
+  },
+  "cam-9702-25-27-pr-04": {
+    "case": "a Paper 5-style brief with testable independent and dependent variables",
+    "measure": "the step size and range needed for useful measurements"
+  },
+  "cam-9702-25-27-pr-05": {
+    "case": "a linearised plot with two credible bounding lines",
+    "measure": "the gradient uncertainty from its bounding lines"
+  },
+  "ib-dp-phy-2025-01-1": {
+    "case": "a dynamics cart measured along a straight track",
+    "measure": "acceleration and displacement from a velocity–time graph"
+  },
+  "ib-dp-phy-2025-01-2": {
+    "case": "a rolling system or level-appropriate motion data",
+    "measure": "the change in the system's mechanical energy"
+  },
+  "ib-dp-phy-2025-01-3": {
+    "case": "a graph comparing two carts with different velocity profiles",
+    "measure": "the signed displacement under each trace"
+  },
+  "ib-dp-phy-2025-01-4": {
+    "case": "a two-cart collision where the carts move together afterwards",
+    "measure": "the initial and final momenta and kinetic energies"
+  },
+  "ib-dp-phy-2025-02-1": {
+    "case": "two temperature records for different cooling arrangements",
+    "measure": "the mean cooling rate over a fixed interval"
+  },
+  "ib-dp-phy-2025-02-2": {
+    "case": "a gas energy balance or a simple circuit energy budget",
+    "measure": "the energy transferred under stated conditions"
+  },
+  "ib-dp-phy-2025-02-3": {
+    "case": "a sealed gas sampled at several pressures and volumes",
+    "measure": "a predicted pressure under a fixed-temperature assumption"
+  },
+  "ib-dp-phy-2025-02-4": {
+    "case": "current and voltage readings at two circuit components",
+    "measure": "the energy transferred per unit charge"
+  },
+  "ib-dp-phy-2025-03-1": {
+    "case": "a trace recorded from an oscillating mass",
+    "measure": "the period from the spacing of peaks"
+  },
+  "ib-dp-phy-2025-03-2": {
+    "case": "a comparison of resonance and Doppler observations",
+    "measure": "the shift in the measured frequency"
+  },
+  "ib-dp-phy-2025-03-3": {
+    "case": "a standing wave along a stretched string",
+    "measure": "the wavelength from node spacing"
+  },
+  "ib-dp-phy-2025-04-1": {
+    "case": "test particles in gravitational, electric and magnetic field sketches",
+    "measure": "the force predicted for one labelled test particle"
+  },
+  "ib-dp-phy-2025-04-2": {
+    "case": "a charged particle track and an induction-coil trace",
+    "measure": "a magnetic force or induced emf from stated conditions"
+  },
+  "ib-dp-phy-2025-04-3": {
+    "case": "two locations in a represented field",
+    "measure": "the work per unit charge between two potentials"
+  },
+  "ib-dp-phy-2025-05-1": {
+    "case": "a set of spectral lines and a count-rate curve",
+    "measure": "the photon energy for one spectral line"
+  },
+  "ib-dp-phy-2025-05-2": {
+    "case": "two annotated representations of fission and fusion",
+    "measure": "the energy released from the stated mass difference"
+  },
+  "ib-dp-phy-2025-05-3": {
+    "case": "a measured spectrum or background-corrected count series",
+    "measure": "a line energy or decay timescale justified by the data"
+  },
+  "ib-dp-phy-2025-06-1": {
+    "case": "an investigation plan and a short trial dataset",
+    "measure": "the range and number of repeats supported by the trial"
+  },
+  "ib-dp-phy-2025-06-2": {
+    "case": "a graph fitted to data with repeated observations",
+    "measure": "a slope and its uncertainty with units"
+  },
+  "ib-dp-phy-2025-06-3": {
+    "case": "two models fitted to the same uncertain measurements",
+    "measure": "the difference between model predictions and data"
+  },
+  "ib-dp-phy-2025-pr-01": {
+    "case": "a pilot test with one changeable variable",
+    "measure": "the variance or range of the pilot readings"
+  },
+  "ib-dp-phy-2025-pr-02": {
+    "case": "a processed graph with repeated measurements",
+    "measure": "the uncertainty in the inferred parameter"
+  },
+  "ib-dp-phy-2025-pr-03": {
+    "case": "two conclusions drawn from the same uncertain data",
+    "measure": "the deviation of the prediction from the stated result"
+  },
+  "ib-dp-phy-2025-pr-04": {
+    "case": "a safe motion, circuit or thermal-transfer classroom study",
+    "measure": "a measurable rate or electrical relationship from its dataset"
+  },
+  "csca-physics-2025-01-1": {
+    "case": "a constant-acceleration graph and a free-fall record",
+    "measure": "the acceleration from the velocity–time gradient"
+  },
+  "csca-physics-2025-01-2": {
+    "case": "a cart with two horizontal forces on a level track",
+    "measure": "the acceleration from the resultant force and mass"
+  },
+  "csca-physics-2025-01-3": {
+    "case": "two small carts exchanging momentum during a collision",
+    "measure": "the impulse of one cart from its momentum change"
+  },
+  "csca-physics-2025-01-4": {
+    "case": "a moving object changing height under stated losses",
+    "measure": "the change in kinetic or gravitational energy"
+  },
+  "csca-physics-2025-01-5": {
+    "case": "a satellite moving in a near-circular orbit",
+    "measure": "the radial acceleration from speed and radius"
+  },
+  "csca-physics-2025-01-6": {
+    "case": "a time trace of an oscillator beside a wave photograph",
+    "measure": "the period and frequency from the trace"
+  },
+  "csca-physics-2025-02-1": {
+    "case": "two point charges and a marked test point",
+    "measure": "the electric field strength at the test point"
+  },
+  "csca-physics-2025-02-2": {
+    "case": "two resistors compared in series and parallel at a fixed voltage",
+    "measure": "the supply current for each configuration"
+  },
+  "csca-physics-2025-02-3": {
+    "case": "a current-carrying wire normal to a uniform magnetic field",
+    "measure": "the magnetic force from the given values"
+  },
+  "csca-physics-2025-02-4": {
+    "case": "an induced-voltage trace from a changing magnetic flux",
+    "measure": "the mean voltage from the change in flux linkage"
+  },
+  "csca-physics-2025-03-1": {
+    "case": "a gas in a rigid container heated while its mass stays fixed",
+    "measure": "the pressure ratio predicted by the particle model"
+  },
+  "csca-physics-2025-03-2": {
+    "case": "a gas sample with given pressure, volume and Kelvin temperature",
+    "measure": "the amount of gas using the ideal-gas equation"
+  },
+  "csca-physics-2025-03-3": {
+    "case": "a piston process with stated heat transfer and work",
+    "measure": "the internal-energy change using a consistent sign convention"
+  },
+  "csca-physics-2025-04-1": {
+    "case": "a ray crossing a boundary between two transparent media",
+    "measure": "the refracted angle from given indices and incidence"
+  },
+  "csca-physics-2025-04-2": {
+    "case": "a fringe photograph with known distances",
+    "measure": "the wavelength estimated from the fringe spacing"
+  },
+  "csca-physics-2025-05-1": {
+    "case": "a photoelectron energy graph with a clear intercept",
+    "measure": "the threshold frequency from that intercept"
+  },
+  "csca-physics-2025-05-2": {
+    "case": "an energy-level diagram with a downward transition",
+    "measure": "the photon energy from the difference between levels"
+  },
+  "csca-physics-2025-05-3": {
+    "case": "a decay count series with known background",
+    "measure": "the half-life indicated by background-corrected readings"
+  },
+  "csca-physics-2025-pr-01": {
+    "case": "a tracking dataset from constant-acceleration motion",
+    "measure": "the acceleration from the fitted line"
+  },
+  "csca-physics-2025-pr-02": {
+    "case": "a set of measured circuit readings or flux changes",
+    "measure": "the resistance or mean induced voltage from the data"
+  },
+  "csca-physics-2025-pr-03": {
+    "case": "two gas-process datasets with different constraints",
+    "measure": "the change in pressure or temperature from the stated model"
+  },
+  "csca-physics-2025-pr-04": {
+    "case": "an optics diagram or photoelectric data trace",
+    "measure": "one angle or threshold from the supplied evidence"
+  },
+  "id-cp-ipa-01-1": {
+    "case": "pengukuran berulang pada benda kecil",
+    "measure": "rata-rata dan rentang hasil ukur"
+  },
+  "id-cp-ipa-01-2": {
+    "case": "tabel hasil percobaan dengan satu variabel yang berubah",
+    "measure": "selisih nilai rata-rata antara dua kondisi"
+  },
+  "id-cp-ipa-01-3": {
+    "case": "dua alat ukur dengan skala yang berbeda",
+    "measure": "perbedaan resolusi kedua skala"
+  },
+  "id-cp-ipa-02-1": {
+    "case": "campuran pasir dan garam setelah pemisahan",
+    "measure": "persentase massa garam yang diperoleh kembali"
+  },
+  "id-cp-ipa-02-2": {
+    "case": "air hangat di dua wadah berbeda",
+    "measure": "penurunan suhu dalam selang waktu yang sama"
+  },
+  "id-cp-ipa-02-3": {
+    "case": "es yang mencair pada grafik pemanasan",
+    "measure": "lama bagian grafik yang suhunya tetap"
+  },
+  "id-cp-ipa-03-1": {
+    "case": "mobil mainan pada lintasan miring",
+    "measure": "kelajuan rata-rata dari jarak dan waktu"
+  },
+  "id-cp-ipa-03-2": {
+    "case": "jejak gelombang dan rangkaian baterai sederhana",
+    "measure": "periode dari jejak getaran"
+  },
+  "id-cp-ipa-03-3": {
+    "case": "benda yang didorong menempuh jarak tertentu",
+    "measure": "usaha oleh gaya searah perpindahan"
+  },
+  "id-cp-ipa-03-4": {
+    "case": "rangkaian dua lampu dengan baterai rendah tegangan",
+    "measure": "beda potensial pada satu komponen"
+  },
+  "id-cp-ipa-04-1": {
+    "case": "diagram sel dan bagan pewarisan sederhana",
+    "measure": "proporsi kategori pada data yang diberikan"
+  },
+  "id-cp-ipa-04-2": {
+    "case": "dua lokasi dengan keanekaragaman berbeda",
+    "measure": "selisih jumlah jenis yang dicatat"
+  },
+  "id-cp-ipa-04-3": {
+    "case": "bagan hubungan antara organ dan fungsi tubuh",
+    "measure": "proporsi kategori dari tabel yang menyertai bagan"
+  },
+  "id-cp-ipa-05-1": {
+    "case": "model posisi Bumi, Bulan dan Matahari",
+    "measure": "selang waktu dua pengamatan yang sepadan"
+  },
+  "id-cp-ipa-05-2": {
+    "case": "data lingkungan sekolah sebelum dan sesudah perubahan",
+    "measure": "persentase pengurangan indikator yang diukur"
+  },
+  "id-cp-ipa-05-3": {
+    "case": "model fase Bulan dan bayangan gerhana",
+    "measure": "selang waktu antar fase dari catatan pengamatan"
+  },
+  "id-cp-ipa-pr-01": {
+    "case": "benda kecil yang dicelupkan ke air",
+    "measure": "massa jenis dari massa dan volume perpindahan"
+  },
+  "id-cp-ipa-pr-02": {
+    "case": "mobil mainan dengan panjang lintasan dan kemiringan berbeda",
+    "measure": "kelajuan rata-rata setiap percobaan"
+  },
+  "id-cp-ipa-pr-03": {
+    "case": "pelacakan suhu air hangat dalam dua wadah",
+    "measure": "laju pendinginan rata-rata"
+  },
+  "id-cp-ipa-pr-04": {
+    "case": "rangkaian baterai atau skema cermin datar",
+    "measure": "tegangan dari pembacaan alat atau sudut dari skema"
+  },
+  "id-cp-fisika-01-1": {
+    "case": "penyelidikan menggunakan dua rentang pengukuran",
+    "measure": "ketidakpastian dari hasil pengukuran berulang"
+  },
+  "id-cp-fisika-01-2": {
+    "case": "grafik data dengan satu pengamatan menyimpang",
+    "measure": "gradien dari garis terbaik dengan satuannya"
+  },
+  "id-cp-fisika-01-3": {
+    "case": "dua garis batas yang layak pada grafik pengukuran",
+    "measure": "rentang gradien dan ketidakpastian taksirannya"
+  },
+  "id-cp-fisika-01-4": {
+    "case": "uji yang mengubah satu variabel saja",
+    "measure": "selisih rerata antara kondisi kontrol dan uji"
+  },
+  "id-cp-fisika-02-1": {
+    "case": "grafik gerak benda dengan arah positif yang didefinisikan",
+    "measure": "percepatan bertanda dari gradien kecepatan–waktu"
+  },
+  "id-cp-fisika-02-2": {
+    "case": "tumbukan dua benda sebelum dan sesudah kontak",
+    "measure": "perubahan momentum dan energi kinetik"
+  },
+  "id-cp-fisika-02-3": {
+    "case": "diagram gaya bebas disandingkan dengan grafik gerak",
+    "measure": "resultan gaya dari massa dan percepatan"
+  },
+  "id-cp-fisika-02-4": {
+    "case": "dua benda bertumbukan pada lintasan mendatar",
+    "measure": "kecepatan bersama dari kekekalan momentum"
+  },
+  "id-cp-fisika-02-5": {
+    "case": "data dua orbit satelit mendekati lingkaran",
+    "measure": "percepatan radial dari kelajuan dan jari-jari"
+  },
+  "id-cp-fisika-02-6": {
+    "case": "penggaris seimbang dengan dua beban di sekitar poros",
+    "measure": "besar momen tiap beban pada titik tumpu"
+  },
+  "id-cp-fisika-03-1": {
+    "case": "benda terapung dan aliran di pipa yang menyempit",
+    "measure": "gaya apung atau debit dari data yang dipilih"
+  },
+  "id-cp-fisika-03-2": {
+    "case": "silinder gas dengan piston yang menerima kalor",
+    "measure": "perubahan energi dalam dengan konvensi tanda jelas"
+  },
+  "id-cp-fisika-03-3": {
+    "case": "sistem hidrolik sederhana atau benda terapung",
+    "measure": "tekanan, gaya apung, atau debit sesuai data"
+  },
+  "id-cp-fisika-03-4": {
+    "case": "dua wadah dengan bahan dan luas permukaan berbeda",
+    "measure": "selisih laju pendinginan pada selang waktu yang sama"
+  },
+  "id-cp-fisika-03-5": {
+    "case": "model perahu yang diuji dengan beban bertahap",
+    "measure": "beban maksimum sebelum saluran air terendam"
+  },
+  "id-cp-fisika-03-6": {
+    "case": "diagram keseimbangan energi Bumi dengan angka yang disediakan",
+    "measure": "selisih energi masuk dan energi yang keluar"
+  },
+  "id-cp-fisika-04-1": {
+    "case": "dua gelombang yang bertemu pada tali",
+    "measure": "simpangan akibat superposisi pada titik yang ditandai"
+  },
+  "id-cp-fisika-04-2": {
+    "case": "gelombang stasioner pada dawai atau pipa",
+    "measure": "frekuensi dari laju gelombang dan panjang gelombang"
+  },
+  "id-cp-fisika-04-3": {
+    "case": "grafik amplitudo terhadap frekuensi pada sistem berosilasi",
+    "measure": "frekuensi yang memberikan respons terbesar"
+  },
+  "id-cp-fisika-04-4": {
+    "case": "rekaman gelombang dari dua frekuensi sumber",
+    "measure": "laju rambat dari frekuensi dan panjang gelombang"
+  },
+  "id-cp-fisika-05-1": {
+    "case": "rangkaian DC serta percobaan magnet dan kumparan",
+    "measure": "hambatan atau perubahan fluks dari data yang tersedia"
+  },
+  "id-cp-fisika-05-2": {
+    "case": "sensor cahaya atau rangkaian digital sederhana",
+    "measure": "energi foton dari frekuensi yang diberikan"
+  },
+  "id-cp-fisika-05-3": {
+    "case": "medan magnet di sekitar kawat dan kumparan",
+    "measure": "gaya magnet pada kawat dengan arus tertentu"
+  },
+  "id-cp-fisika-05-4": {
+    "case": "satu teknologi optoelektronik berbasis fisika modern",
+    "measure": "energi foton pada panjang gelombang yang diberikan"
+  },
+  "id-cp-fisika-05-5": {
+    "case": "rangkaian DC yang diuji dengan baterai rendah tegangan",
+    "measure": "daya tiap komponen dari arus dan beda potensial"
+  },
+  "id-cp-fisika-05-6": {
+    "case": "kumparan dan magnet dalam skema generator sederhana",
+    "measure": "GGL induksi rata-rata dari perubahan fluks"
+  },
+  "id-cp-fisika-05-7": {
+    "case": "spektrum cahaya dan data elektron terlepas",
+    "measure": "energi foton dan energi kinetik elektron dari data"
+  },
+  "id-cp-fisika-05-8": {
+    "case": "sistem alarm digital masukan–proses–keluaran",
+    "measure": "jumlah kombinasi masukan untuk tabel kebenaran"
+  },
+  "id-cp-fisika-pr-01": {
+    "case": "kereta kecil yang bergerak atau penggaris bertumpu",
+    "measure": "percepatan atau momen dari data yang dikumpulkan"
+  },
+  "id-cp-fisika-pr-02": {
+    "case": "model apung diuji dengan beban yang berbeda",
+    "measure": "perubahan beban yang masih dapat ditanggung"
+  },
+  "id-cp-fisika-pr-03": {
+    "case": "dua kurva pendinginan atau model neraca energi",
+    "measure": "selisih energi atau laju pendinginan dari data"
+  },
+  "id-cp-fisika-pr-04": {
+    "case": "resonansi tali atau simulasi gelombang stasioner",
+    "measure": "frekuensi atau panjang gelombang dari hasil uji"
+  },
+  "id-cp-fisika-pr-05": {
+    "case": "rangkaian rendah tegangan atau sistem digital",
+    "measure": "daya listrik atau jumlah keluaran logika yang benar"
+  },
+  "id-k13-fisika-2018-01-1": {
+    "case": "data gerak mobil mainan pada lintasan terukur",
+    "measure": "percepatan atau kelajuan rata-rata"
+  },
+  "id-k13-fisika-2018-01-2": {
+    "case": "tumbukan dua benda dan catatan geraknya",
+    "measure": "perubahan energi kinetik atau momentum"
+  },
+  "id-k13-fisika-2018-01-3": {
+    "case": "grafik gerak lurus dan sketsa lintasan parabola",
+    "measure": "kelajuan atau percepatan dari grafik yang diberikan"
+  },
+  "id-k13-fisika-2018-01-4": {
+    "case": "tumbukan kereta atau osilasi pegas",
+    "measure": "periode osilasi atau momentum total"
+  },
+  "id-k13-fisika-2018-02-1": {
+    "case": "penggaris bertumpu atau benda yang terapung",
+    "measure": "momen gaya atau gaya apung dari data"
+  },
+  "id-k13-fisika-2018-02-2": {
+    "case": "gelombang bunyi dan skema pembentukan bayangan",
+    "measure": "frekuensi bunyi atau jarak bayangan"
+  },
+  "id-k13-fisika-2018-02-3": {
+    "case": "model hidrolik atau benda tegar seimbang",
+    "measure": "gaya keluaran atau momen pada salah satu titik"
+  },
+  "id-k13-fisika-2018-02-4": {
+    "case": "jejak gelombang dan gambar sinar pada lensa",
+    "measure": "panjang gelombang atau jarak bayangan dari data"
+  },
+  "id-k13-fisika-2018-03-1": {
+    "case": "kumparan dan data perubahan fluks magnetik",
+    "measure": "GGL induksi rata-rata dari data"
+  },
+  "id-k13-fisika-2018-03-2": {
+    "case": "susunan tingkat energi dan data panjang gelombang",
+    "measure": "energi satu foton dari panjang gelombangnya"
+  },
+  "id-k13-fisika-2018-03-3": {
+    "case": "pelacakan arus searah dan bolak-balik pada grafik",
+    "measure": "periode dan frekuensi sinyal AC"
+  },
+  "id-k13-fisika-2018-03-4": {
+    "case": "aplikasi sensor cahaya atau model inti atom",
+    "measure": "energi foton atau jumlah nukleon dari data"
+  },
+  "id-k13-fisika-2018-pr-01": {
+    "case": "hasil ukur posisi benda terhadap waktu",
+    "measure": "gradien grafik gerak dengan satuan"
+  },
+  "id-k13-fisika-2018-pr-02": {
+    "case": "model benda terapung atau garis pendinginan",
+    "measure": "gaya apung atau laju pendinginan dari percobaan"
+  },
+  "id-k13-fisika-2018-pr-03": {
+    "case": "uji rangkaian baterai atau data induksi",
+    "measure": "hambatan atau GGL induksi dari tabel"
+  },
+  "id-tka-fisika-01-1": {
+    "case": "objek kecil yang diukur dengan tiga alat yang berbeda",
+    "measure": "ukuran objek dari pembacaan skala yang sesuai"
+  },
+  "id-tka-fisika-01-2": {
+    "case": "skema pembacaan mikrometer dan jangka sorong",
+    "measure": "hasil pengukuran dengan angka penting yang tepat"
+  },
+  "id-tka-fisika-01-3": {
+    "case": "grafik posisi dan kecepatan pada gerak GLB/GLBB",
+    "measure": "kelajuan, percepatan atau perpindahan dari grafik"
+  },
+  "id-tka-fisika-01-4": {
+    "case": "lintasan parabola dengan kecepatan awal dan arah mendatar",
+    "measure": "waktu tempuh atau perpindahan horizontal dari data"
+  },
+  "id-tka-fisika-01-5": {
+    "case": "lintasan melingkar dengan jari-jari dan periode tertentu",
+    "measure": "kelajuan linear dan percepatan sentripetal"
+  },
+  "id-tka-fisika-02-1": {
+    "case": "dua gaya yang bekerja pada kereta di permukaan mendatar",
+    "measure": "percepatan dari resultan gaya dan massa"
+  },
+  "id-tka-fisika-02-2": {
+    "case": "grafik gaya terhadap waktu selama satu kontak",
+    "measure": "impuls dari luas di bawah grafik"
+  },
+  "id-tka-fisika-02-3": {
+    "case": "dua benda yang bergerak lalu menempel setelah tumbukan",
+    "measure": "kecepatan akhir bersama"
+  },
+  "id-tka-fisika-02-4": {
+    "case": "pengungkit dengan beban pada jarak berbeda dari poros",
+    "measure": "momen gaya pada titik tumpu"
+  },
+  "id-tka-fisika-03-1": {
+    "case": "dongkrak hidrolik atau benda terapung dalam fluida",
+    "measure": "gaya keluaran atau gaya apung dari data"
+  },
+  "id-tka-fisika-03-2": {
+    "case": "pipa dengan penampang menyempit dan aliran tunak",
+    "measure": "laju aliran pada penampang yang berbeda"
+  },
+  "id-tka-fisika-04-1": {
+    "case": "rekaman gangguan yang merambat pada medium",
+    "measure": "laju gelombang dari frekuensi dan panjang gelombang"
+  },
+  "id-tka-fisika-04-2": {
+    "case": "dawai dan pipa dengan panjang serta kondisi ujung berbeda",
+    "measure": "frekuensi dasar masing-masing sistem"
+  },
+  "id-tka-fisika-04-3": {
+    "case": "dua lokasi dengan jarak berbeda dari sumber bunyi",
+    "measure": "perbandingan intensitas bunyi dari data"
+  },
+  "id-tka-fisika-04-4": {
+    "case": "diagram urutan spektrum elektromagnetik",
+    "measure": "frekuensi dari panjang gelombang yang diberikan"
+  },
+  "id-tka-fisika-04-5": {
+    "case": "benda di depan cermin atau lensa dengan jarak diketahui",
+    "measure": "posisi bayangan dari data yang sesuai"
+  },
+  "id-tka-fisika-04-6": {
+    "case": "susunan sederhana pada lup atau alat optik lain",
+    "measure": "perbesaran yang ditentukan oleh data optik"
+  },
+  "id-tka-fisika-05-1": {
+    "case": "grafik pemanasan yang memuat perubahan suhu dan wujud",
+    "measure": "energi yang dibutuhkan dalam proses terpilih"
+  },
+  "id-tka-fisika-05-2": {
+    "case": "dua wadah berbahan berbeda yang suhunya direkam",
+    "measure": "selisih laju perpindahan kalor yang ditaksir dari data"
+  },
+  "id-tka-fisika-05-3": {
+    "case": "diagram energi masuk dan keluar dari sistem Bumi",
+    "measure": "perbedaan antara energi diserap dan energi dipancarkan"
+  },
+  "id-tka-fisika-05-4": {
+    "case": "sampel gas dengan volume dan suhu absolut terukur",
+    "measure": "tekanan atau jumlah zat dari persamaan gas ideal"
+  },
+  "id-tka-fisika-05-5": {
+    "case": "diagram tekanan–volume untuk beberapa proses",
+    "measure": "usaha gas dari luas yang sesuai pada diagram"
+  },
+  "id-tka-fisika-05-6": {
+    "case": "gas dalam piston dengan kalor masuk dan kerja keluar",
+    "measure": "perubahan energi dalam dengan konvensi tanda jelas"
+  },
+  "id-tka-fisika-05-7": {
+    "case": "mesin Carnot dengan dua suhu reservoir dalam kelvin",
+    "measure": "efisiensi maksimum atau koefisien kinerja yang sesuai"
+  },
+  "id-tka-fisika-06-1": {
+    "case": "dua muatan titik dan jarak yang ditandai",
+    "measure": "besar gaya listrik dengan hukum Coulomb"
+  },
+  "id-tka-fisika-06-2": {
+    "case": "titik-titik pada diagram medan dan potensial",
+    "measure": "beda potensial atau gaya pada muatan uji"
+  },
+  "id-tka-fisika-06-3": {
+    "case": "pelat sejajar dengan beda potensial dan jarak tertentu",
+    "measure": "medan listrik di antara pelat dalam model ideal"
+  },
+  "id-tka-fisika-06-4": {
+    "case": "jaringan kapasitor berisi sumber tegangan",
+    "measure": "kapasitansi ekuivalen atau energi yang tersimpan"
+  },
+  "id-tka-fisika-06-5": {
+    "case": "rangkaian DC dengan cabang seri dan paralel",
+    "measure": "arus pada cabang serta daya komponen terpilih"
+  },
+  "id-tka-fisika-pr-01": {
+    "case": "gambar skala ukur dengan resolusi yang diketahui",
+    "measure": "pembacaan dan angka penting dari alat itu"
+  },
+  "id-tka-fisika-pr-02": {
+    "case": "grafik gerak atau data pendinginan dari soal tertulis",
+    "measure": "gradien dan satuan pada interval tertentu"
+  },
+  "id-tka-fisika-pr-03": {
+    "case": "skema eksperimen dengan kontrol dan kesimpulan usulan",
+    "measure": "selisih hasil kontrol dan perlakuan dari data"
+  },
+  "osn-smp-ipa-2026-01-1": {
+    "case": "dua alat ukur yang digunakan pada benda yang sama",
+    "measure": "estimasi dan selisih pembacaan"
+  },
+  "osn-smp-ipa-2026-01-2": {
+    "case": "tabel pengukuran dengan satu perlakuan yang berubah",
+    "measure": "rerata serta selisih antarkondisi"
+  },
+  "osn-smp-ipa-2026-01-3": {
+    "case": "dua percobaan yang hanya berbeda satu variabel",
+    "measure": "selisih hasil perlakuan dibanding kontrol"
+  },
+  "osn-smp-ipa-2026-02-1": {
+    "case": "pengungkit dan benda yang bergerak di lintasan",
+    "measure": "momen gaya atau kelajuan dari data"
+  },
+  "osn-smp-ipa-2026-02-2": {
+    "case": "pemanasan benda dengan suhu awal dan akhir terukur",
+    "measure": "perubahan suhu atau energi sesuai data"
+  },
+  "osn-smp-ipa-2026-02-3": {
+    "case": "sistem benda dan fluida yang ditunjukkan pada skema",
+    "measure": "tekanan atau perubahan energi dari data"
+  },
+  "osn-smp-ipa-2026-03-1": {
+    "case": "daftar pembacaan bunyi atau sketsa sinar",
+    "measure": "frekuensi atau sudut dari data yang tersedia"
+  },
+  "osn-smp-ipa-2026-03-2": {
+    "case": "rangkaian baterai dengan dua cabang",
+    "measure": "arus total atau jatuh tegangan komponen"
+  },
+  "osn-smp-ipa-2026-03-3": {
+    "case": "dua diagram sinar atau skema rangkaian yang dibandingkan",
+    "measure": "sudut atau arus yang ditunjukkan data"
+  },
+  "osn-smp-ipa-2026-04-1": {
+    "case": "campuran dua bahan dengan sifat yang berbeda",
+    "measure": "fraksi massa bahan yang dapat dipisahkan"
+  },
+  "osn-smp-ipa-2026-04-2": {
+    "case": "catatan pengamatan perubahan bahan",
+    "measure": "selisih massa atau suhu antara keadaan awal dan akhir"
+  },
+  "osn-smp-ipa-2026-04-3": {
+    "case": "dua bahan dengan perubahan fisik atau kimia",
+    "measure": "perubahan besaran yang menjadi bukti dari data"
+  },
+  "osn-smp-ipa-2026-05-1": {
+    "case": "bagan sel dan klasifikasi organisme",
+    "measure": "proporsi tiap kelompok dari data yang tersedia"
+  },
+  "osn-smp-ipa-2026-05-2": {
+    "case": "bagan pewarisan atau data komunitas pada dua habitat",
+    "measure": "proporsi kategori yang tampil pada grafik"
+  },
+  "osn-smp-ipa-2026-05-3": {
+    "case": "tabel variasi sifat atau kekayaan jenis",
+    "measure": "selisih persentase pada dua kelompok pengamatan"
+  },
+  "osn-smp-ipa-2026-06-1": {
+    "case": "sketsa posisi Bumi, Bulan dan Matahari",
+    "measure": "selang waktu antar pola pengamatan"
+  },
+  "osn-smp-ipa-2026-06-2": {
+    "case": "data lingkungan yang membutuhkan lebih dari satu konsep IPA",
+    "measure": "perubahan satu indikator yang mewakili fenomena"
+  },
+  "osn-smp-ipa-2026-06-3": {
+    "case": "model gerhana dan catatan fase Bulan",
+    "measure": "selang waktu yang mendukung satu model"
+  },
+  "osn-smp-ipa-2026-pr-01": {
+    "case": "benda terapung atau tenggelam dalam cairan berbeda",
+    "measure": "massa jenis dari massa dan volume"
+  },
+  "osn-smp-ipa-2026-pr-02": {
+    "case": "rangkaian baterai atau catatan penurunan suhu",
+    "measure": "energi atau laju perubahan suhu dari data"
+  },
+  "osn-smp-ipa-2026-pr-03": {
+    "case": "penyelidikan IPA yang membandingkan dua kondisi aman",
+    "measure": "selisih antar kondisi dari tabel pengamatan"
+  },
+  "osn-sma-fisika-2026-01-1": {
+    "case": "persamaan dengan besaran vektor dan data berorde berbeda",
+    "measure": "perkiraan orde besaran dan dimensi hasil"
+  },
+  "osn-sma-fisika-2026-01-2": {
+    "case": "model yang diuji dengan dua grafik data",
+    "measure": "selisih prediksi terhadap pengamatan"
+  },
+  "osn-sma-fisika-2026-01-3": {
+    "case": "dua pendekatan solusi dengan asumsi berbeda",
+    "measure": "dimensi jawaban dan nilai pada satu batas model"
+  },
+  "osn-sma-fisika-2026-02-1": {
+    "case": "gerak melingkar atau lintasan benda dalam medan pusat",
+    "measure": "percepatan radial dari data lintasan"
+  },
+  "osn-sma-fisika-2026-02-2": {
+    "case": "sistem benda yang bertumbukan atau berotasi",
+    "measure": "perubahan momentum linear atau sudut dari data"
+  },
+  "osn-sma-fisika-2026-02-3": {
+    "case": "tumbukan dua benda dan lintasan pusat massa",
+    "measure": "kelajuan pusat massa dari data massa dan gerak"
+  },
+  "osn-sma-fisika-2026-02-4": {
+    "case": "benda berotasi dengan gaya terhadap poros tetap",
+    "measure": "resultan momen atau perubahan momentum sudut"
+  },
+  "osn-sma-fisika-2026-03-1": {
+    "case": "tekanan di kedalaman berbeda dan penyempitan pipa",
+    "measure": "selisih tekanan atau laju aliran dari data"
+  },
+  "osn-sma-fisika-2026-03-2": {
+    "case": "diagram termodinamika dengan dua keadaan gas",
+    "measure": "usaha atau perubahan energi dalam dari data"
+  },
+  "osn-sma-fisika-2026-03-3": {
+    "case": "dua penampang pipa dengan ketinggian yang berbeda",
+    "measure": "laju aliran atau perbedaan tekanan dari data"
+  },
+  "osn-sma-fisika-2026-04-1": {
+    "case": "osilator yang diberi gaya penggerak periodik",
+    "measure": "frekuensi respons maksimum dari grafik"
+  },
+  "osn-sma-fisika-2026-04-2": {
+    "case": "jejak gelombang tersusun dari beberapa frekuensi",
+    "measure": "periode atau beda fase dari jejak"
+  },
+  "osn-sma-fisika-2026-04-3": {
+    "case": "grafik simpangan osilator terhadap waktu",
+    "measure": "beda fase dari selang waktu yang diberikan"
+  },
+  "osn-sma-fisika-2026-05-1": {
+    "case": "susunan muatan dan rangkaian dengan parameter diketahui",
+    "measure": "medan atau besaran rangkaian sesuai data"
+  },
+  "osn-sma-fisika-2026-05-2": {
+    "case": "kumparan pada medan yang berubah dan kawat berarus",
+    "measure": "GGL atau gaya magnet sesuai data"
+  },
+  "osn-sma-fisika-2026-05-3": {
+    "case": "grafik fluks terhadap waktu untuk satu kumparan",
+    "measure": "GGL induksi dari gradien fluks terhadap waktu"
+  },
+  "osn-sma-fisika-2026-06-1": {
+    "case": "rancangan pengukuran besaran dengan alat yang terbatas",
+    "measure": "rentang dan ketidakpastian yang mungkin dicapai"
+  },
+  "osn-sma-fisika-2026-06-2": {
+    "case": "data berulang dan model sederhana yang akan diuji",
+    "measure": "parameter model dan ketidakpastiannya"
+  },
+  "osn-sma-fisika-2026-06-3": {
+    "case": "grafik hasil transformasi dengan garis batas ketidakpastian",
+    "measure": "gradien dan rentang taksirannya"
+  },
+  "osn-sma-fisika-2026-pr-01": {
+    "case": "hubungan gerak dan gaya yang dapat dilinierkan",
+    "measure": "parameter mekanika dari gradien grafik"
+  },
+  "osn-sma-fisika-2026-pr-02": {
+    "case": "data rangkaian, induksi atau optik yang direkam secara aman",
+    "measure": "parameter dari satu hubungan yang diuji"
+  },
+  "osn-sma-fisika-2026-pr-03": {
+    "case": "data ambang fotolistrik atau grafik peluruhan simulasi",
+    "measure": "parameter model fisika modern dari grafik"
+  }
+}

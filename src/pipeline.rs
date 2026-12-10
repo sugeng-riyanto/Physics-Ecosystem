@@ -1,4 +1,4 @@
-use crate::{catalog, learning, narration, quality, syllabi, workflow, worksheet};
+use crate::{catalog, goals, learning, narration, quality, syllabi, workflow, worksheet};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -152,7 +152,13 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         brief.command = design["commands"][0].as_str().unwrap_or_default().into();
     }
     let goal = if brief.objective.is_empty() {
-        narration::goal(topic, &brief.command, id)
+        goals::goal(
+            reference.as_ref(),
+            topic,
+            &brief.command,
+            &brief.bloom,
+            language,
+        )
     } else {
         brief.objective.clone()
     };
@@ -204,6 +210,58 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         id,
         &brief.worksheet,
     );
+    if brief.worksheet.questions.is_empty() {
+        goals::build_tasks(
+            &mut plan["worksheet"],
+            reference.as_ref(),
+            &goal,
+            &brief.command,
+            &brief.bloom,
+            language,
+        );
+    }
+    if !brief.worksheet.scenario.trim().is_empty() {
+        plan["worksheet"]["scenario"] = json!(brief.worksheet.scenario.trim());
+    }
+    let selected_case = goals::case(reference.as_ref(), language);
+    if let Some(case) = selected_case {
+        if brief.narration.introduction.trim().is_empty() {
+            script.introduction = match (id, angle) {
+                (true, "demonstration") => {
+                    format!("Mari amati {case}. Perhatikan apa yang berubah. Tujuan kita: {goal}")
+                }
+                (true, "misconception") => {
+                    format!("Perhatikan {case}. Apa yang mudah disalahartikan? Tujuan kita: {goal}")
+                }
+                (true, _) => format!(
+                    "Sebelum melihat hasil pada {case}, buat satu prediksi. Tujuan kita: {goal}"
+                ),
+                (false, "demonstration") => {
+                    format!("Look at {case}. Notice what changes. Our learning goal: {goal}")
+                }
+                (false, "misconception") => format!(
+                    "Consider {case}. What might we easily misread? Our learning goal: {goal}"
+                ),
+                (false, _) => format!(
+                    "Before seeing the result for {case}, make one prediction. Our learning goal: {goal}"
+                ),
+            };
+        }
+        if brief.narration.main.trim().is_empty()
+            && brief.syllabus_section_id == "cam-0625-26-28-02-1"
+            && language == "en"
+        {
+            script.main = format!(
+                "A fixed mass of gas in a rigid container warms from twenty-two to fifty-five degrees Celsius. For the absolute scale, add two hundred seventy-three. Faster particles collide with the walls more often and transfer more momentum per collision. A heated metal strip can also expand: the average spacing can increase, even though the particles themselves do not get bigger. Now use our learning goal: {goal}"
+            );
+            if !brief.source_note.trim().is_empty() {
+                script.main.push_str(&format!(
+                    "\n\n[Check the selected source before recording.]\n{}",
+                    brief.source_note.trim()
+                ));
+            }
+        }
+    }
     if let Some(task) = design["practical"]
         .as_str()
         .filter(|_| design["practical_selected"] == true)
@@ -253,9 +311,7 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         }
         outline[0]["narration_beat"] = json!(format!("{topic}: {hook}"));
         outline[0]["shot"] = json!(image);
-        if !brief.objective.is_empty() {
-            outline[1]["narration_beat"] = json!(brief.objective);
-        }
+        outline[1]["narration_beat"] = json!(goal);
         if !brief.audience.is_empty() {
             let beat = outline[1]["narration_beat"].as_str().unwrap_or_default();
             let audience = if id {
@@ -306,11 +362,24 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
     let pack = quality::lesson_pack(&plan, &brief.audience, duration, id);
     if let Some(outline) = plan["outline"].as_array_mut() {
         outline[0]["shared_learning_goal"] = pack["learning_goal"].clone();
+        if let Some(case) = selected_case {
+            outline[2]["evidence_case"] = json!(case);
+            outline[2]["shot"] = json!(if id {
+                format!(
+                    "Tampilkan satu data atau diagram berlabel untuk {case}; sorot bagian yang dipakai untuk menjawab tujuan."
+                )
+            } else {
+                format!(
+                    "Show one labelled diagram or dataset for {case}; highlight the evidence needed for the learning goal."
+                )
+            });
+        }
+
         outline[3]["video_practice_prompt"] = pack["video_practice_prompt"].clone();
         outline[3]["teacher_answer_or_criteria"] = pack["teacher_answer_or_criteria"].clone();
     }
     plan["lesson_quality"] = pack;
-    plan["schema_version"] = json!(6);
+    plan["schema_version"] = json!(7);
     plan["learning_design"] = design;
     if let Some(section) = reference {
         plan["syllabus_reference"] = section;

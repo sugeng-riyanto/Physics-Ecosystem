@@ -33,14 +33,6 @@ pub fn processes(depth: &str, id: bool) -> [(&'static str, &'static str); 2] {
     }
 }
 
-pub fn goal(topic: &str, command: &str, id: bool) -> String {
-    if id {
-        format!("{} dalam konteks “{}”.", command, topic)
-    } else {
-        format!("{} in the context of “{}”.", command, topic)
-    }
-}
-
 pub fn build(
     topic: &str,
     goal: &str,
