@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Physics Ecosystem Learning Hub</title><link rel="stylesheet" href="/hub.css"><script defer src="/hub.js"></script></head><body>
+<header class="top"><a class="brand" href="/">Physics Ecosystem</a><div><a href="#library" data-t="library">Library</a><a href="#classroom" data-t="classroom">Classroom</a><button id="locale" type="button">Bahasa Indonesia</button></div></header>
+<main>
+<section class="hero">
+<p class="badge" data-t="demo">LOCAL DEMO · SYNTHETIC ACCOUNTS</p>
+<h1 data-t="hero">Predict. Test. Explain.</h1>
+<p data-t="intro">Learn physics in public. Practise with your class. Show your reasoning before marking a skill as mastered.</p>
+<a class="primary" href="#library" data-t="browse">Browse lessons</a>
+<a class="quiet" href="#classroom" data-t="tryClass">Try classroom</a>
+</section>
+<section id="library">
+<p class="kicker" data-t="public">OPEN LIBRARY</p><h2 data-t="learning">Watch, read, and practise</h2>
+<div class="grid">
+<article class="card"><p class="badge">IGCSE 0625 · Supplement</p><h3 data-t="momentum">Momentum and collisions</h3>
+<p data-t="momentumBody">Four structured problems. Follow a trolley collision, then explain why cushioning changes average force.</p>
+<a class="primary" href="/worksheets/momentum" data-t="worksheet">Open student worksheet</a>
+<p class="subtle" data-t="videoDraft">The lesson video is not yet released. The worksheet is available in this demo; the teacher key is not public.</p></article>
+<article class="card"><p class="badge">AS Level 9702 · Topic 01</p><h3 data-t="quantities">Physical quantities and units</h3>
+<p data-t="quantitiesBody">Start with the chapter or browse published videos on Physics Ecosystem.</p>
+<div class="video-panel" data-video-en="VkpriA4EkaU" data-video-id="TsJfGYccRJQ">
+ <p class="subtle" data-en="Play the published AS Physics lesson here." data-id="Putar pelajaran Fisika AS yang sudah tayang di sini.">Play the published AS Physics lesson here.</p>
+ <button class="primary yt-load" type="button" data-en="Play YouTube video" data-id="Putar video YouTube">Play YouTube video</button>
+</div>
+<div class="actions"><a class="primary" href="https://sugeng-riyanto.github.io/ASA-Summaries/topic-01-physical-quantities.html" data-t="chapter">Read chapter</a><a class="quiet yt-watch" href="https://www.youtube.com/watch?v=VkpriA4EkaU">Open on YouTube ↗</a></div></article>
+</div></section>
+<section id="classroom">
+<p class="kicker" data-t="private">PRIVATE CLASSROOM</p><h2 data-t="progress">Track practice and mastery</h2>
+<p data-t="separation">Students submit their own evidence. Teachers review only their own class. Watching is not the same as mastery.</p>
+<div id="session-controls" class="actions">
+ <label for="persona" data-t="labelPersona">Choose a demo account</label>
+ <select id="persona">
+ <option value="teacher-a">Demo Teacher A</option><option value="student-a1">Demo Student A1</option><option value="student-a2">Demo Student A2</option><option value="teacher-b">Demo Teacher B</option><option value="student-b1">Demo Student B1</option>
+ </select>
+ <button id="enter" class="primary" type="button" data-t="enter">Open demo account</button>
+ <button id="exit" type="button" hidden data-t="exit">Sign out</button>
+</div>
+<p id="notice" role="status" aria-live="polite"></p>
+<div id="workspace"></div>
+</section>
+<footer data-t="foot">Creator Studio remains separate and local. Do not enter real student data in this demo.</footer></main></body></html>
