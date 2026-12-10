@@ -30,6 +30,8 @@ Buku adalah sumber utama. Satu bab dapat memiliki versi video EN/ID atau beberap
 Tujuan kanal tunggal: [Physics Ecosystem](https://studio.youtube.com/channel/UCwWKL24pCVZB0EgMgQkN8vA) (`UCwWKL24pCVZB0EgMgQkN8vA`). ID ini bukan kredensial. Status saat ini **target only**: aplikasi ini sendiri belum diberi akses OAuth. Koneksi yang dipakai untuk publikasi sebelumnya tidak memberikan token ke aplikasi baru. Saat upload diimplementasikan, cocokkan kanal OAuth dengan ID ini, jangan kirim draf otomatis, dan catat URL setelah YouTube mengonfirmasi visibilitas. Setelah disetujui, antrean boleh mengunggah dan menayangkan **versi yang disetujui itu** tanpa klik ulang. Untuk integrasi sendiri, lihat [videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert), termasuk batas visibilitas untuk proyek API yang belum diaudit.
 
 
+Lihat [Panduan Kedalaman Belajar](LEARNING-DEPTH.md) untuk kata kerja soal, konsep inti, praktikum, dan bukti pemahaman per tingkat.
+
 ## Preset durasi video
 
 - **5 menit**, pengenalan atau review satu gagasan.

@@ -1,4 +1,4 @@
-use crate::{catalog, syllabi, workflow};
+use crate::{catalog, learning, syllabi, workflow};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -18,6 +18,7 @@ pub struct Brief {
     pub objective: String,
     pub chapter_id: String,
     pub syllabus_section_id: String,
+    pub depth: String,
 }
 impl Default for Brief {
     fn default() -> Self {
@@ -28,6 +29,7 @@ impl Default for Brief {
             objective: String::new(),
             chapter_id: String::new(),
             syllabus_section_id: String::new(),
+            depth: "intermediate".into(),
         }
     }
 }
@@ -41,6 +43,7 @@ impl Brief {
                 self.angle.as_str(),
                 "prediction" | "demonstration" | "misconception"
             )
+            || !matches!(self.depth.as_str(), "basic" | "intermediate" | "advanced")
             || !Self::valid_text(&self.audience)
             || !Self::valid_text(&self.objective)
             || !matches!(self.chapter_id.as_str(), "" | catalog::CHAPTER_ID)
@@ -117,6 +120,8 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
     };
     plan["packaging"]["thumbnail_concept"] = json!(image);
     plan["packaging"]["thumbnail_text"] = json!(thumb);
+    let reference = syllabi::section(&brief.syllabus_section_id);
+    let design = learning::build(reference.as_ref(), &brief.depth, language);
     if let Some(outline) = plan["outline"].as_array_mut() {
         let (intro, closing) = match duration {
             300 => (15, 20),
@@ -181,8 +186,13 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
             });
         }
     }
-    plan["schema_version"] = json!(3);
-    if let Some(section) = syllabi::section(&brief.syllabus_section_id) {
+    if let Some(outline) = plan["outline"].as_array_mut() {
+        outline[2]["practical_focus"] = design["practical"].clone();
+        outline[3]["target_evidence"] = design["evidence"].clone();
+    }
+    plan["schema_version"] = json!(4);
+    plan["learning_design"] = design;
+    if let Some(section) = reference {
         plan["syllabus_reference"] = section;
     }
     plan["duration_format"] = json!(match (id, duration) {
@@ -245,6 +255,7 @@ mod tests {
                 objective: "Jelaskan amplitudo.".into(),
                 chapter_id: catalog::CHAPTER_ID.into(),
                 syllabus_section_id: String::new(),
+                depth: "intermediate".into(),
             },
         );
         assert_eq!(a["selected_idea"]["id"], "misconception");

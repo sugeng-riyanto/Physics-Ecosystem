@@ -4,6 +4,7 @@ const copy = {
   en: {
     chapterLabel: "Companion chapter", standalone: "Standalone video", chapter01: "AS Level 9702 · Topic 01: Physical Quantities", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
     handoff: "One brief → Ideas → Packaging → Outline → Production notes → Review",
+    depth: "Learning depth", basic: "Basic · Remember and understand", intermediate: "Intermediate · Apply and analyse", advanced: "Advanced · Evaluate and create",
     duration: "Target duration", fiveMinutes: "5 minutes · Quick concept", tenMinutes: "10 minutes · Deep concept", fifteenMinutes: "15 minutes · Practical or multi-step",
     angle: "Opening approach", prediction: "Ask for a prediction", demonstration: "Show a demonstration", misconception: "Challenge a misconception",
     audience: "Audience (optional)", objective: "Learning goal (optional)", export: "Export Markdown",
@@ -21,6 +22,7 @@ const copy = {
   id: {
     chapterLabel: "Bab pendamping", standalone: "Video tanpa bab", chapter01: "AS Level 9702 · Topik 01: Besaran Fisika", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
     handoff: "Satu brief → Ide → Kemasan → Outline → Catatan produksi → Tinjauan",
+    depth: "Kedalaman belajar", basic: "Dasar · Mengingat dan memahami", intermediate: "Menengah · Menerapkan dan menganalisis", advanced: "Lanjut · Mengevaluasi dan mencipta",
     duration: "Target durasi", fiveMinutes: "5 menit · Ringkas", tenMinutes: "10 menit · Konsep mendalam", fifteenMinutes: "15 menit · Praktikum atau soal bertahap",
     angle: "Cara membuka", prediction: "Minta prediksi", demonstration: "Tampilkan demonstrasi", misconception: "Bahas miskonsepsi",
     audience: "Audiens (opsional)", objective: "Tujuan belajar (opsional)", export: "Unduh Markdown",
@@ -37,8 +39,8 @@ const copy = {
   },
 };
 const keyLabels = {
-  en: { ideas: "Ideas", packaging: "Packaging", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
-  id: { ideas: "Ide konten", packaging: "Kemasan video", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
+  en: { ideas: "Ideas", packaging: "Packaging", learning_design: "Learning design", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
+  id: { ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
 };
 const $ = id => document.getElementById(id);
 let locale = "en", currentStatus = [], plans = [], fetchRevision = 0, busy = false, editingId = null;
@@ -96,6 +98,7 @@ function editMode(plan) {
   $("syllabus-section").value = brief?.syllabus_section_id ?? "";
   $("syllabus-section").dispatchEvent(new Event("change"));
   $("angle").value = brief?.angle ?? "prediction";
+  $("depth").value = brief?.depth ?? "intermediate";
   $("audience").value = brief?.audience ?? "";
   $("chapter").value = brief?.chapter_id ?? "";
   $("objective").value = brief?.objective ?? "";
@@ -135,6 +138,9 @@ function exportPlan(plan) {
     ...(data.publication_target ? [dictionary().channel + ": " + plain(data.publication_target.channel_name),
       dictionary().notConnected, ""] : []),
     ...(data.syllabus_reference ? [plain(data.syllabus_reference.syllabus) + " · " + plain(data.syllabus_reference.topic) + " · " + plain(data.syllabus_reference.section), plain(data.syllabus_reference.source_url), ""] : []),
+    ...(data.learning_design ? ["## " + prettyName("learning_design"), "", plain(data.learning_design.label),
+      (data.learning_design.commands ?? []).map(plain).join(", "), plain(data.learning_design.priority),
+      plain(data.learning_design.practical), plain(data.learning_design.evidence), ""] : []),
     "## " + prettyName("outline"), "",
     ...(data.outline ?? []).map(beat => "- " + beat.start_seconds + "–" + beat.end_seconds + " s: " + (beat.part ? plain(beat.part) + " · " : "") + plain(beat.narration_beat) + " / " + plain(beat.shot)),
     "", "## " + prettyName("production"), "",
@@ -179,7 +185,7 @@ function renderPlans(openId) {
     download.addEventListener("click", () => exportPlan(plan));
     actions.append(edit, download, remove);
     const data = plan.plan;
-    const sections = data && ["ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
+    const sections = data && ["learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
     content.append(actions);
     if (data?.syllabus_reference) {
       const ref = data.syllabus_reference;
@@ -297,7 +303,7 @@ $("plan-form").addEventListener("submit", async event => {
       method: isEdit ? "PUT" : "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ topic, language: $("language").value, brief: {
         duration_seconds: Number($("duration").value), angle: $("angle").value,
-        audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value, syllabus_section_id: $("syllabus-section").value,
+        audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value, syllabus_section_id: $("syllabus-section").value, depth: $("depth").value,
       }}),
     });
     const created = result?.id != null ? result : result?.record;

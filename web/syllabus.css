@@ -17,3 +17,5 @@
 .syllabus-topic>.syllabus-note{padding:0 13px 12px}
 .syllabus-note+.syllabus-action{margin-top:9px}
 @media(max-width:500px){.syllabus-tick{flex-basis:100%}.syllabus-sections .syllabus-action{margin-inline-start:26px}}
+
+.syllabus-depth-card{margin-top:14px}.syllabus-depth-wrap{padding:0 13px 13px}.syllabus-depth-wrap>.syllabus-source{margin-top:8px}.syllabus-depth-step{border-top:1px solid var(--line,#e6e0f2);margin-top:12px;padding-top:8px;font-size:.9rem}.syllabus-depth-step h3{font-weight:800;margin-bottom:4px}.syllabus-depth-step p{margin:2px 0}

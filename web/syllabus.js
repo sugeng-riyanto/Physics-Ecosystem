@@ -14,6 +14,7 @@
       error: "Syllabi could not be loaded.", retry: "Try again",
       empty: "No syllabi available yet.", noTopics: "No topics in this syllabus.",
       noSections: "No sections in this topic.",
+      pathway: "Basic → Advanced: command words and practical work", depthMap: "Download learning-depth guide", priority: "Key content", practical: "Practical focus", evidence: "Evidence of learning", commands: "Prompt verbs", sourceDepth: "Assessment / curriculum source",
       stored: "This checklist records your progress, not certification.",
       unavailable: "Browser storage is unavailable. Changes last only until you close or reload this page.",
     },
@@ -26,6 +27,7 @@
       error: "Silabus tidak dapat dimuat.", retry: "Coba lagi",
       empty: "Belum ada silabus.", noTopics: "Silabus ini belum memiliki topik.",
       noSections: "Topik ini belum memiliki bagian.",
+      pathway: "Dasar → Lanjut: kata kerja soal dan praktikum", depthMap: "Unduh panduan kedalaman", priority: "Konsep inti", practical: "Fokus praktikum", evidence: "Bukti pemahaman", commands: "Kata kerja soal", sourceDepth: "Sumber asesmen / kurikulum",
       stored: "Daftar ini mencatat kemajuan pribadi, bukan sertifikasi.",
       unavailable: "Penyimpanan browser tidak tersedia. Perubahan hanya berlaku sampai halaman ditutup atau dimuat ulang.",
     },
@@ -35,6 +37,7 @@
   let storedLocally = true;
   let checked = restore();
   let syllabi = [];
+  let learning = {};
   let selectedId = "";
   let state = "loading";
   let request = 0;
@@ -166,6 +169,40 @@
       mapLink.download = "Physics-Ecosystem-Syllabus-Map.md";
       controls.append(mapLink);
       content.append(controls);
+      const depthGuide = el("a", copy.depthMap, "syllabus-source");
+      depthGuide.href = "/learning-depth.md";
+      depthGuide.download = "Physics-Ecosystem-Learning-Depth.md";
+      controls.append(depthGuide);
+      const learned = Object.hasOwn(learning, active.id) ? learning[active.id] : null;
+      if (learned) {
+        const card = el("details", undefined, "syllabus-topic syllabus-depth-card");
+        card.append(el("summary", copy.pathway));
+        const wrap = el("div", undefined, "syllabus-depth-wrap");
+        const note = el("p", learned.command_note, "syllabus-note");
+        note.lang = learned.language;
+        const practicalContext = el("p", learned.practical_context, "syllabus-note");
+        practicalContext.lang = learned.language;
+        wrap.append(note, practicalContext);
+        const link = officialLink({sourceUrl:learned.source_url}, {source:copy.sourceDepth});
+        if (link) wrap.append(link);
+        const stages = learned.language === "id" ? ["Dasar","Menengah","Lanjut"] : ["Basic","Intermediate","Advanced"];
+        ["basic","intermediate","advanced"].forEach((key,index) => {
+          const row = learned.levels?.[key];
+          if (!row) return;
+          const group = el("div", undefined, "syllabus-depth-step");
+          group.append(el("h3", stages[index]));
+          for (const [label, value] of [[copy.commands,row.commands.join(" · ")],[copy.priority,row.priority],[copy.practical,row.practical],[copy.evidence,row.evidence]]) {
+            const field = el("p");
+            const content = el("span",value);
+            content.lang = learned.language;
+            field.append(el("strong",label + ": "),content);
+            group.append(field);
+          }
+          wrap.append(group);
+        });
+        card.append(wrap);
+        content.append(card);
+      }
 
       const sections = active.topics.flatMap(t => t.sections);
       const progress = el("p", "", "syllabus-progress");
@@ -232,6 +269,8 @@
       const response = await fetch("/api/syllabi", { headers: { Accept: "application/json" }, credentials: "same-origin", cache: "no-store" });
       if (!response.ok) throw Error("Syllabus request failed");
       const loaded = normalize(await response.json());
+      const depthResponse = await fetch("/api/learning-depth",{cache:"no-store"}).catch(() => null);
+      if (depthResponse?.ok) learning = await depthResponse.json().catch(() => ({}));
       if (revision !== request) return;
       syllabi = loaded;
       state = "ready";

@@ -1,0 +1,332 @@
+{
+  "cam-0893-fw": {
+    "language": "en",
+    "command_basis": "teaching_prompts",
+    "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/science/",
+    "command_note": "Thinking and Working Scientifically is a curriculum strand. The verbs below are teacher prompts, not a verified 0893 exam glossary.",
+    "practical_context": "Match the task to Stage 7, 8, or 9; observation, fair testing, evidence and evaluation progress with readiness.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Identify",
+          "Describe"
+        ],
+        "priority": "Recognise forces, circuits or basic energy transfers in familiar settings.",
+        "practical": "Measure a length or time using a labelled scale; record units.",
+        "evidence": "Describe a change and identify what was measured."
+      },
+      "intermediate": {
+        "commands": [
+          "Predict",
+          "Compare"
+        ],
+        "priority": "Predict a change in light, sound, motion or circuits; compare observations.",
+        "practical": "Run a fair test with one changing variable and plot readings.",
+        "evidence": "Support a prediction or comparison with a pattern in the data."
+      },
+      "advanced": {
+        "commands": [
+          "Explain",
+          "Improve"
+        ],
+        "priority": "Explain an unexpected result or judge which explanation fits the evidence.",
+        "practical": "Compare two sets of readings, then propose one practical improvement.",
+        "evidence": "Give an evidence-based explanation and justify how the improvement helps."
+      }
+    }
+  },
+  "cam-0625-26-28": {
+    "language": "en",
+    "command_basis": "official_examples",
+    "source_url": "https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=55",
+    "command_note": "Selected published command words. The Basic/Intermediate/Advanced groupings are teaching choices, not Core/Extended categories.",
+    "practical_context": "Paper 5 is hands-on; Paper 6 is written Alternative to Practical. Either route needs experience of experimental skills. Check Core/Supplement coverage independently.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "State",
+          "Identify",
+          "Describe"
+        ],
+        "priority": "Recall units and describe one physical process using a simple diagram.",
+        "practical": "Read a scale correctly and record a measured quantity with a unit.",
+        "evidence": "Give a direct answer and describe the key feature without guessing a cause."
+      },
+      "intermediate": {
+        "commands": [
+          "Calculate",
+          "Deduce",
+          "Explain"
+        ],
+        "priority": "Apply one relationship to a new example or infer a result from a graph.",
+        "practical": "Collect low-voltage I–V data or use a supplied table; plot points and interpret the trend.",
+        "evidence": "Show the calculation with units or justify the inference from a feature of the graph."
+      },
+      "advanced": {
+        "commands": [
+          "Suggest",
+          "Justify"
+        ],
+        "priority": "Compare explanations or judge which experimental change will improve the evidence.",
+        "practical": "Critique a method with an identified variable, a limitation, and a feasible change.",
+        "evidence": "Link the recommendation to its expected effect on the data."
+      }
+    }
+  },
+  "cam-9702-25-27": {
+    "language": "en",
+    "command_basis": "official_examples",
+    "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf#page=41",
+    "command_note": "Selected published command words, including Show (that). AS/A Level coverage and A Level-only topics are separate from this depth scale.",
+    "practical_context": "Paper 3 is the AS hands-on practical; Paper 5 is the A Level written planning, analysis and evaluation assessment.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "State",
+          "Identify",
+          "Describe"
+        ],
+        "priority": "Read a measurement, name its SI unit, and distinguish random from systematic effects.",
+        "practical": "Use a ruler or micrometer example; record readings and state the unit and instrument limitation.",
+        "evidence": "Report the reading at an appropriate resolution and identify the source of one error."
+      },
+      "intermediate": {
+        "commands": [
+          "Calculate",
+          "Determine",
+          "Show (that)"
+        ],
+        "priority": "Derive a quantity from a relationship, graph, or dimensional check and track uncertainty.",
+        "practical": "Use repeated pendulum timings and determine a gradient or period from the data.",
+        "evidence": "Show the route to the result, units, and the reason for the graph or uncertainty treatment."
+      },
+      "advanced": {
+        "commands": [
+          "Suggest",
+          "Justify",
+          "Determine"
+        ],
+        "priority": "Decide whether data distinguish two models or whether an assumption is defensible.",
+        "practical": "Plan a controlled investigation or critique a supplied linearised graph and uncertainties.",
+        "evidence": "Justify variables, method and range, then state what the evidence can and cannot support."
+      }
+    }
+  },
+  "ib-dp-phy-2025": {
+    "language": "en",
+    "command_basis": "official_examples",
+    "source_url": "https://xmltwo.ibo.org/publications/EAD/2026_EN/GR4/GR4-Physics_EN.pdf#page=82",
+    "command_note": "Selected subject-guide command terms. ‘Evaluate’ here is a Bloom process and part of investigation criteria; do not present it as a listed IB Physics command term for this guide.",
+    "practical_context": "SL and HL share scientific-investigation criteria. Keep SL/HL topic scope separate; use the current guide for research design, data analysis, conclusion and evaluation.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "State",
+          "Draw"
+        ],
+        "priority": "State a physical principle and construct a labelled representation of a simple system.",
+        "practical": "Record readings and their uncertainty; add a labelled diagram of the method.",
+        "evidence": "Give a direct statement and a representation precise enough to use."
+      },
+      "intermediate": {
+        "commands": [
+          "Calculate",
+          "Analyse",
+          "Explain"
+        ],
+        "priority": "Apply a relationship and analyse data or a representation to establish what matters.",
+        "practical": "Plot a trend with appropriate units and uncertainties and use it to compare models.",
+        "evidence": "Link working and observations to the explanation, with a clear limit on the claim."
+      },
+      "advanced": {
+        "commands": [
+          "Discuss",
+          "Suggest"
+        ],
+        "priority": "Compare defensible interpretations and identify where a model becomes unreliable.",
+        "practical": "Design or critique a reproducible investigation and explain how a change would improve it.",
+        "evidence": "Give a qualified conclusion, evidence, limitation, and feasible next step."
+      }
+    }
+  },
+  "id-cp-fisika": {
+    "language": "id",
+    "command_basis": "curriculum_verbs",
+    "source_url": "https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf#page=160",
+    "command_note": "Kata kerja kompetensi dan contoh perintah belajar; bukan glosarium ujian tersendiri.",
+    "practical_context": "Fokus Fisika Fase F SMA/MA. Praktikum adalah keterampilan proses, tidak disamakan dengan kertas ujian Cambridge atau IB.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Identifikasi",
+          "Jelaskan"
+        ],
+        "priority": "Besaran, satuan, hubungan dasar, dan contoh sehari-hari.",
+        "practical": "Amati gerak sederhana dan catat posisi serta waktu dengan satuan.",
+        "evidence": "Jelaskan besaran yang diukur dan satu pola yang terlihat."
+      },
+      "intermediate": {
+        "commands": [
+          "Terapkan",
+          "Analisis"
+        ],
+        "priority": "Pilih model, gunakan persamaan, dan tafsirkan grafik atau data baru.",
+        "practical": "Uji perubahan satu variabel menggunakan bandul, simulasi, atau rangkaian tegangan rendah.",
+        "evidence": "Hubungkan hasil hitung atau grafik ke mekanisme fisika, bukan sekadar angka."
+      },
+      "advanced": {
+        "commands": [
+          "Evaluasi",
+          "Rancang"
+        ],
+        "priority": "Bandingkan model, periksa asumsi, dan pertimbangkan penerapan nyata.",
+        "practical": "Rancang penyelidikan dengan variabel, ulangan, dan cara mengecek ketidakpastian.",
+        "evidence": "Pertahankan keputusan berdasarkan bukti dan usulkan perbaikan yang bisa diuji."
+      }
+    }
+  },
+  "id-cp-ipa": {
+    "language": "id",
+    "command_basis": "curriculum_verbs",
+    "source_url": "https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf#page=157",
+    "command_note": "Kata kerja untuk capaian IPA dan keterampilan proses. Contoh perintah di bawah bukan glosarium ujian.",
+    "practical_context": "IPA Fase D bersifat terpadu; gunakan praktikum aman dan sederhana. Tentukan apakah video berfokus pada fisika atau keterkaitannya dengan cabang IPA lain.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Amati",
+          "Identifikasi"
+        ],
+        "priority": "Kenali ciri fenomena, fungsi alat, dan besaran yang diamati.",
+        "practical": "Amati suhu atau gerak dari situasi aman; gunakan tabel sederhana.",
+        "evidence": "Sebutkan apa yang berubah dan bedakan pengamatan dari dugaan."
+      },
+      "intermediate": {
+        "commands": [
+          "Bandingkan",
+          "Jelaskan"
+        ],
+        "priority": "Hubungkan perubahan dengan model IPA yang relevan.",
+        "practical": "Buat uji adil sederhana dan bandingkan dua hasil dengan tabel atau grafik.",
+        "evidence": "Pakai data untuk menjelaskan perbedaan, bukan sekadar menyebutkan hasil."
+      },
+      "advanced": {
+        "commands": [
+          "Evaluasi",
+          "Rancang"
+        ],
+        "priority": "Nilai alasan yang berbeda dan pilih simpulan yang cocok dengan data.",
+        "practical": "Usulkan uji lanjutan aman dan tentukan satu variabel yang dikendalikan.",
+        "evidence": "Sampaikan kesimpulan, satu keterbatasan dan cara mengeceknya."
+      }
+    }
+  },
+  "id-k13-fisika-2018": {
+    "language": "id",
+    "command_basis": "curriculum_verbs",
+    "source_url": "https://peraturan.go.id/id/permendikbud-no-37-tahun-2018",
+    "command_note": "Kata kerja pada kompetensi dasar atau tugas pembelajaran. Tidak diklaim sebagai daftar resmi perintah ujian.",
+    "practical_context": "Rujukan historis K13. Sesuaikan kelas X, XI, atau XII dan cek KD pengetahuan serta keterampilan yang dipilih.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Identifikasi",
+          "Jelaskan"
+        ],
+        "priority": "Kenali prinsip, variabel dan satuan sesuai kelas/KD.",
+        "practical": "Demonstrasikan pembacaan alat ukur atau pengamatan fenomena sederhana.",
+        "evidence": "Laporkan pengamatan, unit, dan arti besaran dalam konteks."
+      },
+      "intermediate": {
+        "commands": [
+          "Terapkan",
+          "Analisis"
+        ],
+        "priority": "Gunakan model dan grafik untuk penyelesaian yang sesuai KD.",
+        "practical": "Uji satu hubungan, misalnya beban dan pertambahan panjang dalam batas aman.",
+        "evidence": "Sajikan tabel, grafik, dan penjelasan hubungan yang didukung hasil."
+      },
+      "advanced": {
+        "commands": [
+          "Evaluasi",
+          "Sajikan"
+        ],
+        "priority": "Bandingkan hasil dengan model dan pertimbangkan penerapan serta keterbatasan.",
+        "practical": "Perbaiki prosedur dan presentasikan kesimpulan dengan satu bukti kuantitatif.",
+        "evidence": "Pertanggungjawabkan pilihan metode dan nyatakan kapan simpulan berlaku."
+      }
+    }
+  },
+  "osn-smp-ipa-2026": {
+    "language": "id",
+    "command_basis": "teaching_prompts",
+    "source_url": "https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%20SMP%20Sederajat%202026%20ii.pdf",
+    "command_note": "Kata kerja latihan buatan. Tidak mengklaim ada glosarium perintah resmi untuk semua tahap OSN IPA.",
+    "practical_context": "Revisi III 2026 membedakan tes OSN-K dan praktikum final nasional. Gunakan panduan terbaru per tahap; latihan dalam peta ini bukan simulasi resmi format atau durasi lomba.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Identifikasi",
+          "Uraikan"
+        ],
+        "priority": "Besaran, satuan, variabel dan fenomena IPA yang relevan.",
+        "practical": "Gunakan data pengukuran pendek untuk latihan membaca alat atau tabel.",
+        "evidence": "Identifikasi bahan informasi yang diperlukan dan nyatakan satuan."
+      },
+      "intermediate": {
+        "commands": [
+          "Hitung",
+          "Bandingkan"
+        ],
+        "priority": "Gabungkan konsep IPA dan singkirkan informasi yang tidak relevan.",
+        "practical": "Bandingkan dua kondisi percobaan dan tafsirkan data yang diberikan.",
+        "evidence": "Tunjukkan argumen atau perhitungan dan jelaskan pilihan model."
+      },
+      "advanced": {
+        "commands": [
+          "Simpulkan",
+          "Rancang"
+        ],
+        "priority": "Uji asumsi soal terpadu dan cari kasus yang menyangkal jawaban awal.",
+        "practical": "Usulkan uji sederhana dengan variabel kontrol atau perbaiki kesimpulan dari data yang tidak lengkap.",
+        "evidence": "Nyatakan simpulan bersyarat, bukti, dan uji lanjutan."
+      }
+    }
+  },
+  "osn-sma-fisika-2026": {
+    "language": "id",
+    "command_basis": "teaching_prompts",
+    "source_url": "https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf#page=61",
+    "command_note": "Kata kerja latihan buatan, bukan glosarium resmi OSN-K/OSN. Cek tahapan sebelum menentukan bentuk latihan.",
+    "practical_context": "Pada adendum 2026, OSN-K Fisika berbentuk isian singkat; final nasional memiliki teori dan praktikum. Fisika modern tercantum pada cakupan praktikum, bukan daftar teori. Cek tahap sebelum memilih latihan.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Nyatakan",
+          "Gambarkan"
+        ],
+        "priority": "Dasar pemodelan: satuan, dimensi, vektor, dan diagram gaya.",
+        "practical": "Baca data posisi/waktu dan buat sketsa sistem atau alat yang aman.",
+        "evidence": "Tentukan sistem dan asumsi awal sebelum memasukkan angka."
+      },
+      "intermediate": {
+        "commands": [
+          "Turunkan",
+          "Analisis"
+        ],
+        "priority": "Gabungkan hukum konservasi, persamaan gerak, atau rangkaian pada soal baru.",
+        "practical": "Linearkan data praktikum agar parameter fisika bisa diperoleh dari grafik.",
+        "evidence": "Tunjukkan penurunan, cek dimensi, dan uji hasil pada kondisi batas."
+      },
+      "advanced": {
+        "commands": [
+          "Justifikasi",
+          "Evaluasi"
+        ],
+        "priority": "Pilih dan pertahankan model ketika ada beberapa solusi atau data bising.",
+        "practical": "Bandingkan desain eksperimen, evaluasi galat, dan usulkan pengukuran yang membedakan model.",
+        "evidence": "Nyatakan batas kesimpulan dan jelaskan bagaimana eksperimen berikutnya bisa mengujinya."
+      }
+    }
+  }
+}

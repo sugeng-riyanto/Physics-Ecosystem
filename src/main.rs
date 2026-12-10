@@ -1,4 +1,5 @@
 mod catalog;
+mod learning;
 mod pipeline;
 mod syllabi;
 mod workflow;
@@ -370,6 +371,8 @@ fn app(store: Store) -> Router {
         .route("/syllabus.js", get(|| async { asset("text/javascript; charset=utf-8", include_str!("../web/syllabus.js")) }))
         .route("/syllabus.css", get(|| async { asset("text/css; charset=utf-8", include_str!("../web/syllabus.css")) }))
         .route("/syllabus-map.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/SYLLABUS-MAP.md")) }))
+        .route("/learning-depth.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/LEARNING-DEPTH.md")) }))
+        .route("/api/learning-depth", get(|| async { Json(learning::profiles()) }))
         .route("/api/syllabi", get(|| async { Json(syllabi::index()) }))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))

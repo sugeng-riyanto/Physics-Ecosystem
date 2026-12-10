@@ -8,6 +8,8 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 [Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) dan [Peta Silabus per Topik dan Bagian](docs/SYLLABUS-MAP.md) mencakup Cambridge, Kurikulum Indonesia, IB, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
 
+[Panduan kedalaman belajar](docs/LEARNING-DEPTH.md) memetakan kata kerja soal, konsep inti, dan praktikum dari Dasar ke Lanjut untuk setiap jalur. Ini bukan glosarium resmi lintas kurikulum.
+
 ## Jalankan di laptop
 
 Butuh Rust (lihat `rust-toolchain.toml`) dan compiler C untuk dependensi native. Node.js 24 + npm diperlukan hanya saat membangun ulang CSS. CSS hasil kompilasi sudah disertakan, jadi dashboard tidak bergantung pada CDN.
@@ -40,10 +42,11 @@ TEST_DATABASE_URL=postgresql://localhost/physics_ecosystem_test cargo test --loc
 
 ### API lokal
 
+- `GET /api/learning-depth`: profil panduan pembelajaran, tiga tingkat untuk tiap silabus.
 - `GET /api/syllabi`: indeks topik/bagian dari sembilan silabus atau panduan.
 - `GET /api/catalog`: satu bab percontohan dengan video EN/ID dan tujuan kanal yang sudah ditetapkan, tanpa akses publikasi.
 - `GET /health`: liveness aplikasi, bukan pemeriksaan dependensi.
-- `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`). Opsional: objek `brief` dengan `duration_seconds` (300/600/900), `angle` (`prediction`, `demonstration`, `misconception`), `audience`, `objective`, serta `chapter_id` dari katalog atau `syllabus_section_id` dari daftar silabus. Data lama dan permintaan tanpa `brief` tetap didukung.
+- `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`). Opsional: objek `brief` dengan `duration_seconds` (300/600/900), `angle` (`prediction`, `demonstration`, `misconception`), `audience`, `objective`, serta `depth` (`basic`, `intermediate` atau `advanced`) dan rujukan `chapter_id` atau `syllabus_section_id`. Data lama dan permintaan tanpa `brief` tetap didukung.
 - `GET /api/plans`: 100 draf terbaru.
 - `GET /api/plans/{id}`, `PUT /api/plans/{id}` dengan bentuk data yang sama, `DELETE /api/plans/{id}`: baca, regenerasi, dan hapus draf.
 
