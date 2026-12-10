@@ -21,3 +21,5 @@
 .syllabus-depth-card{margin-top:14px}.syllabus-depth-wrap{padding:0 13px 13px}.syllabus-depth-wrap>.syllabus-source{margin-top:8px}.syllabus-depth-step{border-top:1px solid var(--line,#e6e0f2);margin-top:12px;padding-top:8px;font-size:.9rem}.syllabus-depth-step h3{font-weight:800;margin-bottom:4px}.syllabus-depth-step p{margin:2px 0}
 
 .syllabus-example { display: block; font-weight: 400; font-size: .8rem; line-height: 1.4; margin-top: .18rem; }
+.topic-depth-inline{margin:0 .65rem .65rem;padding:.5rem .65rem;border:1px solid #dfd8ee;border-radius:.5rem;}
+.topic-depth-inline select{width:auto;max-width:100%;padding:.25rem;margin-inline-start:.5rem;}

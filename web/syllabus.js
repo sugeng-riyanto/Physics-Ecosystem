@@ -6,6 +6,7 @@
 
   const labels = {
     en: {
+      topicDepth: "Depth for this topic", fullDepth: "Compare all levels in the syllabus guide",
       title: "Syllabus checklist", eyebrow: "CURRICULUM",
       intro: "Browse topics, track your progress, or start a content plan from a section.",
       select: "Syllabus", source: "Open official source", done: "completed", map: "Download syllabus map",
@@ -19,6 +20,7 @@
       unavailable: "Browser storage is unavailable. Changes last only until you close or reload this page.",
     },
     id: {
+      topicDepth: "Kedalaman untuk topik ini", fullDepth: "Bandingkan semua level di panduan silabus",
       title: "Daftar periksa silabus", eyebrow: "KURIKULUM",
       intro: "Jelajahi topik, catat kemajuan, atau buat rencana konten dari satu bagian silabus.",
       select: "Silabus", source: "Buka sumber resmi", done: "selesai", map: "Unduh peta silabus",
@@ -228,6 +230,29 @@
         const summary = el("summary", topic.title);
         summary.lang = active.language;
         details.append(summary);
+        if (learned) {
+          const depth = el("div",undefined,"topic-depth-inline");
+          const label=el("label",copy.topicDepth);
+          const picker=el("select");
+          picker.id="topic-depth-"+index;
+          label.htmlFor=picker.id;
+          const names = learned.language === "id" ? ["Dasar","Menengah","Lanjut"] : ["Basic","Intermediate","Advanced"];
+          for(const [i,key] of ["basic","intermediate","advanced"].entries()) {
+            const option=el("option",names[i]);option.value=key;picker.append(option);
+          }
+          picker.value="intermediate";
+          const info=el("p","","syllabus-note");
+          const show=()=> {
+            const lev=learned.levels[picker.value];
+            const task=topic.sections.find(x=>typeof x.practical_task==="string");
+            info.textContent=copy.commands+": "+lev.commands.join(" · ")+" | "+copy.evidence+": "+
+              (task?.practical_evidence || lev.evidence);
+          };
+          picker.addEventListener("change",show);show();
+          const guide=el("a",copy.fullDepth,"syllabus-source");guide.href="/learning-depth.md";guide.download="Physics-Ecosystem-Learning-Depth.md";
+          depth.append(label,picker,info,guide);
+          details.append(depth);
+        }
         const rows = el("ul", undefined, "syllabus-sections");
         for (const section of topic.sections) {
           const id = sectionKey(active, section);

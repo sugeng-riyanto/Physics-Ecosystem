@@ -2,7 +2,12 @@
 
 const copy = {
   en: {
-    newDraft:"New draft", legacyReview:"Older draft: choose Edit draft, then Save changes to create the current script, worksheet and review checklist.", openDraft:"View draft", importDraft:"Import JSON", exportDraft:"Export JSON",
+    simpleFlow:"Pick a syllabus section or type a topic. Add source material if you have it, then generate and review before publishing.", advancedBrief:"Advanced: level, timing, audience and format", saveOnly:"Save draft only",
+    sourceTitle:"Source material (optional)", sourceHint:"Read text from a PDF, Word document, Markdown, PowerPoint, or public Google Drive link; review the excerpt before using it.", sourceFile:"Select a file (up to 10 MB)", sourceLink:"Public Google Drive or Docs link", readSource:"Read text", sourceNote:"Excerpt to use (edit before saving)", sourceRead:"Text loaded. Review and edit the excerpt; PDF scans without a text layer are not supported.", sourceLimited:"Text loaded from a limited preview. Check the excerpt; images and scanned pages are not imported.", sourceFail:"Could not read the source. Private Drive files should be downloaded and selected as a local file.", sourceWait:"Reading source…",
+    generated:"Video generated and verified", renderVideo:"Generate video", openPreview:"3 · Preview and YouTube", stageNames:{idle:"Not generated",queued:"Queued",preparing:"Reading draft",narration:"Creating narration",slides:"Building slides and thumbnail",encoding:"Encoding MP4",verification:"Verifying media",ready:"Preview ready",failed:"Render failed"},
+    staleVideo:"The draft has changed. Generate it again to update the preview.", localVoice:"Local synthetic voice, not your recorded voice. Caption timing is approximate.", previewHelp:"Review the clip, duration, thumbnail and description below. Video length follows the narration, not the target preset.", incompleteScript:"This is a starter preview. Edit and save the Introduction, Main and Closing before sending to YouTube.",
+    thumbnail:"Download thumbnail", mp4:"Download MP4", captionsDownload:"Download captions", copyDescription:"Copy description", openStudio:"Open YouTube Studio", publishVideo:"Publish to Physics Ecosystem", privacy:"Visibility", audienceFlag:"Is this video made for kids?", chooseAudience:"Select an audience classification", kids:"Yes, made for kids", general:"No, not made for kids", approveVideo:"I reviewed this exact cut, thumbnail and description and approve this upload.", connectYouTube:"Connect YouTube with the local OAuth guide before direct upload. You can also download the assets and upload in Studio.", sentVideo:"YouTube upload recorded", pendingVideo:"Sending to YouTube…", unknownVideo:"Upload outcome is unconfirmed. Check YouTube Studio before trying again.", thumbPending:"Thumbnail could not be confirmed; check it in Studio.", privacyPending:"Visibility not yet verified; check it in Studio.", copied:"Copied.", videoErrors:{busy:"Another media job is running.",upgrade_draft:"Open the old draft and save changes first.",complete_script:"Fill all three narration sections before publishing.",missing_dependencies:"Install the local video dependencies.",connect_youtube:"Connect the YouTube account first.",disk_space:"Not enough free space.",wrong_channel:"Authorization does not match Physics Ecosystem.",oauth_or_channel:"The YouTube authorization failed.",upload_denied:"YouTube rejected the request."},
+    newDraft:"New draft", legacyReview:"Older draft: choose Edit draft, then Save draft only to create the current script, worksheet and review checklist.", openDraft:"View draft", importDraft:"Import JSON", exportDraft:"Export JSON",
     importReplace:"Replace the current form contents? Saved drafts will not be changed.", importInvalid:"Use a valid Creator Studio draft JSON file under 128 KB.", importReady:"Draft loaded in the form. Review it, then select Save imported draft.", importSave:"Save imported draft",
     providerTitle:"Production provider", providerLabel:"Optional vidIQ connection", providerLocal:"Local (default)", providerInfo:"Check your vidIQ account and credits. Drafts still run locally. No uploads or publishing.", providerCheck:"Check connection and credits",
     providerState:{checking:"Checking vidIQ…", missing_key:"Add a vidIQ MCP API key in WSL. Do not paste it in the browser or chat.", invalid_key:"vidIQ rejected the key. Check or replace it in WSL.", unavailable:"Could not verify vidIQ. Check the key or try again.", busy:"A check is already running.", connected:"vidIQ connected. Credits remaining: ", unlimited:"Unlimited"},
@@ -15,8 +20,8 @@ const copy = {
     stages: {brief: "Brief", idea: "Ideas", packaging: "Packaging", outline: "Outline", production: "Production notes", review: "Human review required"},
     demo: "Local demo", eyebrow: "CREATOR LAB · WORKSPACE 01", hero: "From lesson to video.",
     intro: "Turn a physics topic into ideas, packaging, a shot outline, and a review checklist in one pass.",
-    startLabel: "01 · BRIEF", createTitle: "New content plan", topicLabel: "Physics topic", placeholder: "e.g. Why does a pendulum keep time?",
-    languageLabel: "Content language", run: "Generate narration draft", boundary: "Rule-based drafts only. No live channel data, paid calls, uploads, or publishing.",
+    startLabel: "01 · BRIEF", createTitle: "1 · Topic and sources", topicLabel: "Physics topic", placeholder: "e.g. Why does a pendulum keep time?",
+    languageLabel: "Content language", run: "2 · Generate video", boundary: "Render locally. Nothing is sent to YouTube until you review and approve an upload.",
     outLabel: "02 · OUTPUT", plansTitle: "Saved plans", refresh: "Refresh", footer: "Creator Lab · Physics Ecosystem", private: "Drafts stay in this workspace.",
     loading: "Loading plans…", empty: "No plans yet. Enter a topic to create the first draft.", readError: "Could not load plans. Try Refresh.",
     saving: "Generating your plan…", saved: "Plan created.", writeError: "Could not create a plan. Check the topic and try again.", required: "Enter a physics topic.", noData: "No draft details yet.",
@@ -24,7 +29,12 @@ const copy = {
     ready: "Ready", draft: "Draft", completed: "Completed", pending: "Pending",
   },
   id: {
-    newDraft:"Draf baru", legacyReview:"Draf versi lama: pilih Edit draf lalu Simpan perubahan untuk membuat narasi, worksheet dan daftar cek versi baru.", openDraft:"Buka draf", importDraft:"Impor JSON", exportDraft:"Ekspor JSON",
+    simpleFlow:"Pilih bagian silabus atau ketik topik. Tambahkan sumber bila ada, lalu buat dan tinjau video sebelum publikasi.", advancedBrief:"Lanjutan: tingkat, durasi, audiens dan format", saveOnly:"Simpan draf saja",
+    sourceTitle:"Sumber materi (opsional)", sourceHint:"Baca teks dari PDF, Word, Markdown, PowerPoint, atau link Google Drive publik. Periksa cuplikannya sebelum dipakai.", sourceFile:"Pilih file (maks. 10 MB)", sourceLink:"Link Google Drive atau Docs publik", readSource:"Baca teks", sourceNote:"Cuplikan yang akan dipakai (edit sebelum simpan)", sourceRead:"Teks sudah dimuat. Tinjau dan edit cuplikannya; PDF pindai tanpa lapisan teks tidak terbaca.", sourceLimited:"Teks dari pratinjau terbatas sudah dimuat. Periksa cuplikan; gambar dan halaman pindai tidak diimpor.", sourceFail:"Sumber tidak bisa dibaca. Unduh file Drive privat lalu pilih filenya dari perangkat.", sourceWait:"Membaca sumber…",
+    generated:"Video berhasil dibuat dan diverifikasi", renderVideo:"Buat video", openPreview:"3 · Pratinjau dan YouTube", stageNames:{idle:"Belum dibuat",queued:"Dalam antrean",preparing:"Membaca draf",narration:"Membuat narasi",slides:"Menyusun slide dan thumbnail",encoding:"Membuat MP4",verification:"Memeriksa media",ready:"Pratinjau siap",failed:"Render gagal"},
+    staleVideo:"Draf berubah. Buat video ulang untuk memperbarui pratinjau.", localVoice:"Suara sintetis lokal, bukan rekaman suara Bro. Waktu caption masih perkiraan.", previewHelp:"Periksa video, durasi, thumbnail dan deskripsi di bawah. Durasi mengikuti narasi, bukan dipaksa mengikuti target.", incompleteScript:"Ini pratinjau dari draf awal. Isi dan simpan Pembuka, Isi, dan Penutup sebelum mengirim ke YouTube.",
+    thumbnail:"Unduh thumbnail", mp4:"Unduh MP4", captionsDownload:"Unduh caption", copyDescription:"Salin deskripsi", openStudio:"Buka YouTube Studio", publishVideo:"Publikasikan ke Physics Ecosystem", privacy:"Visibilitas", audienceFlag:"Apakah video ini dibuat untuk anak-anak?", chooseAudience:"Pilih klasifikasi audiens", kids:"Ya, dibuat untuk anak-anak", general:"Tidak, bukan khusus anak-anak", approveVideo:"Saya sudah meninjau versi video, thumbnail, dan deskripsi ini serta menyetujui unggahannya.", connectYouTube:"Hubungkan YouTube lewat panduan OAuth lokal sebelum unggah langsung. Aset juga bisa diunduh dan diunggah di Studio.", sentVideo:"Unggahan tercatat di YouTube", pendingVideo:"Mengirim ke YouTube…", unknownVideo:"Hasil unggahan belum dikonfirmasi. Cek YouTube Studio sebelum mengulang.", thumbPending:"Thumbnail belum terkonfirmasi; cek di Studio.", privacyPending:"Visibilitas belum terverifikasi; cek di Studio.", copied:"Disalin.", videoErrors:{busy:"Ada proses media lain yang berjalan.",upgrade_draft:"Buka draf lama, lalu simpan perubahan dulu.",complete_script:"Isi ketiga bagian narasi sebelum publikasi.",missing_dependencies:"Instal dependensi video lokal.",connect_youtube:"Hubungkan akun YouTube dahulu.",disk_space:"Ruang simpan tidak cukup.",wrong_channel:"Otorisasi bukan milik Physics Ecosystem.",oauth_or_channel:"Otorisasi YouTube gagal.",upload_denied:"YouTube menolak permintaan."},
+    newDraft:"Draf baru", legacyReview:"Draf versi lama: pilih Edit draf lalu Simpan draf saja untuk membuat narasi, worksheet dan daftar cek versi baru.", openDraft:"Buka draf", importDraft:"Impor JSON", exportDraft:"Ekspor JSON",
     importReplace:"Ganti isi formulir saat ini? Draf yang tersimpan tidak berubah.", importInvalid:"Gunakan berkas JSON draf Creator Studio yang valid, maksimal 128 KB.", importReady:"Draf sudah dimuat ke formulir. Periksa, lalu pilih Simpan draf impor.", importSave:"Simpan draf impor",
     providerTitle:"Penyedia produksi", providerLabel:"Koneksi vidIQ opsional", providerLocal:"Lokal (default)", providerInfo:"Cek akun dan kredit vidIQ. Pembuatan draf tetap lokal. Tidak ada unggahan atau publikasi.", providerCheck:"Cek koneksi dan kredit",
     providerState:{checking:"Memeriksa vidIQ…", missing_key:"Pasang API key vidIQ MCP di WSL. Jangan tempel di browser atau chat.", invalid_key:"Kunci ditolak vidIQ. Periksa atau ganti di WSL.", unavailable:"Koneksi vidIQ belum bisa diverifikasi. Periksa kunci atau coba lagi.", busy:"Pemeriksaan lain sedang berjalan.", connected:"vidIQ terhubung. Sisa kredit: ", unlimited:"Tak terbatas"},
@@ -37,8 +47,8 @@ const copy = {
     stages: {brief: "Brief", idea: "Ide", packaging: "Kemasan", outline: "Outline", production: "Catatan produksi", review: "Perlu tinjauan manusia"},
     demo: "Demo lokal", eyebrow: "CREATOR LAB · RUANG KERJA 01", hero: "Dari materi ke video.",
     intro: "Ubah topik fisika menjadi ide konten, kemasan video, rancangan adegan, dan daftar periksa dalam satu langkah.",
-    startLabel: "01 · BRIEF", createTitle: "Rencana konten baru", topicLabel: "Topik fisika", placeholder: "Contoh: Mengapa bandul bisa mengukur waktu?",
-    languageLabel: "Bahasa konten", run: "Buat draf narasi", boundary: "Draf berbasis aturan. Tanpa data kanal langsung, panggilan berbayar, unggahan, atau publikasi.",
+    startLabel: "01 · BRIEF", createTitle: "1 · Topik dan sumber", topicLabel: "Topik fisika", placeholder: "Contoh: Mengapa bandul bisa mengukur waktu?",
+    languageLabel: "Bahasa konten", run: "2 · Buat video", boundary: "Render lokal. Tidak ada yang dikirim ke YouTube sampai Bro meninjau dan menyetujui unggahan.",
     outLabel: "02 · HASIL", plansTitle: "Rencana tersimpan", refresh: "Muat ulang", footer: "Creator Lab · Physics Ecosystem", private: "Draf disimpan di ruang kerja ini.",
     loading: "Memuat rencana…", empty: "Belum ada rencana. Masukkan topik untuk membuat draf pertama.", readError: "Rencana tidak dapat dimuat. Coba Muat ulang.",
     saving: "Membuat rencana…", saved: "Rencana dibuat.", writeError: "Rencana tidak dapat dibuat. Periksa topik dan coba lagi.", required: "Masukkan topik fisika.", noData: "Belum ada rincian draf.",
@@ -95,6 +105,7 @@ function refreshNarrationStatus() {
   $("draft-indicator").querySelector("[data-label]").textContent = dictionary()[currentHas ? "hasDraft" : "pendingDraft"];
   $("open-existing").hidden = !existingDraft;
   $("submit-plan").disabled = busy || !!existingDraft;
+  $("save-only").disabled = busy || !!existingDraft;
   $("goal-preview").textContent = topic && command
     ? (lang === "id" ? "Tujuan otomatis: " : "Automatic goal: ") + (lang === "id" ? command + " dalam konteks “"+topic+"”." : command + " in the context of “"+topic+"”.")
     : "";
@@ -165,6 +176,10 @@ function editMode(plan, importing = false) {
   $("audience").value = brief?.audience ?? "";
   $("chapter").value = brief?.chapter_id ?? "";
   $("objective").value = brief?.objective ?? "";
+  $("source-note").value = brief?.source_note ?? "";
+  sourceLabel = brief?.source_label ?? "";
+  $("source-file").value = ""; $("source-link").value = ""; $("source-feedback").textContent = "";
+  $("source-tools").open = !!brief?.source_note;
   const draft = plan?.plan?.narration_draft;
   $("script-intro").value = brief?.narration?.introduction ?? "";
   $("script-main").value = brief?.narration?.main ?? "";
@@ -184,7 +199,7 @@ function editMode(plan, importing = false) {
   $("worksheet-answers").placeholder = (plan?.plan?.worksheet?.answer_key ?? []).join("\n");
   refreshLearning(brief?.bloom || "",brief?.command || "");
   $("cancel-edit").hidden = editingId === null && !isImport;
-  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[isImport ? "importSave" : editingId === null ? "run" : "update"];
+  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[isImport ? "importSave" : "run"];
   if (plan) $("topic").focus();
 }
 
@@ -342,7 +357,7 @@ function renderPlans(openId) {
         actions.append(button);
       }
     }
-    const sections = data && ["lesson_quality", "narration_draft", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
+    const sections = data && ["lesson_quality", "narration_draft", "source_notes", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
 
     if (data?.syllabus_reference) {
       const ref = data.syllabus_reference;
@@ -394,7 +409,7 @@ function renderPlans(openId) {
       content.append(worksheet,key);
     }
     details.append(summary, content);
-    card.append(details,actions);
+    card.append(details,actions,videoPanel(plan));
     fragment.append(card);
   }
   container.replaceChildren(fragment);
@@ -410,7 +425,7 @@ function changeLocale(next) {
   }
   const button = $("locale-toggle");
   button.textContent = locale === "en" ? "Bahasa Indonesia" : "English";
-  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[isImport ? "importSave" : editingId === null ? "run" : "update"];
+  $("submit-plan").querySelector("[data-label]").textContent = dictionary()[isImport ? "importSave" : "run"];
   button.lang = locale === "en" ? "id" : "en";
   $("topic").placeholder = dictionary().placeholder;
   $("topic").setCustomValidity("");
@@ -425,7 +440,7 @@ async function api(url, options = {}) {
     ...rest, headers: { Accept: "application/json", ...headers },
     cache: "no-store", credentials: "same-origin",
   });
-  if (!res.ok) { const body = await res.json().catch(()=>({})); throw new Error(body.code || String(res.status)); }
+  if (!res.ok) { const body = await res.json().catch(()=>({})); throw new Error(body.code || (/^[a-z_]+$/.test(body.error) ? body.error : String(res.status))); }
   return res.status === 204 ? null : res.json();
 }
 
@@ -440,6 +455,7 @@ async function refresh({ announce = true } = {}) {
     if (!Array.isArray(list)) throw new Error("Invalid list");
     plans = list;
     renderPlans();
+    for (const item of plans) void pollVideo(item.id);
     if (announce) status(plans.length ? "" : "empty");
   } catch {
     if (request === fetchRevision) status("readError", "error");
@@ -488,6 +504,7 @@ refreshLearning();
 $("plan-form").addEventListener("submit", async event => {
   event.preventDefault();
   if (busy || existingDraft) return;
+  const makeVideo = !isImport && event.submitter?.id === "submit-plan";
   const input = $("topic");
   const topic = input.value.trim();
   if ([...topic].length < 3) {
@@ -515,18 +532,21 @@ $("plan-form").addEventListener("submit", async event => {
         duration_seconds: Number($("duration").value), angle: $("angle").value,
         audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value, syllabus_section_id: $("syllabus-section").value, depth: $("depth").value,
         bloom: $("bloom").value, command: $("command").value,
+        source_note: $("source-note").value, source_label: sourceLabel,
         worksheet: {scenario:$("worksheet-scenario").value, questions, answers},
         narration: {introduction:$("script-intro").value, main:$("script-main").value, closing:$("script-close").value},
       }}),
     });
     const created = result?.id != null ? result : result?.record;
     if (created?.id != null) {
+      videoState.delete(String(created.id));
       plans = [created, ...plans.filter(plan => plan.id !== created.id)];
       renderPlans(created.id);
     }
     editMode(null);
     status(isEdit ? "updated" : "saved");
     if (created?.id == null) await refresh({ announce: false });
+    else if (makeVideo) await startVideo(created.id,true);
   } catch (error) {
     if (error.message === "duplicate_draft") { await refresh({announce:false}); status("duplicate","error"); }
     else status("writeError", "error");
@@ -538,7 +558,24 @@ $("plan-form").addEventListener("submit", async event => {
   }
 });
 
-void refresh();
+let sourceLabel = "";
+$("read-source").addEventListener("click",async()=>{
+  const file=$("source-file").files[0];
+  const link=$("source-link").value.trim();
+  const kind=file?.name.split(".").at(-1)?.toLowerCase() || "link";
+  const feedback=$("source-feedback");
+  if ((!file && !link) || file?.size>10*1024*1024) { feedback.textContent=dictionary().sourceFail; return; }
+  $("read-source").disabled=true;
+  feedback.textContent=dictionary().sourceWait;
+  try {
+    const response=await api("/api/source/preview",{method:"POST",headers:{"X-Creator-Source":kind},body:file||link});
+    $("source-note").value=[...response.source_text].slice(0,3500).join("");
+    sourceLabel=(file?.name || (locale==="id"?"Dokumen Google Drive":"Google Drive document")).slice(0,160);
+    feedback.textContent=dictionary()[response.limited ? "sourceLimited" : "sourceRead"];
+  } catch { feedback.textContent=dictionary().sourceFail; }
+  finally { $("read-source").disabled=false; }
+});
+
 
 let providerResult = null, providerRevision = 0;
 function renderProvider() {
@@ -561,3 +598,141 @@ $("vidiq-check").addEventListener("click", async () => {
   if (request === providerRevision) { providerResult = result; renderProvider(); }
 });
 renderProvider();
+
+const videoState = new Map(), videoOpen = new Set(), activePoll = new Set(), videoMessages = new Map();
+const activeRender = ["queued","preparing","narration","slides","encoding","verification"];
+const publishActive = ["checking","uploading"];
+function endpoint(id) { return "/api/plans/" + Number(id) + "/video"; }
+function videoText(code) { return dictionary().videoErrors[code] || dictionary().unknownVideo; }
+async function pollVideo(id) {
+  const key=String(id);
+  if (activePoll.has(key)) return;
+  activePoll.add(key);
+  try {
+    const v=await api(endpoint(id));
+    const prev=videoState.get(key);
+    videoState.set(key,v);
+    for (const panel of $("plans").querySelectorAll(".media-panel")) {
+      if (panel.dataset.videoId===key && JSON.stringify(prev)!==JSON.stringify(v)) fillVideo(panel,id);
+    }
+    if (activeRender.includes(v.stage) || publishActive.includes(v.youtube?.stage)) {
+      setTimeout(()=>void pollVideo(id),1400);
+    }
+  } catch {
+    for (const panel of $("plans").querySelectorAll(".media-panel")) {
+      if (panel.dataset.videoId===key) fillVideo(panel,id);
+    }
+  } finally { activePoll.delete(key); }
+}
+async function startVideo(id, scroll) {
+  const key=String(id);
+  videoOpen.add(key);
+  videoMessages.delete(key);
+  for (const panel of $("plans").querySelectorAll(".media-panel")) {
+    if (panel.dataset.videoId===key) {panel.open=true; if(scroll) panel.scrollIntoView({block:"start"});}
+  }
+  try { await api(endpoint(id),{method:"POST",headers:{"X-Creator-Video":"1"}}); }
+  catch(e) { videoMessages.set(key,e.message); }
+  await pollVideo(id);
+  setTimeout(()=>void pollVideo(id),350);
+  for (const panel of $("plans").querySelectorAll(".media-panel")) {
+    if (panel.dataset.videoId===key && videoMessages.has(key)) fillVideo(panel,id);
+  }
+}
+function mediaLink(url,label,download=true) {
+  const a=node("a",label,"subtle");
+  a.href=url;
+  if(download) a.download="";
+  else {a.target="_blank";a.rel="noopener noreferrer";}
+  return a;
+}
+function button(label,action) {
+  const e=node("button",label,"subtle");e.type="button";e.addEventListener("click",action);return e;
+}
+function videoPanel(plan) {
+  const id=plan.id,key=String(id);
+  const outer=node("details",undefined,"media-panel");
+  outer.dataset.videoId=key;
+  outer.open=videoOpen.has(key);
+  outer.addEventListener("toggle",()=>{if(outer.open){videoOpen.add(key);void pollVideo(id);}else videoOpen.delete(key);});
+  fillVideo(outer,id);
+  return outer;
+}
+function fillVideo(panel,id) {
+  const lang=dictionary(),key=String(id),s=videoState.get(key)||{stage:"idle"};
+  const posted=s.youtube?.stage;
+  const summary=node("summary",(s.checklist_generated ? "✓ " : "")+lang.openPreview);
+  const body=node("section",undefined,"media-body");
+  const check=node("input");check.type="checkbox";check.checked=s.checklist_generated===true;check.disabled=true;
+  const complete=node("label");complete.append(check,node("span",lang.generated));
+  const progress=node("p",lang.stageNames[s.stage]||lang.stageNames.idle,"quiet");progress.setAttribute("role","status");
+  body.append(complete,progress);
+  const order=["preparing","narration","slides","encoding","verification","ready"];
+  const steps=node("ol",undefined,"media-stages");
+  const at=order.indexOf(s.stage);
+  order.forEach((k,i)=>{
+    const step=node("li",(i<at||s.stage==="ready"?"✓ ":"")+lang.stageNames[k]);
+    if (at===i) step.setAttribute("aria-current","step");
+    steps.append(step);
+  });
+  body.append(steps);
+
+  if (s.stale && s.stage==="ready") body.append(node("p",lang.staleVideo,"quiet"));
+  if (videoMessages.has(key) || s.error) body.append(node("p",videoText(videoMessages.get(key)||s.error),"quiet"));
+  const render=button(lang.renderVideo,()=>{render.disabled=true;void startVideo(id,false);});
+  render.disabled=activeRender.includes(s.stage)||publishActive.includes(posted)||s.checklist_generated===true||posted==="sent"||posted==="unknown";
+  if(!s.checklist_generated) body.append(render);
+  if (s.checklist_generated) {
+    const url=ext=>endpoint(id)+"/assets/"+ext+"?v="+encodeURIComponent(s.version);
+    const video=node("video");video.controls=true;video.preload="metadata";video.playsInline=true;
+    video.src=url("preview.mp4");video.poster=url("thumbnail.jpg");
+    const track=node("track");track.src=url("captions.vtt");track.kind="captions";
+    track.srclang=s.metadata.default_language;track.label=track.srclang==="id"?"Bahasa Indonesia":"English";video.append(track);
+    const duration=Number(s.metadata.duration_seconds)||0;
+    body.append(node("p",lang.previewHelp,"quiet"),node("p",lang.localVoice,"quiet"),video,node("p",duration.toFixed(1)+" s"));
+    const thumb=node("img");thumb.src=url("thumbnail.jpg");thumb.alt=lang.thumbnail;thumb.loading="lazy";
+    const media=node("div",undefined,"media-actions");
+    media.append(mediaLink(url("download.mp4"),lang.mp4),mediaLink(url("thumbnail.jpg"),lang.thumbnail),mediaLink(url("captions.vtt"),lang.captionsDownload));
+    body.append(thumb,media,node("h3",s.metadata.title));
+    body.append(node("p",s.metadata.description,"media-description"),node("p",(s.metadata.tags||[]).join(" · "),"quiet"));
+    const clip=button(lang.copyDescription,async()=>{try{await navigator.clipboard.writeText(s.metadata.description);clip.textContent=lang.copied;}catch{}});
+    body.append(clip,mediaLink("https://studio.youtube.com/channel/UCwWKL24pCVZB0EgMgQkN8vA",lang.openStudio,false));
+    if (s.metadata.scaffold) body.append(node("p",lang.incompleteScript,"quiet"));
+    if (!s.youtube_configured) body.append(node("p",lang.connectYouTube,"quiet"),
+      mediaLink("https://github.com/sugeng-riyanto/Physics-Ecosystem/blob/main/docs/VIDEO-RENDER.md#hubungkan-youtube-studio",lang.references,false));
+    if (posted==="sent") {
+      const id=s.youtube.video_id;
+      if (/^[A-Za-z0-9_-]{11}$/.test(id)) body.append(mediaLink("https://studio.youtube.com/video/"+id+"/edit",lang.sentVideo,false));
+      body.append(node("p",s.youtube.confirmed?s.youtube.actual_visibility:lang.privacyPending,"quiet"));
+      if(!s.youtube.thumbnail) body.append(node("p",lang.thumbPending,"quiet"));
+    } else if (posted==="unknown") body.append(node("p",lang.unknownVideo,"quiet"));
+    else if (publishActive.includes(posted)) body.append(node("p",lang.pendingVideo,"quiet"));
+    else {
+      if(posted==="failed") body.append(node("p",videoText(s.youtube.error),"quiet"));
+      const visibility=node("select"),audience=node("select"),review=node("input");review.type="checkbox";
+      setOptions(visibility,[["private","Private"],["public","Public"]],"private");
+      setOptions(audience,[["",lang.chooseAudience],["kids",lang.kids],["general",lang.general]],"");
+      const box=node("div",undefined,"publish-options");
+      for(const [name,input] of [[lang.privacy,visibility],[lang.audienceFlag,audience],[lang.approveVideo,review]]) {
+        const l=node("label",name);
+        l.append(input);box.append(l);
+      }
+      const publish=button(lang.publishVideo,async()=>{
+        if(!review.checked || !audience.value || publish.disabled)return;
+        publish.disabled=true;
+        videoMessages.delete(key);
+        try{await api(endpoint(id)+"/publish",{method:"POST",headers:{"X-Creator-Video":"1","Content-Type":"application/json"},
+          body:JSON.stringify({version:s.version,privacy:visibility.value,audience:audience.value,reviewed:true})});}
+        catch(e){videoMessages.set(key,e.message);}
+        await pollVideo(id);
+        setTimeout(()=>void pollVideo(id),350);
+        if(videoMessages.has(key))fillVideo(panel,id);
+      });
+      const enable=()=>{publish.disabled=!s.youtube_configured||s.metadata.scaffold||!review.checked||!audience.value;};
+      review.addEventListener("change",enable);audience.addEventListener("change",enable);enable();
+      box.append(publish);body.append(box);
+    }
+  }
+  panel.replaceChildren(summary,body);
+}
+void refresh();

@@ -16,6 +16,8 @@ pub struct Brief {
     pub angle: String,
     pub audience: String,
     pub objective: String,
+    pub source_note: String,
+    pub source_label: String,
     pub chapter_id: String,
     pub syllabus_section_id: String,
     pub depth: String,
@@ -31,6 +33,8 @@ impl Default for Brief {
             angle: default_angle(),
             audience: String::new(),
             objective: String::new(),
+            source_note: String::new(),
+            source_label: String::new(),
             chapter_id: String::new(),
             syllabus_section_id: String::new(),
             depth: "intermediate".into(),
@@ -54,6 +58,12 @@ impl Brief {
             || !matches!(self.depth.as_str(), "basic" | "intermediate" | "advanced")
             || !Self::valid_text(&self.audience)
             || !Self::valid_text(&self.objective)
+            || !Self::valid_text(&self.source_label)
+            || self.source_note.chars().count() > 3500
+            || self
+                .source_note
+                .chars()
+                .any(|c| c.is_control() && c != '\n' && c != '\r' && c != '\t')
             || !Self::valid_text(&self.command)
             || !Self::valid_text(&self.bloom)
             || !self.narration.valid()
@@ -151,7 +161,7 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         900 => 12,
         _ => 8,
     };
-    let script = narration::build(
+    let mut script = narration::build(
         topic,
         &goal,
         &brief.bloom,
@@ -161,6 +171,16 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         id,
         &brief.narration,
     );
+    if !brief.source_note.trim().is_empty() && brief.narration.main.trim().is_empty() {
+        let label = if id {
+            "Bahan dari sumber yang dipilih. Periksa istilah, angka, dan izin sebelum merekam."
+        } else {
+            "Material from the selected source. Check wording, figures and rights before recording."
+        };
+        script
+            .main
+            .push_str(&format!("\n\n[{label}]\n{}", brief.source_note.trim()));
+    }
     // Editing title or duration does not create a duplicate for a syllabus catalogue selection.
     let identity = if brief.syllabus_section_id.is_empty() {
         format!(
@@ -269,6 +289,19 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         outline[3]["target_evidence"] = design["practical_evidence"]
             .as_str()
             .map_or_else(|| design["evidence"].clone(), |s| json!(s));
+    }
+    if !brief.source_note.trim().is_empty() {
+        plan["source_notes"] = json!({
+            "source":brief.source_label, "review_first": if id {"Ringkasan belum diverifikasi. Pilih satu cuplikan yang mendukung tujuan; tulis ulang sebelum publikasi."}
+                else {"The excerpt has not been verified. Select one part that supports the goal; rewrite it before release."},
+            "example_material":brief.source_note, "visual_idea":if id {"Gambar ulang satu diagram atau grafik dari konsep sumber; jangan salin aset yang belum diizinkan."}else{"Redraw one diagram or graph that illustrates the sourced concept; do not reuse unlicensed assets."},
+        });
+        if brief.worksheet.scenario.trim().is_empty()
+            && plan["worksheet"]["kind"] == "guided_worksheet"
+        {
+            let excerpt: String = brief.source_note.trim().chars().take(650).collect();
+            plan["worksheet"]["scenario"] = json!(excerpt);
+        }
     }
     let pack = quality::lesson_pack(&plan, &brief.audience, duration, id);
     if let Some(outline) = plan["outline"].as_array_mut() {
@@ -383,6 +416,8 @@ mod tests {
                 duration_seconds: 600,
                 audience: "SMP".into(),
                 objective: "Jelaskan amplitudo.".into(),
+                source_note: String::new(),
+                source_label: String::new(),
                 chapter_id: catalog::CHAPTER_ID.into(),
                 syllabus_section_id: String::new(),
                 depth: "intermediate".into(),

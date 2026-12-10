@@ -3,7 +3,9 @@ mod learning;
 mod narration;
 mod pipeline;
 mod quality;
+mod source;
 mod syllabi;
+mod video;
 mod vidiq;
 mod workflow;
 mod worksheet;
@@ -371,7 +373,7 @@ async fn local_headers(req: Request, next: Next) -> Response {
     if is_api {
         headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
     }
-    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
+    headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
     headers.insert(
         header::X_CONTENT_TYPE_OPTIONS,
         HeaderValue::from_static("nosniff"),
@@ -438,6 +440,10 @@ fn app(store: Store) -> Router {
         .route("/api/syllabi", get(|| async { Json(syllabi::index()) }))
         .route("/api/vidiq/balance", axum::routing::post(vidiq::check))
         .route("/api/plans/import-preview", axum::routing::post(preview_import))
+        .route("/api/source/preview", axum::routing::post(source::extract).layer(DefaultBodyLimit::max(10 * 1024 * 1024)))
+        .route("/api/plans/{id}/video", get(video::status).post(video::start))
+        .route("/api/plans/{id}/video/publish", axum::routing::post(video::publish))
+        .route("/api/plans/{id}/video/assets/{file}", get(video::asset))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
         .layer(DefaultBodyLimit::max(128 * 1024))
