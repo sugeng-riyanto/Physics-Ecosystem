@@ -343,6 +343,8 @@ pub struct Approval {
     privacy: String,
     audience: String,
     reviewed: bool,
+    #[serde(default)]
+    checks: Vec<String>,
 }
 pub async fn publish(
     State(store): State<Store>,
@@ -354,6 +356,10 @@ pub async fn publish(
         return failed(StatusCode::FORBIDDEN, "forbidden");
     }
     if !request.reviewed
+        || request.checks.len() != 4
+        || !["audio", "visual", "lesson", "rights"]
+            .iter()
+            .all(|c| request.checks.iter().any(|a| a == c))
         || !matches!(request.privacy.as_str(), "private" | "public")
         || !matches!(request.audience.as_str(), "kids" | "general")
     {

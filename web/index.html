@@ -43,10 +43,16 @@
       <form id="plan-form">
         <input id="syllabus-section" type="hidden" name="syllabus-section">
         <div id="catalogue-autocomplete" class="form-detail">
+          <label for="catalogue-filter" data-label="catalogueFilter">Filter by syllabus</label>
+          <select id="catalogue-filter"><option value="" data-label="allSyllabi">All syllabi</option></select>
           <label for="catalogue-search" data-label="catalogueSearch">Find a syllabus topic or practical</label>
           <input id="catalogue-search" type="search" autocomplete="off" maxlength="160" aria-controls="catalogue-results" aria-describedby="catalogue-hint">
           <p id="catalogue-hint" class="quiet" data-label="catalogueHint">Search across all syllabi by programme, topic, section, or practical activity.</p>
           <div id="catalogue-results" role="region" aria-live="polite"></div>
+          <div id="catalogue-selection" class="catalogue-selection" hidden>
+            <p id="catalogue-current" class="quiet"></p>
+            <button id="catalogue-clear" type="button" class="subtle" data-label="clearSection">Clear syllabus section</button>
+          </div>
         </div>
         <label for="topic" data-label="topicLabel">Physics topic</label>
         <input id="topic" name="topic" type="text" minlength="3" maxlength="160" autocomplete="off" required placeholder="e.g. Why does a pendulum keep time?">

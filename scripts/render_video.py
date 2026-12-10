@@ -119,18 +119,25 @@ def main():
     lang = data["language"]
     idn = lang == "id"
     topic = data["topic"]
-    labels = (["Tujuan", "Konsep", "Coba sendiri", "Pembahasan", "Tindak lanjut"]
-              if idn else ["Learning goal", "Concept", "Try it yourself", "Answer and reasoning", "Follow-up"])
+    solved = sheet.get("kind") == "worked_example"
+    labels = (["Pembuka · Tujuan", "Isi · Konsep", "Isi · Coba sendiri",
+               "Isi · Pembahasan" if solved else "Isi · Cara memeriksa", "Penutup · Kesimpulan"]
+              if idn else ["Introduction · Objective", "Main · Concept", "Main · Try it",
+               "Main · Reasoning" if solved else "Main · How to check", "Closing · Takeaway"])
+    chapter_labels = ["Pembuka", "Isi", "Penutup"] if idn else ["Introduction", "Main", "Closing"]
     descriptions = [clean(draft["learning_goal"]), clean(draft["main"]),
                     clean(lesson["video_practice_prompt"]), clean(lesson["teacher_answer_or_criteria"]),
                     clean(draft["closing"])]
     # Use the precise focus question and answer from the worksheet, not a new generic substitute.
     built_in = plan.get("brief", {}).get("narration", {})
-    is_scaffold = not all(str(built_in.get(k, "")).strip() for k in ("introduction", "main", "closing"))
+    is_scaffold = not all(clean(built_in.get(k)) for k in ("introduction", "main", "closing"))
     second = clean(draft["main"])
     if not built_in.get("main", "").strip():
         second = clean(sheet["scenario"]) + " " + second
-    spoken = [clean(draft["introduction"]), second, descriptions[2], descriptions[3], descriptions[4]]
+    bridges = (["Sekarang, kita lihat buktinya.", "Coba gunakan ide itu pada soal ini.", "Mari cek alasannya."]
+               if idn else ["Now let's look at the evidence.", "Try applying that idea to this question.", "Let's check the reasoning."])
+    spoken = [clean(draft["introduction"]), bridges[0] + " " + second,
+              bridges[1] + " " + descriptions[2], bridges[2] + " " + descriptions[3], descriptions[4]]
     spoken = [bounded(x, 4500) for x in spoken]
     part_seconds = []
     timeline = []
@@ -139,11 +146,11 @@ def main():
     state("narration")
     for i, text in enumerate(spoken):
         snd = job / f"audio-{i}.wav"
-        run(["espeak-ng", "-v", lang, "-s", "145", "-w", str(snd), "--stdin"], (text or " ").encode())
+        run(["espeak-ng", "-v", lang, "-s", str([142, 145, 136, 140, 137][i]), "-w", str(snd), "--stdin"], (text or " ").encode())
         length = dur(snd)
         if not math.isfinite(length) or length <= 0:
             raise RuntimeError("bad_audio")
-        hold = int(lesson.get("reveal_after_pause_seconds", 8)) if i == 2 else 0.65
+        hold = int(lesson.get("reveal_after_pause_seconds", 8)) if i == 2 else [1.15, 0.75, 0, 1.15, 1.5][i]
         total = math.ceil((length + hold) * 24) / 24
         timeline.append((now, labels[i]))
         words = text.split()
@@ -188,14 +195,17 @@ def main():
         assert th.size==(W,H)
         th.verify()
     chapters = []
-    for offset, label in timeline:
+    chapter_times = [int(timeline[i][0]) for i in (0,1,4)]
+    for offset, label in zip(chapter_times,chapter_labels):
         t = int(offset)
         chapters.append(f"{t//60:02d}:{t%60:02d} {label}")
+    # Only include navigation chapters that meet the platform's minimum length.
+    chapter_ok=min(chapter_times[1]-chapter_times[0],chapter_times[2]-chapter_times[1],int(measured)-chapter_times[2])>=10
     description=bounded("\n".join([
         clean(plan["packaging"]["description"]),
         ("Tujuan belajar: " if idn else "Learning goal: ")+clean(lesson["learning_goal"]),
         ("Lanjutkan dengan worksheet pendamping. " if idn else "Continue with the companion worksheet. "),
-        "", ("Alur video" if idn else "Video timeline"), *chapters,
+        "", *([("Bab video" if idn else "Video chapters"), *chapters] if chapter_ok else []),
         str(plan.get("references",{}).get("official") or ""),
         str(plan.get("book_chapter",{}).get("reading_url") or ""),
     ]), 4700)
@@ -204,7 +214,7 @@ def main():
     tags=["Physics Ecosystem","Physics",("Fisika" if idn else "Physics lesson"),bounded(topic,75)]
     meta={"title":title or bounded(topic,95).replace("<","").replace(">",""),"description":description,"tags":tags,
           "duration_seconds":round(measured,2),"target_seconds":lesson["duration_target_seconds"],
-          "default_language":lang,"narration":"system_espeak","scaffold":is_scaffold,"chapters":chapters}
+          "default_language":lang,"narration":"system_espeak","scaffold":is_scaffold,"chapters":chapters if chapter_ok else [],"parts":chapter_labels}
     for i in range(len(labels)):
         for suffix in (f"audio-{i}.wav",f"part-{i}.mp4",f"slide-{i}.png"):
             (job/suffix).unlink(missing_ok=True)

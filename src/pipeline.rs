@@ -262,6 +262,45 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
             }
         }
     }
+    // Closing answers the opening goal without inventing a result for a guided case.
+    if brief.narration.closing.trim().is_empty() {
+        let lower = brief.command.to_lowercase();
+        if brief.syllabus_section_id == "cam-0625-26-28-02-1" && language == "en" {
+            script.closing = match lower.as_str() {
+                "calculate"|"determine" => "So, back to our opening question. The readings are 295 and 328 kelvin. The difference is 33 kelvin, just as it was 33 degrees Celsius. Changing the scale does not change the size of the temperature interval. Try the next example in the worksheet.".into(),
+                "deduce" => "So, why did the pressure rise? The rigid container held the gas at constant volume. As the particles moved faster, collisions with the wall transferred more momentum. Higher pressure does not mean bigger particles. Try explaining the fixed-pressure case in the worksheet.".into(),
+                _ => "So what actually expands? The metal strip gets longer because the average spacing between its particles can increase. The particles themselves do not get bigger. In the worksheet, use that distinction to explain another observation.".into(),
+            };
+        } else if plan["worksheet"]["kind"] == "worked_example" {
+            let index = plan["worksheet"]["focus_item"]
+                .as_u64()
+                .unwrap_or(2)
+                .clamp(1, 3) as usize
+                - 1;
+            let answer = plan["worksheet"]["answer_key"][index]
+                .as_str()
+                .unwrap_or_default();
+            script.closing = if id {
+                format!(
+                    "Kembali ke tujuan awal. Inilah kesimpulan dari contoh kita. {answer} Sekarang coba situasi baru di worksheet dan jelaskan alasanmu."
+                )
+            } else {
+                format!(
+                    "Back to our opening question. Here is what the example tells us. {answer} Now try the next worksheet question and explain your reasoning."
+                )
+            };
+        } else {
+            script.closing = if id {
+                format!(
+                    "Kembali ke tujuan awal: {goal} Gunakan satu bukti untuk menjawabnya dengan kata-katamu sendiri. [Tulis kesimpulan fisika yang menjawab tujuan serta satu miskonsepsi yang perlu diluruskan sebelum merekam.] Coba soal lanjutan pada worksheet."
+                )
+            } else {
+                format!(
+                    "Back to our opening question. {goal} Use one piece of evidence to explain the result in your own words. [Write the actual scientific takeaway and correct one misconception before recording.] Try the follow-up question in your worksheet."
+                )
+            };
+        }
+    }
     if let Some(task) = design["practical"]
         .as_str()
         .filter(|_| design["practical_selected"] == true)
@@ -379,6 +418,13 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         outline[3]["teacher_answer_or_criteria"] = pack["teacher_answer_or_criteria"].clone();
     }
     plan["lesson_quality"] = pack;
+    plan["video_structure"] = json!({
+        "parts": if id {["Pembuka","Isi","Penutup"]} else {["Introduction","Main","Closing"]},
+        "intro": if id {"Tampilkan judul dan satu tujuan yang terukur; gunakan pertanyaan singkat untuk menyiapkan contoh."} else {"Show the title and one measurable objective; use a short question to set up the example."},
+        "main": if id {"Jelaskan konsep dari satu bukti atau visual. Kerjakan contoh, beri jeda untuk berpikir, lalu jelaskan mengapa jawabannya benar."} else {"Explain the concept using one visual or piece of evidence. Work through the example, allow thinking time, then explain why the answer is correct."},
+        "closing": if id {"Jawab tujuan pembuka, luruskan satu miskonsepsi dan ajukan latihan transfer dari worksheet."} else {"Answer the opening objective, address one misconception, and give a transfer task from the worksheet."},
+        "voice_pacing": if id {"Kalimat pendek, jeda di pergantian ide, dan jeda latihan sesuai rencana. Tempo sintetis perlu ditinjau setelah render."} else {"Use short sentences and breathing room at idea changes. Check the actual voice and cue timing after rendering."}
+    });
     plan["schema_version"] = json!(7);
     plan["learning_design"] = design;
     if let Some(section) = reference {

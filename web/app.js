@@ -2,6 +2,7 @@
 
 const copy = {
   en: {
+    catalogueFilter:"Filter by syllabus", allSyllabi:"All syllabi", clearSection:"Clear syllabus section", pickedSection:"Syllabus section", qcAudio:"I checked the voice and pauses", qcVisual:"I checked slides, captions and thumbnail", qcLesson:"I checked the science and worksheet answer key", qcRights:"I have permission to publish the material",
     browseFull:"Browse full syllabi and practical work", quickTopic:"1 · Choose material", quickGenerate:"2 · Generate", quickReview:"3 · Review results", buildLabel:"Syllabus Auto-complete", catalogueSearch:"Find a syllabus topic or practical", catalogueHint:"Search across all syllabi by programme, topic, section, or practical activity.", catalogueNoResults:"No matching section.", cataloguePractical:"Practical / data task", catalogueResults:"Matches", useGoal:"Use suggested goal", allGoals:"Explore all available objectives", chooseGoal:"Depth · Bloom · Command word", applyGoal:"Apply this combination", waitingGoal:"Preparing a measurable objective…", draftGoal:"Suggested Learning Goal", goalSource:"Topic reference", appliedGoal:"Goal applied. You can still edit it.", basicShort:"Basic", intermediateShort:"Intermediate", advancedShort:"Advanced",
     simpleFlow:"Pick a syllabus section or type a topic. Add source material if you have it, then generate and review before publishing.", advancedBrief:"Advanced: level, timing, audience and format", saveOnly:"Save draft only",
     sourceTitle:"Source material (optional)", sourceHint:"Read text from a PDF, Word document, Markdown, PowerPoint, or public Google Drive link; review the excerpt before using it.", sourceFile:"Select a file (up to 10 MB)", sourceLink:"Public Google Drive or Docs link", readSource:"Read text", sourceNote:"Excerpt to use (edit before saving)", sourceRead:"Text loaded. Review and edit the excerpt; PDF scans without a text layer are not supported.", sourceLimited:"Text loaded from a limited preview. Check the excerpt; images and scanned pages are not imported.", sourceFail:"Could not read the source. Private Drive files should be downloaded and selected as a local file.", sourceWait:"Reading source…",
@@ -30,6 +31,7 @@ const copy = {
     ready: "Ready", draft: "Draft", completed: "Completed", pending: "Pending",
   },
   id: {
+    catalogueFilter:"Saring berdasarkan silabus", allSyllabi:"Semua silabus", clearSection:"Lepas bagian silabus", pickedSection:"Bagian silabus", qcAudio:"Saya sudah cek suara dan jeda", qcVisual:"Saya sudah cek slide, caption, dan thumbnail", qcLesson:"Saya sudah cek konsep dan kunci worksheet", qcRights:"Saya berhak memublikasikan materinya",
     browseFull:"Buka katalog silabus dan praktikum", quickTopic:"1 · Pilih materi", quickGenerate:"2 · Buat video", quickReview:"3 · Tinjau hasil", buildLabel:"Auto-complete Silabus", catalogueSearch:"Cari topik silabus atau praktikum", catalogueHint:"Cari di semua silabus berdasarkan program, topik, bagian, atau aktivitas praktikum.", catalogueNoResults:"Tidak ada bagian yang cocok.", cataloguePractical:"Praktikum / analisis data", catalogueResults:"Hasil", useGoal:"Pakai tujuan saran", allGoals:"Jelajahi semua pilihan tujuan", chooseGoal:"Tingkat · Bloom · Kata kerja", applyGoal:"Pakai kombinasi ini", waitingGoal:"Menyiapkan tujuan yang terukur…", draftGoal:"Saran tujuan belajar", goalSource:"Rujukan topik", appliedGoal:"Tujuan dipakai dan masih bisa diedit.", basicShort:"Dasar", intermediateShort:"Menengah", advancedShort:"Lanjut",
     simpleFlow:"Pilih bagian silabus atau ketik topik. Tambahkan sumber bila ada, lalu buat dan tinjau video sebelum publikasi.", advancedBrief:"Lanjutan: tingkat, durasi, audiens dan format", saveOnly:"Simpan draf saja",
     sourceTitle:"Sumber materi (opsional)", sourceHint:"Baca teks dari PDF, Word, Markdown, PowerPoint, atau link Google Drive publik. Periksa cuplikannya sebelum dipakai.", sourceFile:"Pilih file (maks. 10 MB)", sourceLink:"Link Google Drive atau Docs publik", readSource:"Baca teks", sourceNote:"Cuplikan yang akan dipakai (edit sebelum simpan)", sourceRead:"Teks sudah dimuat. Tinjau dan edit cuplikannya; PDF pindai tanpa lapisan teks tidak terbaca.", sourceLimited:"Teks dari pratinjau terbatas sudah dimuat. Periksa cuplikan; gambar dan halaman pindai tidak diimpor.", sourceFail:"Sumber tidak bisa dibaca. Unduh file Drive privat lalu pilih filenya dari perangkat.", sourceWait:"Membaca sumber…",
@@ -59,8 +61,8 @@ const copy = {
   },
 };
 const keyLabels = {
-  en: { lesson_quality: "Lesson alignment and quality review", audience: "Audience", duration_target_seconds: "Target duration (seconds)", review_status: "Review status", focus_question_number:"Focus question in worksheet", video_practice_prompt:"On-screen question", reveal_after_pause_seconds:"Pause before answer (seconds)", teacher_answer_or_criteria:"Answer / judging criteria (teacher)", follow_up_question_numbers:"Worksheet questions for follow-up", preflight_checks:"Review before producing", playback_checks:"Review after rendering", narration_draft: "YouTube narration draft", learning_goal: "Learning Goal", introduction: "Introduction", main: "Main", closing: "Closing", ideas: "Ideas", packaging: "Packaging", learning_design: "Learning design", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
-  id: { lesson_quality: "Keselarasan materi dan tinjauan kualitas", audience: "Audiens", duration_target_seconds: "Target durasi (detik)", review_status: "Status tinjauan", focus_question_number:"Soal fokus pada worksheet", video_practice_prompt:"Soal yang tampil di video", reveal_after_pause_seconds:"Jeda sebelum jawaban (detik)", teacher_answer_or_criteria:"Jawaban / kriteria (guru)", follow_up_question_numbers:"Nomor soal tindak lanjut", preflight_checks:"Cek sebelum produksi", playback_checks:"Cek setelah render", narration_draft: "Draf narasi YouTube", learning_goal: "Tujuan belajar", introduction: "Pembuka", main: "Isi", closing: "Penutup", ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
+  en: { video_structure: "Three-part video structure", lesson_quality: "Lesson alignment and quality review", audience: "Audience", duration_target_seconds: "Target duration (seconds)", review_status: "Review status", focus_question_number:"Focus question in worksheet", video_practice_prompt:"On-screen question", reveal_after_pause_seconds:"Pause before answer (seconds)", teacher_answer_or_criteria:"Answer / judging criteria (teacher)", follow_up_question_numbers:"Worksheet questions for follow-up", preflight_checks:"Review before producing", playback_checks:"Review after rendering", narration_draft: "YouTube narration draft", learning_goal: "Learning Goal", introduction: "Introduction", main: "Main", closing: "Closing", ideas: "Ideas", packaging: "Packaging", learning_design: "Learning design", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
+  id: { video_structure: "Tiga bagian video", lesson_quality: "Keselarasan materi dan tinjauan kualitas", audience: "Audiens", duration_target_seconds: "Target durasi (detik)", review_status: "Status tinjauan", focus_question_number:"Soal fokus pada worksheet", video_practice_prompt:"Soal yang tampil di video", reveal_after_pause_seconds:"Jeda sebelum jawaban (detik)", teacher_answer_or_criteria:"Jawaban / kriteria (guru)", follow_up_question_numbers:"Nomor soal tindak lanjut", preflight_checks:"Cek sebelum produksi", playback_checks:"Cek setelah render", narration_draft: "Draf narasi YouTube", learning_goal: "Tujuan belajar", introduction: "Pembuka", main: "Isi", closing: "Penutup", ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
 };
 const $ = id => document.getElementById(id);
 let isImport = false;
@@ -82,9 +84,10 @@ const searchKey = value => String(value??"").normalize("NFKD").toLowerCase()
 function searchCatalogue() {
   const out=$("catalogue-results");
   const query=searchKey($("catalogue-search").value);
-  if (query.length<2) {out.replaceChildren();return;}
+  const filter=$("catalogue-filter").value;
+  if (query.length<2 && !filter) {out.replaceChildren();return;}
   const words=query.split(" ").filter(Boolean);
-  const found=searchable.filter(x=>words.every(word=>x.index.includes(word))).sort((a,b)=>{
+  const found=searchable.filter(x=>(!filter || x.syllabus.id===filter) && words.every(word=>x.index.includes(word))).sort((a,b)=>{
     const rank=x=>x.titleKey.startsWith(query)?0:x.titleKey.includes(query)?1:2;
     return rank(a)-rank(b);
   });
@@ -117,6 +120,10 @@ function renderGoal(){
   const code=id+"|"+lang;
   const data=goalCache.get(code);
   displayedGoals=null;
+  const matched=searchable.find(x=>x.section.id===id);
+  $("catalogue-selection").hidden=!matched;
+  $("catalogue-current").textContent=matched
+    ? dictionary().pickedSection+": "+matched.syllabus.title+" · "+matched.section.title : "";
   if(!id){
     panel.hidden=true;
     el.textContent="";
@@ -194,6 +201,8 @@ function refreshNarrationStatus() {
 document.addEventListener("syllabus-narration-data", ({detail}) => {
   syllabusProfiles = detail.profiles;
   syllabusSections = new Map(detail.syllabi.flatMap(s => s.topics.flatMap(t => t.sections.map(x=>[x.id,s.id]))));
+  const filter=$("catalogue-filter");
+  setOptions(filter,[["",dictionary().allSyllabi],...detail.syllabi.map(s=>[s.id,s.title])],filter.value);
   searchable=detail.syllabi.flatMap(syllabus=>syllabus.topics.flatMap(topic=>topic.sections.map(section=>({
     syllabus,topic,section,titleKey:searchKey(section.title),index:searchKey(
       [syllabus.id,syllabus.title,topic.title,section.title,section.id,section.practical_task,section.practical_evidence].join(" "))
@@ -442,7 +451,7 @@ function renderPlans(openId) {
         actions.append(button);
       }
     }
-    const sections = data && ["lesson_quality", "narration_draft", "source_notes", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
+    const sections = data && ["lesson_quality", "video_structure", "narration_draft", "source_notes", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
 
     if (data?.syllabus_reference) {
       const ref = data.syllabus_reference;
@@ -515,6 +524,7 @@ function changeLocale(next) {
   $("topic").placeholder = dictionary().placeholder;
   $("topic").setCustomValidity("");
   status(...currentStatus);
+  $("catalogue-filter").options[0].textContent=dictionary().allSyllabi;
   searchCatalogue();
   renderProvider();
   renderPlans();
@@ -577,6 +587,12 @@ $("import-file").addEventListener("change",async event=>{
 });
 $("cancel-edit").addEventListener("click", () => { if (!busy) editMode(null); });
 $("refresh-plans").addEventListener("click", () => { if (!busy) void refresh(); });
+$("catalogue-filter").addEventListener("change",searchCatalogue);
+$("catalogue-clear").addEventListener("click",()=>{
+  $("syllabus-section").value="";
+  refreshLearning();
+  $("catalogue-search").focus();
+});
 $("catalogue-search").addEventListener("input",searchCatalogue);
 $("goal-variant").addEventListener("change",()=>{
   const variant=displayedGoals?.data.variants.find(x=>variantKey(x)===$("goal-variant").value);
@@ -821,19 +837,24 @@ function fillVideo(panel,id) {
         const l=node("label",name);
         l.append(input);box.append(l);
       }
+      const checks=[["audio","qcAudio"],["visual","qcVisual"],["lesson","qcLesson"],["rights","qcRights"]].map(([id,label])=>{
+        const field=node("input");field.type="checkbox";
+        const item=node("label");item.append(field,node("span",lang[label]));box.append(item);
+        return [id,field];
+      });
       const publish=button(lang.publishVideo,async()=>{
         if(!review.checked || !audience.value || publish.disabled)return;
         publish.disabled=true;
         videoMessages.delete(key);
         try{await api(endpoint(id)+"/publish",{method:"POST",headers:{"X-Creator-Video":"1","Content-Type":"application/json"},
-          body:JSON.stringify({version:s.version,privacy:visibility.value,audience:audience.value,reviewed:true})});}
+          body:JSON.stringify({version:s.version,privacy:visibility.value,audience:audience.value,reviewed:true,checks:checks.filter(([,input])=>input.checked).map(([id])=>id)})});}
         catch(e){videoMessages.set(key,e.message);}
         await pollVideo(id);
         setTimeout(()=>void pollVideo(id),350);
         if(videoMessages.has(key))fillVideo(panel,id);
       });
-      const enable=()=>{publish.disabled=!s.youtube_configured||s.metadata.scaffold||!review.checked||!audience.value;};
-      review.addEventListener("change",enable);audience.addEventListener("change",enable);enable();
+      const enable=()=>{publish.disabled=!s.youtube_configured||s.metadata.scaffold||!review.checked||!audience.value||checks.some(([,input])=>!input.checked);};
+      review.addEventListener("change",enable);audience.addEventListener("change",enable);for(const [,input] of checks)input.addEventListener("change",enable);enable();
       box.append(publish);body.append(box);
     }
   }

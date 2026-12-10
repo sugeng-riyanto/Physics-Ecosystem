@@ -62,6 +62,7 @@ with tempfile.TemporaryDirectory(prefix="creator-video-smoke-") as temp:
             time.sleep(1)
         else:raise AssertionError("render did not finish")
         assert status["checklist_generated"] and status["verified"] and status["metadata"]["duration_seconds"]>5
+        assert status["metadata"]["parts"]==["Introduction","Main","Closing"]
         assert status["metadata"]["title"] and status["metadata"]["description"]
         with call(route+"/assets/preview.mp4",None,{"Range":"bytes=0-23"}) as v:
             assert v.status==206 and b"ftyp" in v.read()
@@ -70,7 +71,7 @@ with tempfile.TemporaryDirectory(prefix="creator-video-smoke-") as temp:
         with call(route+"/assets/captions.vtt") as v:
             assert b"WEBVTT" in v.read(8)
         try:
-            data(route+"/publish",{"version":status["version"],"privacy":"public","audience":"general","reviewed":True},opt)
+            data(route+"/publish",{"version":status["version"],"privacy":"public","audience":"general","reviewed":True,"checks":["audio","visual","lesson","rights"]},opt)
             raise AssertionError("Must not publish without credentials in the isolated profile")
         except urllib.error.HTTPError as e:
             assert e.code==409 and json.load(e)["error"]=="connect_youtube"
