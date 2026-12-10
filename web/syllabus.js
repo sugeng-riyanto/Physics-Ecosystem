@@ -70,7 +70,7 @@
   function normalize(raw) {
     if (!Array.isArray(raw)) throw Error("Invalid syllabus response");
     return raw.filter(s => s && typeof s.id === "string" && typeof s.title === "string").map(s => ({
-      id: s.id, title: s.title, sourceUrl: s.source_url,
+      id: s.id, title: s.title, sourceUrl: s.source_url, language: s.language === "id" ? "id" : "en",
       topics: (Array.isArray(s.topics) ? s.topics : []).filter(t => t && typeof t.title === "string").map(t => ({
         title: t.title,
         sections: (Array.isArray(t.sections) ? t.sections : []).filter(x => x && typeof x.id === "string" && typeof x.title === "string"),
@@ -91,13 +91,18 @@
     } catch { return null; }
   }
 
-  function useSection(section) {
+  function useSection(section, language) {
     const topic = document.getElementById("topic");
     const hidden = document.getElementById("syllabus-section");
     if (!topic || !hidden) return;
     topic.value = section.title;
     topic.dispatchEvent(new Event("input", { bubbles: true }));
     hidden.value = section.id;
+    const contentLanguage = document.getElementById("language");
+    if (contentLanguage) {
+      contentLanguage.value = language;
+      contentLanguage.dispatchEvent(new Event("change", { bubbles: true }));
+    }
     hidden.dispatchEvent(new Event("change", { bubbles: true }));
     topic.scrollIntoView({ block: "center" });
     topic.focus({ preventScroll: true });
@@ -131,6 +136,7 @@
       for (const syllabus of syllabi) {
         const option = el("option", syllabus.title);
         option.value = syllabus.id;
+        option.lang = syllabus.language;
         select.append(option);
       }
       select.value = selectedId;
@@ -165,7 +171,9 @@
           if (details.open) openTopics.add(token);
           else openTopics.delete(token);
         });
-        details.append(el("summary", topic.title));
+        const summary = el("summary", topic.title);
+        summary.lang = active.language;
+        details.append(summary);
         const rows = el("ul", undefined, "syllabus-sections");
         for (const section of topic.sections) {
           const id = sectionKey(active, section);
@@ -174,7 +182,9 @@
           check.type = "checkbox";
           check.checked = checked.has(id);
           const tick = el("label", undefined, "syllabus-tick");
-          tick.append(check, el("span", section.title));
+          const caption = el("span", section.title);
+          caption.lang = active.language;
+          tick.append(check, caption);
           check.addEventListener("change", () => {
             if (check.checked) checked.add(id);
             else checked.delete(id);
@@ -184,7 +194,7 @@
           const use = el("button", copy.use, "syllabus-action");
           use.type = "button";
           use.setAttribute("aria-label", copy.use + ": " + section.title);
-          use.addEventListener("click", () => useSection(section));
+          use.addEventListener("click", () => useSection(section, active.language));
           row.append(tick, use);
           rows.append(row);
         }
