@@ -1,0 +1,221 @@
+(() => {
+  "use strict";
+
+  const root = document.getElementById("syllabus-board");
+  if (!root) return;
+
+  const labels = {
+    en: {
+      title: "Syllabus checklist", eyebrow: "CURRICULUM",
+      intro: "Browse topics, track your progress, or start a content plan from a section.",
+      select: "Syllabus", source: "Open official source", done: "completed",
+      use: "Use for a plan", loading: "Loading syllabi…",
+      error: "Syllabi could not be loaded.", retry: "Try again",
+      empty: "No syllabi available yet.", noTopics: "No topics in this syllabus.",
+      noSections: "No sections in this topic.",
+      stored: "This checklist records your progress, not certification.",
+      unavailable: "Browser storage is unavailable. Changes last only until you close or reload this page.",
+    },
+    id: {
+      title: "Daftar periksa silabus", eyebrow: "KURIKULUM",
+      intro: "Jelajahi topik, catat kemajuan, atau buat rencana konten dari satu bagian silabus.",
+      select: "Silabus", source: "Buka sumber resmi", done: "selesai",
+      use: "Pakai untuk rencana", loading: "Memuat silabus…",
+      error: "Silabus tidak dapat dimuat.", retry: "Coba lagi",
+      empty: "Belum ada silabus.", noTopics: "Silabus ini belum memiliki topik.",
+      noSections: "Topik ini belum memiliki bagian.",
+      stored: "Daftar ini mencatat kemajuan pribadi, bukan sertifikasi.",
+      unavailable: "Penyimpanan browser tidak tersedia. Perubahan hanya berlaku sampai halaman ditutup atau dimuat ulang.",
+    },
+  };
+  const key = "creator-lab-syllabus-progress-v1";
+  const openTopics = new Set();
+  let storedLocally = true;
+  let checked = restore();
+  let syllabi = [];
+  let selectedId = "";
+  let state = "loading";
+  let request = 0;
+
+  function restore() {
+    try {
+      const records = JSON.parse(localStorage.getItem(key) || "[]");
+      return new Set(Array.isArray(records) ? records.filter(record => typeof record === "string") : []);
+    } catch {
+      storedLocally = false;
+      return new Set();
+    }
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(key, JSON.stringify([...checked]));
+      storedLocally = true;
+    } catch {
+      storedLocally = false;
+    }
+  }
+
+  function el(tag, text, cls) {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    if (cls) element.className = cls;
+    return element;
+  }
+
+  const ui = () => labels[document.documentElement.lang.toLowerCase().split("-")[0]] || labels.en;
+  const sectionKey = (syllabus, section) => JSON.stringify([syllabus.id, section.id]);
+  const expansionKey = (syllabus, index) => JSON.stringify([syllabus.id, index]);
+
+  function normalize(raw) {
+    if (!Array.isArray(raw)) throw Error("Invalid syllabus response");
+    return raw.filter(s => s && typeof s.id === "string" && typeof s.title === "string").map(s => ({
+      id: s.id, title: s.title, sourceUrl: s.source_url,
+      topics: (Array.isArray(s.topics) ? s.topics : []).filter(t => t && typeof t.title === "string").map(t => ({
+        title: t.title,
+        sections: (Array.isArray(t.sections) ? t.sections : []).filter(x => x && typeof x.id === "string" && typeof x.title === "string"),
+      })),
+    }));
+  }
+
+  function officialLink(syllabus, copy) {
+    if (typeof syllabus.sourceUrl !== "string") return null;
+    try {
+      const url = new URL(syllabus.sourceUrl);
+      if (url.protocol !== "https:" || url.username || url.password) return null;
+      const link = el("a", copy.source, "syllabus-source");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      return link;
+    } catch { return null; }
+  }
+
+  function useSection(section) {
+    const topic = document.getElementById("topic");
+    const hidden = document.getElementById("syllabus-section");
+    if (!topic || !hidden) return;
+    topic.value = section.title;
+    topic.dispatchEvent(new Event("input", { bubbles: true }));
+    hidden.value = section.id;
+    hidden.dispatchEvent(new Event("change", { bubbles: true }));
+    topic.scrollIntoView({ block: "center" });
+    topic.focus({ preventScroll: true });
+  }
+
+  function render(preferSelect = false) {
+    const copy = ui();
+    root.setAttribute("aria-label", copy.title);
+    root.classList.add("syllabus-board");
+    const heading = el("div", undefined, "syllabus-heading");
+    heading.append(el("p", copy.eyebrow, "syllabus-kicker"), el("h2", copy.title), el("p", copy.intro));
+    const content = el("div");
+    if (state === "loading") {
+      const loading = el("p", copy.loading, "syllabus-note");
+      loading.setAttribute("role", "status");
+      content.append(loading);
+    } else if (state === "error") {
+      const error = el("p", copy.error, "syllabus-note");
+      error.setAttribute("role", "alert");
+      const retry = el("button", copy.retry, "syllabus-action");
+      retry.type = "button";
+      retry.addEventListener("click", load);
+      content.append(error, retry);
+    } else if (!syllabi.length) {
+      content.append(el("p", copy.empty, "syllabus-note"));
+    } else {
+      const active = syllabi.find(x => x.id === selectedId) || syllabi[0];
+      selectedId = active.id;
+      const select = el("select");
+      select.id = "syllabus-picker";
+      for (const syllabus of syllabi) {
+        const option = el("option", syllabus.title);
+        option.value = syllabus.id;
+        select.append(option);
+      }
+      select.value = selectedId;
+      select.addEventListener("change", () => { selectedId = select.value; render(true); });
+      const label = el("label", copy.select);
+      label.htmlFor = select.id;
+      const controls = el("div", undefined, "syllabus-controls");
+      const control = el("div");
+      control.append(label, select);
+      controls.append(control);
+      const source = officialLink(active, copy);
+      if (source) controls.append(source);
+      content.append(controls);
+
+      const sections = active.topics.flatMap(t => t.sections);
+      const progress = el("p", "", "syllabus-progress");
+      progress.setAttribute("role", "status");
+      const note = el("p", "", "syllabus-note");
+      const refreshProgress = () => {
+        const complete = sections.reduce((n, section) => n + Number(checked.has(sectionKey(active, section))), 0);
+        progress.textContent = `${complete} / ${sections.length} ${copy.done}`;
+        note.textContent = copy.stored + (storedLocally ? "" : " " + copy.unavailable);
+      };
+      content.append(progress);
+      const list = el("div", undefined, "syllabus-topics");
+      if (!active.topics.length) list.append(el("p", copy.noTopics, "syllabus-note"));
+      active.topics.forEach((topic, index) => {
+        const details = el("details", undefined, "syllabus-topic");
+        const token = expansionKey(active, index);
+        details.open = openTopics.has(token);
+        details.addEventListener("toggle", () => {
+          if (details.open) openTopics.add(token);
+          else openTopics.delete(token);
+        });
+        details.append(el("summary", topic.title));
+        const rows = el("ul", undefined, "syllabus-sections");
+        for (const section of topic.sections) {
+          const id = sectionKey(active, section);
+          const row = el("li");
+          const check = el("input");
+          check.type = "checkbox";
+          check.checked = checked.has(id);
+          const tick = el("label", undefined, "syllabus-tick");
+          tick.append(check, el("span", section.title));
+          check.addEventListener("change", () => {
+            if (check.checked) checked.add(id);
+            else checked.delete(id);
+            persist();
+            refreshProgress();
+          });
+          const use = el("button", copy.use, "syllabus-action");
+          use.type = "button";
+          use.setAttribute("aria-label", copy.use + ": " + section.title);
+          use.addEventListener("click", () => useSection(section));
+          row.append(tick, use);
+          rows.append(row);
+        }
+        details.append(topic.sections.length ? rows : el("p", copy.noSections, "syllabus-note"));
+        list.append(details);
+      });
+      content.append(list, note);
+      refreshProgress();
+    }
+    root.replaceChildren(heading, content);
+    if (preferSelect) document.getElementById("syllabus-picker")?.focus();
+  }
+
+  async function load() {
+    const revision = ++request;
+    state = "loading";
+    render();
+    try {
+      const response = await fetch("/api/syllabi", { headers: { Accept: "application/json" }, credentials: "same-origin", cache: "no-store" });
+      if (!response.ok) throw Error("Syllabus request failed");
+      const loaded = normalize(await response.json());
+      if (revision !== request) return;
+      syllabi = loaded;
+      state = "ready";
+    } catch {
+      if (revision !== request) return;
+      state = "error";
+    }
+    render();
+  }
+
+  new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  void load();
+})();

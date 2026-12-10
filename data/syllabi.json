@@ -1,0 +1,702 @@
+[
+  {
+    "id": "cam-9702-25-27",
+    "title": "Cambridge AS & A Level Physics 9702 (2025–2027)",
+    "source_url": "https://www.cambridgeinternational.org/Images/664565-2025-2027-syllabus.pdf",
+    "topics": [
+      {
+        "title": "Besaran dan keterampilan eksperimen",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-01-1",
+            "title": "SI, dimensi, dan konversi"
+          },
+          {
+            "id": "cam-9702-25-27-01-2",
+            "title": "Ketidakpastian, grafik, dan vektor"
+          }
+        ]
+      },
+      {
+        "title": "Mekanika AS",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-02-1",
+            "title": "Kinematika, dinamika, dan keseimbangan"
+          },
+          {
+            "id": "cam-9702-25-27-02-2",
+            "title": "Momentum, kerja, energi, dan daya"
+          }
+        ]
+      },
+      {
+        "title": "Materi dan gelombang AS",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-03-1",
+            "title": "Deformasi dan sifat bahan"
+          },
+          {
+            "id": "cam-9702-25-27-03-2",
+            "title": "Gelombang, interferensi, dan difraksi"
+          }
+        ]
+      },
+      {
+        "title": "Listrik dan partikel AS",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-04-1",
+            "title": "Arus, hambatan, dan rangkaian DC"
+          },
+          {
+            "id": "cam-9702-25-27-04-2",
+            "title": "Struktur atom dan partikel dasar"
+          }
+        ]
+      },
+      {
+        "title": "Mekanika dan termal A Level",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-05-1",
+            "title": "Gerak melingkar, gravitasi, dan osilasi"
+          },
+          {
+            "id": "cam-9702-25-27-05-2",
+            "title": "Gas ideal dan perubahan termodinamika"
+          }
+        ]
+      },
+      {
+        "title": "Medan dan rangkaian A Level",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-06-1",
+            "title": "Medan listrik, kapasitor, dan medan magnet"
+          },
+          {
+            "id": "cam-9702-25-27-06-2",
+            "title": "Induksi dan arus bolak-balik"
+          }
+        ]
+      },
+      {
+        "title": "Fisika modern dan aplikasi A Level",
+        "sections": [
+          {
+            "id": "cam-9702-25-27-07-1",
+            "title": "Kuantum dan proses nuklir"
+          },
+          {
+            "id": "cam-9702-25-27-07-2",
+            "title": "Pencitraan medis, astronomi, dan kosmologi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cam-0625-26-28",
+    "title": "Cambridge IGCSE Physics 0625 (2026–2028)",
+    "source_url": "https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf",
+    "topics": [
+      {
+        "title": "Gerak, gaya, dan energi",
+        "sections": [
+          {
+            "id": "cam-0625-26-28-01-1",
+            "title": "Pengukuran, gerak, gaya, dan momen"
+          },
+          {
+            "id": "cam-0625-26-28-01-2",
+            "title": "Energi, daya, momentum, dan tekanan"
+          }
+        ]
+      },
+      {
+        "title": "Fisika termal",
+        "sections": [
+          {
+            "id": "cam-0625-26-28-02-1",
+            "title": "Model partikel, ekspansi, dan suhu"
+          },
+          {
+            "id": "cam-0625-26-28-02-2",
+            "title": "Kalor dan perpindahan energi termal"
+          }
+        ]
+      },
+      {
+        "title": "Gelombang",
+        "sections": [
+          {
+            "id": "cam-0625-26-28-03-1",
+            "title": "Pemantulan, pembiasan, dan lensa"
+          },
+          {
+            "id": "cam-0625-26-28-03-2",
+            "title": "Bunyi dan spektrum elektromagnetik"
+          }
+        ]
+      },
+      {
+        "title": "Listrik dan magnet",
+        "sections": [
+          {
+            "id": "cam-0625-26-28-04-1",
+            "title": "Muatan, rangkaian, dan penggunaan listrik"
+          },
+          {
+            "id": "cam-0625-26-28-04-2",
+            "title": "Medan magnet, motor, dan induksi"
+          }
+        ]
+      },
+      {
+        "title": "Fisika nuklir",
+        "sections": [
+          {
+            "id": "cam-0625-26-28-05-1",
+            "title": "Model atom dan inti"
+          },
+          {
+            "id": "cam-0625-26-28-05-2",
+            "title": "Peluruhan, waktu paruh, dan keselamatan radiasi"
+          }
+        ]
+      },
+      {
+        "title": "Fisika antariksa",
+        "sections": [
+          {
+            "id": "cam-0625-26-28-06-1",
+            "title": "Bumi, Bulan, dan Tata Surya"
+          },
+          {
+            "id": "cam-0625-26-28-06-2",
+            "title": "Bintang, galaksi, dan bukti kosmologi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cam-0893-fw",
+    "title": "Cambridge Lower Secondary Science 0893",
+    "source_url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-lower-secondary/curriculum/science/",
+    "topics": [
+      {
+        "title": "Penyelidikan dan konteks sains",
+        "sections": [
+          {
+            "id": "cam-0893-fw-01-1",
+            "title": "Pertanyaan, prediksi, dan uji adil"
+          },
+          {
+            "id": "cam-0893-fw-01-2",
+            "title": "Pengukuran, grafik, dan kesimpulan berbasis bukti"
+          }
+        ]
+      },
+      {
+        "title": "Fisika",
+        "sections": [
+          {
+            "id": "cam-0893-fw-02-1",
+            "title": "Gerak, gaya, dan perpindahan energi"
+          },
+          {
+            "id": "cam-0893-fw-02-2",
+            "title": "Bunyi, cahaya, listrik, dan magnet"
+          }
+        ]
+      },
+      {
+        "title": "Kimia",
+        "sections": [
+          {
+            "id": "cam-0893-fw-03-1",
+            "title": "Model partikel dan sifat bahan"
+          },
+          {
+            "id": "cam-0893-fw-03-2",
+            "title": "Perubahan materi dan pemisahan campuran"
+          }
+        ]
+      },
+      {
+        "title": "Biologi",
+        "sections": [
+          {
+            "id": "cam-0893-fw-04-1",
+            "title": "Sel, organ, dan fungsi tubuh"
+          },
+          {
+            "id": "cam-0893-fw-04-2",
+            "title": "Keanekaragaman dan ekosistem"
+          }
+        ]
+      },
+      {
+        "title": "Bumi dan antariksa",
+        "sections": [
+          {
+            "id": "cam-0893-fw-05-1",
+            "title": "Bumi, Bulan, dan Tata Surya"
+          },
+          {
+            "id": "cam-0893-fw-05-2",
+            "title": "Sumber daya dan dampak aktivitas manusia"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "id-cp-fisika",
+    "title": "Kurikulum Indonesia · CP Fisika SMA/MA",
+    "source_url": "https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/sd-sma/fisika/",
+    "topics": [
+      {
+        "title": "Keterampilan proses",
+        "sections": [
+          {
+            "id": "id-cp-fisika-01-1",
+            "title": "Pengukuran dan perencanaan penyelidikan"
+          },
+          {
+            "id": "id-cp-fisika-01-2",
+            "title": "Analisis data dan komunikasi hasil"
+          }
+        ]
+      },
+      {
+        "title": "Gerak dan gaya",
+        "sections": [
+          {
+            "id": "id-cp-fisika-02-1",
+            "title": "Vektor, kinematika, dan dinamika"
+          },
+          {
+            "id": "id-cp-fisika-02-2",
+            "title": "Momentum, energi, dan penerapan mekanika"
+          }
+        ]
+      },
+      {
+        "title": "Fluida dan termal",
+        "sections": [
+          {
+            "id": "id-cp-fisika-03-1",
+            "title": "Fluida diam dan bergerak"
+          },
+          {
+            "id": "id-cp-fisika-03-2",
+            "title": "Kalor dan termodinamika"
+          }
+        ]
+      },
+      {
+        "title": "Getaran dan gelombang",
+        "sections": [
+          {
+            "id": "id-cp-fisika-04-1",
+            "title": "Gelombang mekanik dan superposisi"
+          },
+          {
+            "id": "id-cp-fisika-04-2",
+            "title": "Bunyi dan penerapan gelombang"
+          }
+        ]
+      },
+      {
+        "title": "Kelistrikan, magnet, dan fisika modern",
+        "sections": [
+          {
+            "id": "id-cp-fisika-05-1",
+            "title": "Rangkaian, medan, dan induksi"
+          },
+          {
+            "id": "id-cp-fisika-05-2",
+            "title": "Kuantum, teknologi modern, dan dasar digital"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "id-k13-fisika-2018",
+    "title": "K13 · KI/KD Fisika SMA/MA (2018, historis)",
+    "source_url": "https://peraturan.go.id/id/permendikbud-no-37-tahun-2018",
+    "topics": [
+      {
+        "title": "Kelas X",
+        "sections": [
+          {
+            "id": "id-k13-fisika-2018-01-1",
+            "title": "Pengukuran, gerak, dan hukum Newton"
+          },
+          {
+            "id": "id-k13-fisika-2018-01-2",
+            "title": "Energi, momentum, dan getaran"
+          }
+        ]
+      },
+      {
+        "title": "Kelas XI",
+        "sections": [
+          {
+            "id": "id-k13-fisika-2018-02-1",
+            "title": "Rotasi, elastisitas, fluida, dan termal"
+          },
+          {
+            "id": "id-k13-fisika-2018-02-2",
+            "title": "Gelombang, bunyi, cahaya, dan alat optik"
+          }
+        ]
+      },
+      {
+        "title": "Kelas XII",
+        "sections": [
+          {
+            "id": "id-k13-fisika-2018-03-1",
+            "title": "Listrik, magnet, dan radiasi elektromagnetik"
+          },
+          {
+            "id": "id-k13-fisika-2018-03-2",
+            "title": "Relativitas, kuantum, teknologi digital, dan nuklir"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "id-cp-ipa",
+    "title": "Kurikulum Indonesia · CP IPA SMP (Fase D)",
+    "source_url": "https://kurikulum.kemendikdasmen.go.id/file/panduan/dokumen/8.%20Final%20Panduan%20Mata%20Pelajaran%20IPA_16_OKT_2025_revisi%204.pdf#page=11",
+    "topics": [
+      {
+        "title": "Keterampilan ilmiah",
+        "sections": [
+          {
+            "id": "id-cp-ipa-01-1",
+            "title": "Observasi, pengukuran, dan pertanyaan"
+          },
+          {
+            "id": "id-cp-ipa-01-2",
+            "title": "Eksperimen, representasi data, dan evaluasi"
+          }
+        ]
+      },
+      {
+        "title": "Materi dan energi",
+        "sections": [
+          {
+            "id": "id-cp-ipa-02-1",
+            "title": "Zat, perubahan, dan pemisahan"
+          },
+          {
+            "id": "id-cp-ipa-02-2",
+            "title": "Suhu, kalor, dan perpindahan energi"
+          }
+        ]
+      },
+      {
+        "title": "Fisika sehari-hari",
+        "sections": [
+          {
+            "id": "id-cp-ipa-03-1",
+            "title": "Gerak, gaya, tekanan, dan energi"
+          },
+          {
+            "id": "id-cp-ipa-03-2",
+            "title": "Getaran, gelombang, listrik, dan magnet"
+          }
+        ]
+      },
+      {
+        "title": "Makhluk hidup dan lingkungan",
+        "sections": [
+          {
+            "id": "id-cp-ipa-04-1",
+            "title": "Sel, organ, dan pewarisan sifat"
+          },
+          {
+            "id": "id-cp-ipa-04-2",
+            "title": "Interaksi ekosistem dan bioteknologi"
+          }
+        ]
+      },
+      {
+        "title": "Bumi dan antariksa",
+        "sections": [
+          {
+            "id": "id-cp-ipa-05-1",
+            "title": "Sistem Bumi–Bulan–Matahari"
+          },
+          {
+            "id": "id-cp-ipa-05-2",
+            "title": "Lingkungan dan mitigasi perubahan iklim"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ib-dp-phy-2025",
+    "title": "IB Diploma Programme Physics (SL/HL, asesmen mulai 2025)",
+    "source_url": "https://ibo.org/programmes/diploma-programme/curriculum/sciences/physics/",
+    "topics": [
+      {
+        "title": "Ruang, waktu, dan gerak",
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-01-1",
+            "title": "Kinematika, gaya, dan momentum"
+          },
+          {
+            "id": "ib-dp-phy-2025-01-2",
+            "title": "Energi, rotasi, dan relativitas sesuai level"
+          }
+        ]
+      },
+      {
+        "title": "Model partikel dan termal",
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-02-1",
+            "title": "Perpindahan energi termal dan gas"
+          },
+          {
+            "id": "ib-dp-phy-2025-02-2",
+            "title": "Termodinamika dan listrik dasar"
+          }
+        ]
+      },
+      {
+        "title": "Gelombang",
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-03-1",
+            "title": "Osilasi, model gelombang, dan gejala gelombang"
+          },
+          {
+            "id": "ib-dp-phy-2025-03-2",
+            "title": "Interferensi, resonansi, dan Doppler"
+          }
+        ]
+      },
+      {
+        "title": "Medan",
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-04-1",
+            "title": "Gravitasi dan medan listrik/magnet"
+          },
+          {
+            "id": "ib-dp-phy-2025-04-2",
+            "title": "Gerak dalam medan dan induksi"
+          }
+        ]
+      },
+      {
+        "title": "Atom dan inti",
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-05-1",
+            "title": "Atom, kuantum, dan radioaktivitas"
+          },
+          {
+            "id": "ib-dp-phy-2025-05-2",
+            "title": "Fisi, fusi, dan aplikasi"
+          }
+        ]
+      },
+      {
+        "title": "Investigasi ilmiah",
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-06-1",
+            "title": "Perencanaan dan pengumpulan bukti"
+          },
+          {
+            "id": "ib-dp-phy-2025-06-2",
+            "title": "Analisis, evaluasi, dan komunikasi"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "osn-sma-fisika-2026",
+    "title": "OSK/OSN 2026 · Fisika SMA",
+    "source_url": "https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf#page=61",
+    "topics": [
+      {
+        "title": "Dasar pemecahan masalah",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-01-1",
+            "title": "Estimasi, satuan, dimensi, dan vektor"
+          },
+          {
+            "id": "osn-sma-fisika-2026-01-2",
+            "title": "Pemodelan, grafik, dan pengecekan batas hasil"
+          }
+        ]
+      },
+      {
+        "title": "Mekanika olimpiade",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-02-1",
+            "title": "Kinematika, dinamika, gravitasi, dan gerak melingkar"
+          },
+          {
+            "id": "osn-sma-fisika-2026-02-2",
+            "title": "Konservasi, tumbukan, rotasi, dan keseimbangan"
+          }
+        ]
+      },
+      {
+        "title": "Fluida dan termal",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-03-1",
+            "title": "Hidrostatika dan aliran fluida"
+          },
+          {
+            "id": "osn-sma-fisika-2026-03-2",
+            "title": "Kalor, gas ideal, dan termodinamika"
+          }
+        ]
+      },
+      {
+        "title": "Getaran dan gelombang",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-04-1",
+            "title": "Osilasi, gelombang, dan resonansi"
+          },
+          {
+            "id": "osn-sma-fisika-2026-04-2",
+            "title": "Resonansi dan analisis bentuk gelombang"
+          }
+        ]
+      },
+      {
+        "title": "Listrik dan magnet",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-05-1",
+            "title": "Elektrostatika dan rangkaian"
+          },
+          {
+            "id": "osn-sma-fisika-2026-05-2",
+            "title": "Gaya magnet dan induksi"
+          }
+        ]
+      },
+      {
+        "title": "Praktikum",
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-06-1",
+            "title": "Perancangan pengukuran dan eksperimen"
+          },
+          {
+            "id": "osn-sma-fisika-2026-06-2",
+            "title": "Keterampilan eksperimen dan analisis data"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "osn-smp-ipa-2026",
+    "title": "OSN 2026 · IPA SMP/MTs/Sederajat",
+    "source_url": "https://pusatprestasinasional.kemendikdasmen.go.id/event/riset-dan-inovasi/smp/olimpiade-sains-nasional-2026-2026-smp",
+    "topics": [
+      {
+        "title": "Pengukuran dan penyelidikan",
+        "sections": [
+          {
+            "id": "osn-smp-ipa-2026-01-1",
+            "title": "Satuan, alat ukur, dan estimasi"
+          },
+          {
+            "id": "osn-smp-ipa-2026-01-2",
+            "title": "Variabel, tabel, grafik, dan interpretasi"
+          }
+        ]
+      },
+      {
+        "title": "Gerak dan energi",
+        "sections": [
+          {
+            "id": "osn-smp-ipa-2026-02-1",
+            "title": "Gaya, gerak, tekanan, dan pesawat sederhana"
+          },
+          {
+            "id": "osn-smp-ipa-2026-02-2",
+            "title": "Kerja, energi, suhu, dan kalor"
+          }
+        ]
+      },
+      {
+        "title": "Gelombang dan kelistrikan",
+        "sections": [
+          {
+            "id": "osn-smp-ipa-2026-03-1",
+            "title": "Getaran, bunyi, cahaya, dan optik"
+          },
+          {
+            "id": "osn-smp-ipa-2026-03-2",
+            "title": "Listrik, magnet, dan rangkaian dasar"
+          }
+        ]
+      },
+      {
+        "title": "Materi dan perubahannya",
+        "sections": [
+          {
+            "id": "osn-smp-ipa-2026-04-1",
+            "title": "Campuran, pemisahan, dan sifat bahan"
+          },
+          {
+            "id": "osn-smp-ipa-2026-04-2",
+            "title": "Perubahan fisika dan kimia"
+          }
+        ]
+      },
+      {
+        "title": "Biologi dan lingkungan",
+        "sections": [
+          {
+            "id": "osn-smp-ipa-2026-05-1",
+            "title": "Sel, klasifikasi, organ, dan reproduksi"
+          },
+          {
+            "id": "osn-smp-ipa-2026-05-2",
+            "title": "Hereditas, ekologi, dan respons lingkungan"
+          }
+        ]
+      },
+      {
+        "title": "Bumi, antariksa, dan sains terpadu",
+        "sections": [
+          {
+            "id": "osn-smp-ipa-2026-06-1",
+            "title": "Bumi, Bulan, Matahari, dan fenomena alam"
+          },
+          {
+            "id": "osn-smp-ipa-2026-06-2",
+            "title": "Soal integrasi IPA dan penalaran berbasis bukti"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Ide | Tiga sudut untuk satu topik | Berbasis aturan; bukan estimasi permintaan |
 | Packaging | Judul, varian, arahan thumbnail, deskripsi | Tidak ada skor CTR atau rekomendasi yang diklaim dari data |
-| Outline | Lima bagian bertimestamp (1/3/5 menit), shot list, jeda latihan | Belum menulis naskah penuh, suara, maupun render video |
+| Outline | Pembuka, isi, dan penutup bertimestamp (5/10/15 menit), shot list, jeda latihan | Belum menulis naskah penuh, suara, maupun render video |
 | QA | Daftar cek fakta, hak aset, aksesibilitas, persetujuan | Pemeriksaan manusia belum digantikan |
 
 Alur: **brief → ide → packaging → outline → catatan produksi → review manusia**. Pilihan pembuka menentukan ide, judul, thumbnail, serta adegan pertama. Durasi mengatur timeline, termasuk jeda soal. Satu draf menyimpan hasil dan tahapan, dapat diedit atau diekspor ke Markdown. Tahap produksi hanya menyiapkan arahan; tidak membuat narasi, media, atau unggahan. UI dan API memakai data yang sama. Antarmuka bahasa draf EN/ID tidak memerlukan layanan eksternal.
@@ -26,3 +26,12 @@ Alur: **brief → ide → packaging → outline → catatan produksi → review 
 Buku adalah sumber utama. Satu bab dapat memiliki versi video EN/ID atau beberapa jenis video (konsep, demonstrasi, latihan). Jangan membuat video baru apabila aset yang tepat sudah tayang. Katalog awal memasangkan ringkasan **AS Level 9702 Topik 01** dengan dua video yang sudah tayang. Memilih bab menambahkan tautan balik ke bacaan pada draf deskripsi. Aplikasi belum membaca isi bab secara otomatis dan belum mengubah halaman buku atau membuat QR.
 
 Tujuan kanal tunggal: [Physics Ecosystem](https://studio.youtube.com/channel/UCwWKL24pCVZB0EgMgQkN8vA) (`UCwWKL24pCVZB0EgMgQkN8vA`). ID ini bukan kredensial. Status saat ini **target only**: aplikasi ini sendiri belum diberi akses OAuth. Koneksi yang dipakai untuk publikasi sebelumnya tidak memberikan token ke aplikasi baru. Saat upload diimplementasikan, cocokkan kanal OAuth dengan ID ini, jangan kirim draf otomatis, dan catat URL setelah YouTube mengonfirmasi visibilitas. Setelah disetujui, antrean boleh mengunggah dan menayangkan **versi yang disetujui itu** tanpa klik ulang. Untuk integrasi sendiri, lihat [videos.insert](https://developers.google.com/youtube/v3/docs/videos/insert), termasuk batas visibilitas untuk proyek API yang belum diaudit.
+
+
+## Preset durasi video
+
+- **5 menit**, pengenalan atau review satu gagasan.
+- **10 menit (default)**, satu tujuan belajar, satu contoh lengkap, dan satu soal transfer yang harus dijelaskan alasannya. Pembuka 0:00–0:30; isi sampai 9:15; penutup sampai 10:00.
+- **15 menit**, praktikum, pembacaan grafik, atau soal beberapa langkah.
+
+Ini keputusan desain, bukan batas durasi dari penelitian. Riset [durasi dan keterlibatan MOOC](https://juhokim.com/files/LAS2014-Engagement.pdf), [segmentasi](https://maria-wirzberger.de/wp-content/uploads/2019/01/Rey2019_Article_AMeta-analysisOfTheSegmentingE.pdf), dan [kuis di sela kuliah](https://pmc.ncbi.nlm.nih.gov/articles/PMC3631699/) mendukung pemisahan subbagian dan cek pemahaman. Tontonan yang bertahan tidak membuktikan pemahaman; gunakan soal dengan konteks baru.

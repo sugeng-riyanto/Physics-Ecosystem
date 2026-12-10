@@ -11,8 +11,10 @@ Indeks kerja untuk menyelaraskan buku fisika dan video pendamping. **Buku menjad
 | `ID-K13-FISIKA-2018` | Indonesia · Kurikulum 2013, KI/KD Fisika SMA/MA | `KIKD FISIKA SMA NO 37 TAHUN 2018.pdf` | [Permendikbud No. 37 Tahun 2018](https://peraturan.go.id/id/permendikbud-no-37-tahun-2018). Rujukan historis untuk pemetaan K13, terpisah dari CP per fase. |
 | `ID-CP-IPA` | Indonesia · Capaian Pembelajaran IPA | `14. CP IPA.pdf` | [Panduan resmi IPA, Fase D dan E](https://kurikulum.kemendikdasmen.go.id/file/panduan/dokumen/8.%20Final%20Panduan%20Mata%20Pelajaran%20IPA_16_OKT_2025_revisi%204.pdf#page=11). Catat fase, elemen, dan dokumen CP yang dipakai sebelum mengeklaim kesesuaian. |
 | `IB-DP-PHY-2025` | IB Diploma Programme Physics (SL/HL) | `Physics guide Nov24 upadated.pdf` | [Halaman resmi IB DP Physics](https://ibo.org/programmes/diploma-programme/curriculum/sciences/physics/) dan [subject brief, asesmen pertama 2025](https://ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_physics_subject-brief_jan_2022_e.pdf). Brief publik bukan pengganti panduan lengkap untuk pemetaan SL/HL. |
+| `OSN-SMA-FISIKA-2026` | Indonesia · OSN-K/OSN Fisika SMA (2026) | `Silabus OSN SMA 2026.pdf` | [Adendum resmi OSN Dikmen, bagian Fisika](https://pusatprestasinasional.kemendikdasmen.go.id/uploads/lampiran/Adendum%20Panduan%20OSN%202026%20Jenjang%20DIKMEN.pdf#page=61) dan [halaman OSN SMA 2026](https://pusatprestasinasional.kemendikdasmen.go.id/event/riset-dan-inovasi/sma/olimpiade-sains-nasional-2026-2026-sma). Cocokkan tahap lomba; jangan anggap cakupan atau bobot setiap tahap sama. |
+| `OSN-SMP-IPA-2026` | Indonesia · OSN IPA SMP/MTs/Sederajat (2026) | `Panduan OSN SMP Sederajat Tahun 2026 rilis.pdf` | [Halaman resmi OSN SMP 2026](https://pusatprestasinasional.kemendikdasmen.go.id/event/riset-dan-inovasi/smp/olimpiade-sains-nasional-2026-2026-smp), lihat Silabus OSN SMP 2026, panduan, dan adendumnya. Bedakan panduan pelaksanaan dari cakupan materi pada silabus. |
 
-Nama dokumen masukan membantu menemukan referensi asli. Tautan Drive tidak dicantumkan karena akses publik ketujuh file tidak terverifikasi; izin aksesnya tidak diubah. Tautan resmi adalah rujukan publik, bukan klaim bahwa salinannya identik byte demi byte.
+Nama dokumen masukan membantu menemukan referensi asli. Tautan Drive tidak dicantumkan karena akses publik kesembilan file tidak terverifikasi; izin aksesnya tidak diubah. Tautan resmi adalah rujukan publik, bukan klaim bahwa salinannya identik byte demi byte.
 
 ## Cara pakai untuk buku dan video
 
@@ -22,3 +24,7 @@ Nama dokumen masukan membantu menemukan referensi asli. Tautan Drive tidak dican
 4. Hubungkan bab dengan draf video EN/ID dan catat URL YouTube setelah tayang. Jangan menandai draf sebagai selaras dengan kurikulum spesifik sebelum peninjauan.
 
 **Contoh entri awal:** AS Level 9702 · Topik 01, Besaran Fisika dan Satuan → `CAM-9702-25-27` → [ringkasan bab](https://sugeng-riyanto.github.io/ASA-Summaries/topic-01-physical-quantities.html). Pemetaan per learning objective belum dicatat di indeks ini.
+
+## Checklist di Creator Studio
+
+Pemetaan navigasi ada di [`data/syllabi.json`](../data/syllabi.json): Silabus → Topik → Bagian. Ini pengelompokan editorial untuk merencanakan konten, **bukan salinan silabus atau daftar lengkap tujuan resmi**. Cek edisi, tingkat, dan nomor tujuan di dokumen sumber saat menyusun materi. Centang menandai kemajuan pribadi di browser yang sama dan bisa dilepas; centang tidak menandai sertifikasi, keselarasan resmi, atau status tayang. ID bagian yang sudah digunakan harus dipertahankan agar checklist tidak hilang saat indeks ditata ulang.

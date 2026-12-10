@@ -7,7 +7,9 @@
 <title>Creator Lab · Physics Ecosystem</title>
 <link rel="stylesheet" href="/tailwind.css">
 <link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/syllabus.css">
 <script src="/app.js" defer></script>
+<script src="/syllabus.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,11 +32,13 @@
     <span class="sr-only">No connected channels</span>
     <div class="orbit" aria-hidden="true"><span>+</span><b>✦</b><em></em></div>
   </section>
+  <section id="syllabus-board" aria-label="Syllabus checklist"></section>
   <div class="workspace">
     <section class="panel" aria-labelledby="form-title">
       <p class="eyebrow k" data-label="startLabel">01 · BRIEF</p>
       <h2 id="form-title" data-label="createTitle">New content plan</h2>
       <form id="plan-form">
+        <input id="syllabus-section" type="hidden" name="syllabus-section">
         <p class="quiet" data-label="handoff">One brief → Ideas → Packaging → Outline → Production notes → Review</p>
         <label for="chapter" data-label="chapterLabel">Companion chapter</label>
         <select id="chapter" name="chapter">
@@ -49,9 +53,9 @@
         </select>
         <label for="duration" data-label="duration">Target duration</label>
         <select id="duration" name="duration">
-          <option value="60" data-label="oneMinute">1 minute</option>
-          <option value="180" data-label="threeMinutes">3 minutes</option>
-          <option value="300" data-label="fiveMinutes" selected>5 minutes</option>
+          <option value="300" data-label="fiveMinutes">5 minutes · Quick concept</option>
+          <option value="600" data-label="tenMinutes" selected>10 minutes · Deep concept</option>
+          <option value="900" data-label="fifteenMinutes">15 minutes · Practical or multi-step</option>
         </select>
         <label for="angle" data-label="angle">Opening approach</label>
         <select id="angle" name="angle">

@@ -1,9 +1,9 @@
-use crate::{catalog, workflow};
+use crate::{catalog, syllabi, workflow};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 const fn default_duration() -> u32 {
-    300
+    600
 }
 fn default_angle() -> String {
     "prediction".into()
@@ -17,6 +17,7 @@ pub struct Brief {
     pub audience: String,
     pub objective: String,
     pub chapter_id: String,
+    pub syllabus_section_id: String,
 }
 impl Default for Brief {
     fn default() -> Self {
@@ -26,6 +27,7 @@ impl Default for Brief {
             audience: String::new(),
             objective: String::new(),
             chapter_id: String::new(),
+            syllabus_section_id: String::new(),
         }
     }
 }
@@ -34,7 +36,7 @@ impl Brief {
         s.chars().count() <= 160 && !s.chars().any(char::is_control)
     }
     pub fn normalized(mut self) -> Option<Self> {
-        if !matches!(self.duration_seconds, 60 | 180 | 300)
+        if !matches!(self.duration_seconds, 300 | 600 | 900)
             || !matches!(
                 self.angle.as_str(),
                 "prediction" | "demonstration" | "misconception"
@@ -42,6 +44,9 @@ impl Brief {
             || !Self::valid_text(&self.audience)
             || !Self::valid_text(&self.objective)
             || !matches!(self.chapter_id.as_str(), "" | catalog::CHAPTER_ID)
+            || (!self.syllabus_section_id.is_empty()
+                && (self.syllabus_section_id.len() > 100
+                    || syllabi::section(&self.syllabus_section_id).is_none()))
         {
             return None;
         }
@@ -113,12 +118,28 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
     plan["packaging"]["thumbnail_concept"] = json!(image);
     plan["packaging"]["thumbnail_text"] = json!(thumb);
     if let Some(outline) = plan["outline"].as_array_mut() {
-        for beat in outline.iter_mut() {
-            for k in ["start_seconds", "end_seconds"] {
-                if let Some(seconds) = beat[k].as_u64() {
-                    beat[k] = json!(seconds * u64::from(duration) / 300);
-                }
-            }
+        let (intro, closing) = match duration {
+            300 => (15, 20),
+            900 => (30, 60),
+            _ => (30, 45),
+        };
+        let ends = [
+            0,
+            intro,
+            duration * 23 / 100,
+            duration * 58 / 100,
+            duration - closing,
+            duration,
+        ];
+        let sections = if id {
+            ["Pembuka", "Isi", "Isi", "Isi", "Penutup"]
+        } else {
+            ["Introduction", "Main", "Main", "Main", "Closing"]
+        };
+        for (i, beat) in outline.iter_mut().enumerate() {
+            beat["start_seconds"] = json!(ends[i]);
+            beat["end_seconds"] = json!(ends[i + 1]);
+            beat["part"] = json!(sections[i]);
         }
         outline[0]["narration_beat"] = json!(format!("{topic}: {hook}"));
         outline[0]["shot"] = json!(image);
@@ -135,16 +156,43 @@ pub fn run(topic: &str, language: &str, brief: Brief) -> Value {
             outline[1]["narration_beat"] = json!(format!("{beat} {audience}: {}.", brief.audience));
         }
         // Put the answer pause in the timed beat instead of leaving timing to guesswork.
-        outline[3]["answer_pause_seconds"] = json!(if duration == 60 { 3 } else { 5 });
-        if duration == 60 {
-            outline[3]["narration_beat"] = json!(if id {
-                "Tampilkan satu soal singkat, beri jeda tiga detik, lalu jelaskan jawabannya."
+        let pause = if duration == 300 {
+            5
+        } else if duration == 600 {
+            8
+        } else {
+            12
+        };
+        outline[3]["answer_pause_seconds"] = json!(pause);
+        outline[3]["narration_beat"] = json!(if id {
+            format!(
+                "Berikan satu soal dengan situasi baru, beri jeda {pause} detik, lalu bahas alasan dan miskonsepsi."
+            )
+        } else {
+            format!(
+                "Give one transfer question, pause for {pause} seconds, then explain the reasoning and misconception."
+            )
+        });
+        if duration == 900 {
+            outline[2]["narration_beat"] = json!(if id {
+                "Gunakan praktikum, analisis grafik, atau soal bertahap. Jelaskan alasan dan batas metode."
             } else {
-                "Show one quick question, pause for three seconds, then explain the answer."
+                "Use a practical, graph analysis, or a multi-step problem. Explain the reasoning and limits."
             });
         }
     }
-    plan["schema_version"] = json!(2);
+    plan["schema_version"] = json!(3);
+    if let Some(section) = syllabi::section(&brief.syllabus_section_id) {
+        plan["syllabus_reference"] = section;
+    }
+    plan["duration_format"] = json!(match (id, duration) {
+        (true, 300) => "Ringkas",
+        (true, 900) => "Praktikum / soal bertahap",
+        (true, _) => "Konsep mendalam",
+        (false, 300) => "Quick concept",
+        (false, 900) => "Practical / multi-step",
+        (false, _) => "Deep concept",
+    });
     plan["brief"] = json!(brief);
     plan["publication_target"] = catalog::target();
     if let Some(chapter) = catalog::chapter(&brief.chapter_id, language) {
@@ -192,10 +240,11 @@ mod tests {
             "id",
             Brief {
                 angle: "misconception".into(),
-                duration_seconds: 60,
+                duration_seconds: 600,
                 audience: "SMP".into(),
                 objective: "Jelaskan amplitudo.".into(),
                 chapter_id: catalog::CHAPTER_ID.into(),
+                syllabus_section_id: String::new(),
             },
         );
         assert_eq!(a["selected_idea"]["id"], "misconception");
@@ -210,8 +259,10 @@ mod tests {
             assert_eq!(beat["start_seconds"], end);
             end = beat["end_seconds"].as_u64().unwrap();
         }
-        assert_eq!(end, 60);
-        assert_eq!(a["outline"][3]["answer_pause_seconds"], 3);
+        assert_eq!(end, 600);
+        assert_eq!(a["outline"][0]["end_seconds"], 30);
+        assert_eq!(a["outline"][4]["start_seconds"], 555);
+        assert_eq!(a["outline"][3]["answer_pause_seconds"], 8);
         assert_eq!(a["brief"]["audience"], "SMP");
         assert_eq!(a["qa"]["can_publish"], false);
         assert_eq!(a["book_chapter"]["chapter_id"], catalog::CHAPTER_ID);

@@ -1,5 +1,6 @@
 mod catalog;
 mod pipeline;
+mod syllabi;
 mod workflow;
 
 use axum::{
@@ -64,7 +65,7 @@ impl IntoResponse for AppError {
         let (code, error) = match self {
             Self::Invalid => (
                 StatusCode::BAD_REQUEST,
-                "Check topic length (3–160), language (id/en), duration (60/180/300), and brief fields.",
+                "Check topic length (3–160), language (id/en), duration (300/600/900), and brief fields.",
             ),
             Self::Internal => (StatusCode::INTERNAL_SERVER_ERROR, "Storage error."),
             Self::NotFound => (StatusCode::NOT_FOUND, "Draft not found."),
@@ -272,6 +273,9 @@ fn app(store: Store) -> Router {
                 "id_locale": catalog::chapter(catalog::CHAPTER_ID, "id").expect("known chapter")
             }]
         })) }))
+        .route("/syllabus.js", get(|| async { asset("text/javascript; charset=utf-8", include_str!("../web/syllabus.js")) }))
+        .route("/syllabus.css", get(|| async { asset("text/css; charset=utf-8", include_str!("../web/syllabus.css")) }))
+        .route("/api/syllabi", get(|| async { Json(syllabi::index()) }))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
         .layer(DefaultBodyLimit::max(4096))

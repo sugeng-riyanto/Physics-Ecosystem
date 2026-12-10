@@ -4,7 +4,7 @@ const copy = {
   en: {
     chapterLabel: "Companion chapter", standalone: "Standalone video", chapter01: "AS Level 9702 · Topic 01: Physical Quantities", reading: "Read the chapter", previousVideo: "Existing companion video", channel: "Publishing destination", notConnected: "Automatic publishing is not connected.",
     handoff: "One brief → Ideas → Packaging → Outline → Production notes → Review",
-    duration: "Target duration", oneMinute: "1 minute", threeMinutes: "3 minutes", fiveMinutes: "5 minutes",
+    duration: "Target duration", fiveMinutes: "5 minutes · Quick concept", tenMinutes: "10 minutes · Deep concept", fifteenMinutes: "15 minutes · Practical or multi-step",
     angle: "Opening approach", prediction: "Ask for a prediction", demonstration: "Show a demonstration", misconception: "Challenge a misconception",
     audience: "Audience (optional)", objective: "Learning goal (optional)", export: "Export Markdown",
     stages: {brief: "Brief", idea: "Ideas", packaging: "Packaging", outline: "Outline", production: "Production notes", review: "Human review required"},
@@ -21,7 +21,7 @@ const copy = {
   id: {
     chapterLabel: "Bab pendamping", standalone: "Video tanpa bab", chapter01: "AS Level 9702 · Topik 01: Besaran Fisika", reading: "Baca bab", previousVideo: "Video pendamping yang sudah tayang", channel: "Tujuan publikasi", notConnected: "Publikasi otomatis belum terhubung.",
     handoff: "Satu brief → Ide → Kemasan → Outline → Catatan produksi → Tinjauan",
-    duration: "Target durasi", oneMinute: "1 menit", threeMinutes: "3 menit", fiveMinutes: "5 menit",
+    duration: "Target durasi", fiveMinutes: "5 menit · Ringkas", tenMinutes: "10 menit · Konsep mendalam", fifteenMinutes: "15 menit · Praktikum atau soal bertahap",
     angle: "Cara membuka", prediction: "Minta prediksi", demonstration: "Tampilkan demonstrasi", misconception: "Bahas miskonsepsi",
     audience: "Audiens (opsional)", objective: "Tujuan belajar (opsional)", export: "Unduh Markdown",
     stages: {brief: "Brief", idea: "Ide", packaging: "Kemasan", outline: "Outline", production: "Catatan produksi", review: "Perlu tinjauan manusia"},
@@ -92,7 +92,9 @@ function editMode(plan) {
   $("topic").value = plan?.topic ?? "";
   if (plan) $("language").value = plan.language;
   const brief = plan?.plan?.brief;
-  $("duration").value = String(brief?.duration_seconds ?? 300);
+  $("duration").value = [300, 600, 900].includes(brief?.duration_seconds) ? String(brief.duration_seconds) : "600";
+  $("syllabus-section").value = brief?.syllabus_section_id ?? "";
+  $("syllabus-section").dispatchEvent(new Event("change"));
   $("angle").value = brief?.angle ?? "prediction";
   $("audience").value = brief?.audience ?? "";
   $("chapter").value = brief?.chapter_id ?? "";
@@ -132,8 +134,9 @@ function exportPlan(plan) {
       plain(data.book_chapter.existing_video_for_language), ""] : []),
     ...(data.publication_target ? [dictionary().channel + ": " + plain(data.publication_target.channel_name),
       dictionary().notConnected, ""] : []),
+    ...(data.syllabus_reference ? [plain(data.syllabus_reference.syllabus) + " · " + plain(data.syllabus_reference.topic) + " · " + plain(data.syllabus_reference.section), plain(data.syllabus_reference.source_url), ""] : []),
     "## " + prettyName("outline"), "",
-    ...(data.outline ?? []).map(beat => "- " + beat.start_seconds + "–" + beat.end_seconds + " s: " + plain(beat.narration_beat) + " / " + plain(beat.shot)),
+    ...(data.outline ?? []).map(beat => "- " + beat.start_seconds + "–" + beat.end_seconds + " s: " + (beat.part ? plain(beat.part) + " · " : "") + plain(beat.narration_beat) + " / " + plain(beat.shot)),
     "", "## " + prettyName("production"), "",
     ...Object.values(data.production ?? {}).filter(v => typeof v === "string").map(v => "- " + plain(v)),
     "", "## " + prettyName("qa"), "",
@@ -178,6 +181,10 @@ function renderPlans(openId) {
     const data = plan.plan;
     const sections = data && ["ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
     content.append(actions);
+    if (data?.syllabus_reference) {
+      const ref = data.syllabus_reference;
+      content.append(node("p", ref.syllabus + " · " + ref.topic + " · " + ref.section, "quiet"));
+    }
     const chapter = data?.book_chapter;
     if (chapter) {
       const row = node("div", undefined, "chapter-links");
@@ -290,7 +297,7 @@ $("plan-form").addEventListener("submit", async event => {
       method: isEdit ? "PUT" : "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ topic, language: $("language").value, brief: {
         duration_seconds: Number($("duration").value), angle: $("angle").value,
-        audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value,
+        audience: $("audience").value, objective: $("objective").value, chapter_id: $("chapter").value, syllabus_section_id: $("syllabus-section").value,
       }}),
     });
     const created = result?.id != null ? result : result?.record;

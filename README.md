@@ -6,7 +6,7 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 ## Referensi kurikulum
 
-[Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) mencatat sumber Cambridge, Kurikulum Indonesia, dan IB untuk pemetaan buku dan video pendamping.
+[Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) mencakup Cambridge, Kurikulum Indonesia, IB, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
 
 ## Jalankan di laptop
 
@@ -16,7 +16,7 @@ Butuh Rust (lihat `rust-toolchain.toml`) dan compiler C untuk dependensi native.
 cargo run --locked
 ```
 
-Buka **http://127.0.0.1:8080**. Coba topik **Besaran Fisika dan Satuan**, pilih Bahasa Indonesia, durasi, dan cara membuka. Pilih bab pendamping dari katalog, lalu tambahkan audiens serta tujuan belajar bila perlu. Satu brief mengisi semua tahap; buka hasilnya untuk meninjau dan mengunduh Markdown. Mode default menyimpan maksimal 100 draf di memori; isinya hilang saat aplikasi dihentikan. **Jangan ekspos server demo ini ke internet**, karena belum memiliki login maupun RBAC.
+Buka **http://127.0.0.1:8080**. Coba topik **Besaran Fisika dan Satuan**, pilih Bahasa Indonesia, durasi 5/10/15 menit (default 10), dan cara membuka. Pilih bab pendamping dari katalog, lalu tambahkan audiens serta tujuan belajar bila perlu. Satu brief mengisi semua tahap; buka hasilnya untuk meninjau dan mengunduh Markdown. Mode default menyimpan maksimal 100 draf di memori; isinya hilang saat aplikasi dihentikan. **Jangan ekspos server demo ini ke internet**, karena belum memiliki login maupun RBAC.
 
 Untuk mengubah frontend:
 
@@ -40,9 +40,10 @@ TEST_DATABASE_URL=postgresql://localhost/physics_ecosystem_test cargo test --loc
 
 ### API lokal
 
+- `GET /api/syllabi`: indeks topik/bagian dari sembilan silabus atau panduan.
 - `GET /api/catalog`: satu bab percontohan dengan video EN/ID dan tujuan kanal yang sudah ditetapkan, tanpa akses publikasi.
 - `GET /health`: liveness aplikasi, bukan pemeriksaan dependensi.
-- `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`). Opsional: objek `brief` dengan `duration_seconds` (60/180/300), `angle` (`prediction`, `demonstration`, `misconception`), `audience`, `objective`, serta `chapter_id` dari katalog. Data lama dan permintaan tanpa `brief` tetap didukung.
+- `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`). Opsional: objek `brief` dengan `duration_seconds` (300/600/900), `angle` (`prediction`, `demonstration`, `misconception`), `audience`, `objective`, serta `chapter_id` dari katalog atau `syllabus_section_id` dari daftar silabus. Data lama dan permintaan tanpa `brief` tetap didukung.
 - `GET /api/plans`: 100 draf terbaru.
 - `GET /api/plans/{id}`, `PUT /api/plans/{id}` dengan bentuk data yang sama, `DELETE /api/plans/{id}`: baca, regenerasi, dan hapus draf.
 
