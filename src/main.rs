@@ -1,3 +1,4 @@
+mod pipeline;
 mod workflow;
 
 use axum::{
@@ -46,6 +47,8 @@ impl Default for Store {
 struct Input {
     topic: String,
     language: String,
+    #[serde(default)]
+    brief: pipeline::Brief,
 }
 
 #[derive(Debug)]
@@ -60,7 +63,7 @@ impl IntoResponse for AppError {
         let (code, error) = match self {
             Self::Invalid => (
                 StatusCode::BAD_REQUEST,
-                "Topic must have 3–160 characters; language must be id or en.",
+                "Check topic length (3–160), language (id/en), duration (60/180/300), and brief fields.",
             ),
             Self::Internal => (StatusCode::INTERNAL_SERVER_ERROR, "Storage error."),
             Self::NotFound => (StatusCode::NOT_FOUND, "Draft not found."),
@@ -83,7 +86,8 @@ fn validate(input: Input) -> Result<(String, String, Value), AppError> {
     {
         return Err(AppError::Invalid);
     }
-    let plan = workflow::build_plan(&topic, &input.language);
+    let brief = input.brief.normalized().ok_or(AppError::Invalid)?;
+    let plan = pipeline::run(&topic, &input.language, brief);
     Ok((topic, input.language, plan))
 }
 

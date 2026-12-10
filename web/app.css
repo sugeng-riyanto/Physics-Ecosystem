@@ -45,3 +45,5 @@ form>label:not(:first-child){margin-top:8px}
 @media (max-width:400px){.top-inner{gap:9px}.top-end{gap:5px}.badge{font-size:.7rem}.subtle{padding-inline:8px}.hero{margin-top:16px}}
 
 .plan-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.plan-body h3{font-weight:750;margin-top:1rem;color:inherit}
+
+.plan-body .pipeline-steps{list-style:none;display:flex;gap:.42rem;flex-wrap:wrap;padding:0;margin:0 0 1rem}.plan-body .pipeline-steps li{font-size:.8rem;padding:.3rem .58rem;margin:0;border-radius:1rem;background:#e7f4f7;color:#133044}.plan-body .pipeline-steps li.review{background:#fef1cc;color:#603d00}

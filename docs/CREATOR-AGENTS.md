@@ -6,10 +6,10 @@
 | --- | --- | --- |
 | Ide | Tiga sudut untuk satu topik | Berbasis aturan; bukan estimasi permintaan |
 | Packaging | Judul, varian, arahan thumbnail, deskripsi | Tidak ada skor CTR atau rekomendasi yang diklaim dari data |
-| Outline | Lima bagian bertimestamp, shot list, jeda latihan | Belum menulis naskah penuh, suara, maupun render video |
+| Outline | Lima bagian bertimestamp (1/3/5 menit), shot list, jeda latihan | Belum menulis naskah penuh, suara, maupun render video |
 | QA | Daftar cek fakta, hak aset, aksesibilitas, persetujuan | Pemeriksaan manusia belum digantikan |
 
-Alur: **topik → ide → packaging → outline → draf untuk ditinjau**. UI dan API memakai data yang sama. Antarmuka bahasa draf EN/ID tidak memerlukan layanan eksternal.
+Alur: **brief → ide → packaging → outline → catatan produksi → review manusia**. Pilihan pembuka menentukan ide, judul, thumbnail, serta adegan pertama. Durasi mengatur timeline, termasuk jeda soal. Satu draf menyimpan hasil dan tahapan, dapat diedit atau diekspor ke Markdown. Tahap produksi hanya menyiapkan arahan; tidak membuat narasi, media, atau unggahan. UI dan API memakai data yang sama. Antarmuka bahasa draf EN/ID tidak memerlukan layanan eksternal.
 
 ## Tahap berikutnya, urut menurut manfaat
 

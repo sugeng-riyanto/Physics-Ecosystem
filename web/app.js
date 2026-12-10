@@ -2,6 +2,11 @@
 
 const copy = {
   en: {
+    handoff: "One brief → Ideas → Packaging → Outline → Production notes → Review",
+    duration: "Target duration", oneMinute: "1 minute", threeMinutes: "3 minutes", fiveMinutes: "5 minutes",
+    angle: "Opening approach", prediction: "Ask for a prediction", demonstration: "Show a demonstration", misconception: "Challenge a misconception",
+    audience: "Audience (optional)", objective: "Learning goal (optional)", export: "Export Markdown",
+    stages: {brief: "Brief", idea: "Ideas", packaging: "Packaging", outline: "Outline", production: "Production notes", review: "Human review required"},
     demo: "Local demo", eyebrow: "CREATOR LAB · WORKSPACE 01", hero: "From lesson to video.",
     intro: "Turn a physics topic into ideas, packaging, a shot outline, and a review checklist in one pass.",
     startLabel: "01 · BRIEF", createTitle: "New content plan", topicLabel: "Physics topic", placeholder: "e.g. Why does a pendulum keep time?",
@@ -13,6 +18,11 @@ const copy = {
     ready: "Ready", draft: "Draft", completed: "Completed", pending: "Pending",
   },
   id: {
+    handoff: "Satu brief → Ide → Kemasan → Outline → Catatan produksi → Tinjauan",
+    duration: "Target durasi", oneMinute: "1 menit", threeMinutes: "3 menit", fiveMinutes: "5 menit",
+    angle: "Cara membuka", prediction: "Minta prediksi", demonstration: "Tampilkan demonstrasi", misconception: "Bahas miskonsepsi",
+    audience: "Audiens (opsional)", objective: "Tujuan belajar (opsional)", export: "Unduh Markdown",
+    stages: {brief: "Brief", idea: "Ide", packaging: "Kemasan", outline: "Outline", production: "Catatan produksi", review: "Perlu tinjauan manusia"},
     demo: "Demo lokal", eyebrow: "CREATOR LAB · RUANG KERJA 01", hero: "Dari materi ke video.",
     intro: "Ubah topik fisika menjadi ide konten, kemasan video, rancangan adegan, dan daftar periksa dalam satu langkah.",
     startLabel: "01 · BRIEF", createTitle: "Rencana konten baru", topicLabel: "Topik fisika", placeholder: "Contoh: Mengapa bandul bisa mengukur waktu?",
@@ -25,8 +35,8 @@ const copy = {
   },
 };
 const keyLabels = {
-  en: { ideas: "Ideas", packaging: "Packaging", outline: "Script outline", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
-  id: { ideas: "Ide konten", packaging: "Kemasan video", outline: "Rancangan naskah", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
+  en: { ideas: "Ideas", packaging: "Packaging", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
+  id: { ideas: "Ide konten", packaging: "Kemasan video", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
 };
 const $ = id => document.getElementById(id);
 let locale = "en", currentStatus = [], plans = [], fetchRevision = 0, busy = false, editingId = null;
@@ -79,6 +89,11 @@ function editMode(plan) {
   editingId = plan?.id ?? null;
   $("topic").value = plan?.topic ?? "";
   if (plan) $("language").value = plan.language;
+  const brief = plan?.plan?.brief;
+  $("duration").value = String(brief?.duration_seconds ?? 300);
+  $("angle").value = brief?.angle ?? "prediction";
+  $("audience").value = brief?.audience ?? "";
+  $("objective").value = brief?.objective ?? "";
   $("cancel-edit").hidden = editingId === null;
   $("submit-plan").querySelector("[data-label]").textContent = dictionary()[editingId === null ? "run" : "update"];
   if (plan) $("topic").focus();
@@ -100,6 +115,29 @@ async function deletePlan(plan) {
     busy = false;
     $("refresh-plans").disabled = false;
   }
+}
+
+function exportPlan(plan) {
+  const data = plan.plan;
+  const plain = value => String(value ?? "").replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]);
+  const pack = data.packaging ?? {};
+  const out = [
+    "# " + plain(pack.title || plan.topic),
+    "", dictionary().boundary, "", "## " + prettyName("packaging"),
+    plain(pack.description), "", plain(pack.thumbnail_concept), "",
+    "## " + prettyName("outline"), "",
+    ...(data.outline ?? []).map(beat => "- " + beat.start_seconds + "–" + beat.end_seconds + " s: " + plain(beat.narration_beat) + " / " + plain(beat.shot)),
+    "", "## " + prettyName("production"), "",
+    ...Object.values(data.production ?? {}).filter(v => typeof v === "string").map(v => "- " + plain(v)),
+    "", "## " + prettyName("qa"), "",
+    ...(data.qa?.checklist ?? []).map(x => "- [ ] " + plain(x.label)), "",
+  ].join("\n");
+  const url = URL.createObjectURL(new Blob([out], {type: "text/markdown;charset=utf-8"}));
+  const download = node("a");
+  download.download = "creator-studio-" + Number(plan.id) + ".md";
+  download.href = url;
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
 }
 
 function renderPlans(openId) {
@@ -124,13 +162,23 @@ function renderPlans(openId) {
     const actions = node("div", undefined, "plan-actions");
     const edit = node("button", dictionary().edit, "subtle");
     const remove = node("button", dictionary().delete, "subtle");
-    edit.type = remove.type = "button";
+    const download = node("button", dictionary().export, "subtle");
+    edit.type = remove.type = download.type = "button";
     edit.addEventListener("click", () => { if (!busy) editMode(plan); });
     remove.addEventListener("click", () => void deletePlan(plan));
-    actions.append(edit, remove);
+    download.addEventListener("click", () => exportPlan(plan));
+    actions.append(edit, download, remove);
     const data = plan.plan;
-    const sections = data && ["ideas", "packaging", "outline", "qa"].filter(k => data[k] !== undefined);
+    const sections = data && ["ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
     content.append(actions);
+    if (Array.isArray(data?.pipeline)) {
+      const steps = node("ol", undefined, "pipeline-steps");
+      for (const step of data.pipeline) {
+        const label = dictionary().stages[step.stage] ?? step.stage;
+        steps.append(node("li", label, step.state === "needs_human_review" ? "review" : ""));
+      }
+      content.append(steps);
+    }
     if (sections?.length) {
       for (const key of sections) {
         content.append(node("h3", prettyName(key)), renderValue(data[key]));
@@ -213,7 +261,10 @@ $("plan-form").addEventListener("submit", async event => {
     const url = isEdit ? "/api/plans/" + encodeURIComponent(editingId) : "/api/plans";
     const result = await api(url, {
       method: isEdit ? "PUT" : "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ topic, language: $("language").value }),
+      body: JSON.stringify({ topic, language: $("language").value, brief: {
+        duration_seconds: Number($("duration").value), angle: $("angle").value,
+        audience: $("audience").value, objective: $("objective").value,
+      }}),
     });
     const created = result?.id != null ? result : result?.record;
     if (created?.id != null) {

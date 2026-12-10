@@ -12,7 +12,7 @@ Butuh Rust (lihat `rust-toolchain.toml`) dan compiler C untuk dependensi native.
 cargo run --locked
 ```
 
-Buka **http://127.0.0.1:8080**. Coba topik **Besaran Fisika dan Satuan**, pilih Bahasa Indonesia, lalu buat rencana. Mode default menyimpan maksimal 100 draf di memori; isinya hilang saat aplikasi dihentikan. **Jangan ekspos server demo ini ke internet**, karena belum memiliki login maupun RBAC.
+Buka **http://127.0.0.1:8080**. Coba topik **Besaran Fisika dan Satuan**, pilih Bahasa Indonesia, durasi, dan cara membuka. Tambahkan audiens serta tujuan belajar bila perlu. Satu brief mengisi semua tahap; buka hasilnya untuk meninjau dan mengunduh Markdown. Mode default menyimpan maksimal 100 draf di memori; isinya hilang saat aplikasi dihentikan. **Jangan ekspos server demo ini ke internet**, karena belum memiliki login maupun RBAC.
 
 Untuk mengubah frontend:
 
@@ -37,7 +37,7 @@ TEST_DATABASE_URL=postgresql://localhost/physics_ecosystem_test cargo test --loc
 ### API lokal
 
 - `GET /health`: liveness aplikasi, bukan pemeriksaan dependensi.
-- `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`).
+- `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`). Opsional: objek `brief` dengan `duration_seconds` (60/180/300), `angle` (`prediction`, `demonstration`, `misconception`), `audience`, dan `objective`. Data lama dan permintaan tanpa `brief` tetap didukung.
 - `GET /api/plans`: 100 draf terbaru.
 - `GET /api/plans/{id}`, `PUT /api/plans/{id}` dengan bentuk data yang sama, `DELETE /api/plans/{id}`: baca, regenerasi, dan hapus draf.
 
