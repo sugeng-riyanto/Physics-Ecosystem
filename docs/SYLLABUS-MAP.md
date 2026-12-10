@@ -1,21 +1,24 @@
 # Physics Ecosystem | Syllabus Map
 
-This is an original production map for books and videos, not an official syllabus transcription or a certified learning-outcome crosswalk. Use the official source for exact scope, wording, level, and examination year. Cambridge and IB entries are in English; Kurikulum Indonesia and OSN entries are in Bahasa Indonesia.
+This is an original production map for books and videos, not an official syllabus transcription or a certified learning-outcome crosswalk. Use the official source for exact scope, wording, level, and examination year. Cambridge, IB and CSCA entries are in English; Kurikulum Indonesia and OSN entries are in Bahasa Indonesia.
 
 Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks are personal progress stored in Creator Studio, not in this file.
 
+Practical preparation is a set of original teaching activities. Check the assessment route; classroom demos and enrichment are not automatically exam requirements.
+
 | Programme | Language | Topics | Sections |
 | --- | --- | ---: | ---: |
-| [Cambridge Lower Secondary Science 0893](#cam-0893-fw) | EN | 5 | 15 |
-| [Cambridge IGCSE Physics 0625 (2026–2028)](#cam-0625-26-28) | EN | 6 | 19 |
-| [Cambridge AS & A Level Physics 9702 (2025–2027)](#cam-9702-25-27) | EN | 7 | 29 |
-| [IB Diploma Programme Physics (SL/HL, first assessment 2025)](#ib-dp-phy-2025) | EN | 6 | 20 |
-| [Kurikulum Indonesia · CP IPA SMP (Fase D)](#id-cp-ipa) | ID | 5 | 16 |
-| [Kurikulum Indonesia · CP Fisika SMA/MA](#id-cp-fisika) | ID | 5 | 18 |
-| [K13 · KI/KD Fisika SMA/MA (2018, historis)](#id-k13-fisika-2018) | ID | 3 | 12 |
-| [TKA Fisika SMA/MA/Sederajat](#id-tka-fisika) | ID | 6 | 29 |
-| [OSN 2026 · IPA SMP/MTs/Sederajat](#osn-smp-ipa-2026) | ID | 6 | 18 |
-| [OSK/OSN 2026 · Fisika SMA](#osn-sma-fisika-2026) | ID | 6 | 19 |
+| [Cambridge Lower Secondary Science 0893](#cam-0893-fw) | EN | 6 | 19 |
+| [Cambridge IGCSE Physics 0625 (2026–2028)](#cam-0625-26-28) | EN | 7 | 25 |
+| [Cambridge AS & A Level Physics 9702 (2025–2027)](#cam-9702-25-27) | EN | 8 | 34 |
+| [IB Diploma Programme Physics (SL/HL, first assessment 2025)](#ib-dp-phy-2025) | EN | 7 | 24 |
+| [CSCA Physics (2025 Edition)](#csca-physics-2025) | EN | 6 | 22 |
+| [Kurikulum Indonesia · CP IPA SMP (Fase D)](#id-cp-ipa) | ID | 6 | 20 |
+| [Kurikulum Indonesia 2025 · Fisika Fase F (SMA/MA)](#id-cp-fisika) | ID | 6 | 33 |
+| [K13 · KI/KD Fisika SMA/MA (2018, historis)](#id-k13-fisika-2018) | ID | 4 | 15 |
+| [TKA Fisika SMA/MA/Sederajat](#id-tka-fisika) | ID | 7 | 32 |
+| [OSN 2026 · IPA SMP/MTs/Sederajat](#osn-smp-ipa-2026) | ID | 7 | 21 |
+| [OSK/OSN 2026 · Fisika SMA](#osn-sma-fisika-2026) | ID | 7 | 22 |
 
 <a id="cam-0893-fw"></a>
 ## Cambridge Lower Secondary Science 0893
@@ -51,6 +54,21 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 1. Earth, the Moon, and the Solar System
 2. Resources and the impact of human activity
 3. Use a model to explain a repeating sky pattern
+
+### 6. Practical enquiry · Thinking and Working Scientifically
+
+1. Fair test: ramp and toy car
+   - **Task:** Vary ramp height, keep the same car and surface, and repeat the run.
+   - **Evidence:** Identify the control variables, record results and compare repeats.
+2. Measure density with mass and displacement
+   - **Task:** Use a balance and water displacement to find the density of a safe solid.
+   - **Evidence:** Record measurements and units and explain why a fully submerged object is needed.
+3. Investigate a low-voltage circuit
+   - **Task:** Compare lamp brightness with dry-cell circuits or a simulation.
+   - **Evidence:** Draw the circuit and explain how the changed component affected the observation.
+4. Investigate cooling
+   - **Task:** Compare cooling in two containers with the same starting conditions; use warm water and supervision or supplied data.
+   - **Evidence:** Plot temperature against time and identify a measurement limitation.
 
 
 <a id="cam-0625-26-28"></a>
@@ -94,6 +112,27 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 1. Earth, the Moon, and the Solar System
 2. Stars, galaxies, and cosmological evidence
 3. Use observations to compare models of stellar evolution
+
+### 7. Experimental skills · Paper 5 and Paper 6
+
+1. Read scales and record repeated measurements
+   - **Task:** Measure a strip or cylinder and compare readings from appropriate instruments.
+   - **Evidence:** Show units and justified precision; explain the effect of a zero error.
+2. Mechanics: measure an oscillation or balance a rule
+   - **Task:** Use a tabletop pendulum or balance a supported metre rule with small masses.
+   - **Evidence:** Record measurements, graph a relationship and estimate a slope with units.
+3. Thermal physics: compare cooling rates
+   - **Task:** Record a cooling curve using safe warm water or a supplied dataset.
+   - **Evidence:** Explain fair conditions and compare readings or graph gradients.
+4. Electricity: current and voltage
+   - **Task:** Use a low-voltage circuit to measure potential difference and current across a resistor.
+   - **Evidence:** Draw the circuit and use readings to determine resistance.
+5. Optics: ray tracing, reflection or refraction
+   - **Task:** Use a safe ray box under supervision or trace rays from a supplied diagram.
+   - **Evidence:** Mark the normal, measure angles and identify a source of uncertainty.
+6. Paper 6: plan and evaluate from a diagram or data
+   - **Task:** Use an original apparatus sketch and data table to plan a fair investigation on paper.
+   - **Evidence:** State control variables and measurements, interpret the pattern and propose a specific improvement.
 
 
 <a id="cam-9702-25-27"></a>
@@ -151,6 +190,24 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 4. Radioactive decay and mass–energy in nuclear reactions
 5. Use physical evidence to compare astronomical models
 
+### 8. Experimental skills · AS Paper 3 and A Level Paper 5
+
+1. AS Paper 3: measurement, repeats and precision
+   - **Task:** Use a ruler, caliper or timer on a safe setup and record repeated measurements.
+   - **Evidence:** Report appropriate significant figures, uncertainties and units.
+2. AS Paper 3: plot a line and find its gradient
+   - **Task:** Collect spring-extension or pendulum data and choose sensible graph scales.
+   - **Evidence:** Show data points, a best-fit line, gradient and units.
+3. AS Paper 3: evaluate an experimental method
+   - **Task:** Compare two ways to determine a motion or equilibrium quantity from a supervised setup.
+   - **Evidence:** Describe one specific limitation and a practical improvement.
+4. A Level Paper 5: design an investigation on paper
+   - **Task:** Use a testable relationship to choose variables, apparatus, ranges, safety checks and a recording method.
+   - **Evidence:** Produce a clear annotated diagram and a repeatable plan.
+5. A Level Paper 5: linearise data and evaluate uncertainty
+   - **Task:** Use supplied data to choose transformed axes and compare acceptable lines.
+   - **Evidence:** Infer a parameter, give its uncertainty and evaluate the conclusion.
+
 
 <a id="ib-dp-phy-2025"></a>
 ## IB Diploma Programme Physics (SL/HL, first assessment 2025)
@@ -195,6 +252,75 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 2. Analysis, evaluation, and communication
 3. Use uncertainty and assumptions to judge an investigation
 
+### 7. Experimental programme · SL/HL and scientific investigation
+
+1. Research design and pilot study
+   - **Task:** Write a focused original question; trial one setup and justify the method and data range.
+   - **Evidence:** Explain controls, repeats, safety and why the measurements address the question.
+2. Data collection and analysis
+   - **Task:** Collect or appropriately source data; compare a graph or model with observed values.
+   - **Evidence:** Show transparent processing, units and treatment of uncertainty.
+3. Conclusion and evaluation
+   - **Task:** Compare results with an expected model or accepted context.
+   - **Evidence:** Make an evidence-based conclusion, evaluate limitations and propose specific improvements.
+4. Classroom investigation: motion, circuits or thermal transfer
+   - **Task:** Select a safe example consistent with the SL/HL topic and available instruments or a simulation.
+   - **Evidence:** Separate observation from inference and explain one limitation of the model.
+
+
+<a id="csca-physics-2025"></a>
+## CSCA Physics (2025 Edition)
+
+[Official source](https://admission.zstu.edu.cn/upfile/csca/CSCA%20Physics%20Examination%20Syllabus-2025.pdf)
+
+### 1. Mechanics
+
+1. Interpret motion graphs for constant acceleration and free fall
+2. Use a force diagram to predict acceleration
+3. Track impulse and momentum through a collision
+4. Explain energy changes using work and conservation
+5. Connect circular motion with gravitational attraction
+6. Compare oscillation and travelling-wave behaviour
+
+### 2. Electromagnetism
+
+1. Relate electric force, field and potential
+2. Compare current and voltage in DC series and parallel networks
+3. Predict magnetic forces on charges and current-carrying wires
+4. Use flux changes to explain induced voltage and its direction
+
+### 3. Thermodynamics
+
+1. Explain gas pressure with a particle model
+2. Use pressure, volume and temperature data for an ideal gas
+3. Account for heat, work and internal-energy changes
+
+### 4. Optics
+
+1. Use ray diagrams to explain reflection and refraction
+2. Explain fringe patterns using interference and diffraction
+
+### 5. Modern Physics
+
+1. Interpret a photoelectric-effect threshold or graph
+2. Connect energy levels with atomic structure
+3. Use basic models of nuclei and radioactive processes
+
+### 6. Experimental thinking · enrichment for the written exam
+
+1. Mechanics: read motion evidence
+   - **Task:** Use tracking data or a motion graph to compare acceleration and force predictions.
+   - **Evidence:** Choose the supported interpretation and reject one distractor.
+2. Electromagnetism: interpret circuit or flux data
+   - **Task:** Use a dry-cell circuit or simulated data to compare DC resistance or induced voltage.
+   - **Evidence:** Relate a graph trend to an applicable law and check the sign.
+3. Thermodynamics: infer gas behaviour
+   - **Task:** Use supplied pressure, volume and temperature readings to compare two processes.
+   - **Evidence:** Distinguish observed trends from the assumptions of an ideal-gas model.
+4. Optics and modern physics: analyse original diagrams or data
+   - **Task:** Use a ray sketch, an interference simulation or photoelectric-effect data; no source exposure is needed.
+   - **Evidence:** Identify the evidence for refraction, wave behaviour or a photoelectric threshold.
+
 
 <a id="id-cp-ipa"></a>
 ## Kurikulum Indonesia · CP IPA SMP (Fase D)
@@ -232,17 +358,33 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 2. Lingkungan dan mitigasi perubahan iklim
 3. Pakai model untuk menjelaskan fase Bulan atau gerhana
 
+### 6. Praktikum IPA terpadu · Fase D dan IPA Fase E
+
+1. Ukur massa, volume, dan massa jenis
+   - **Aktivitas:** Bandingkan cara mengukur volume benda beraturan dan benda kecil tak beraturan.
+   - **Bukti:** Catat hasil bersatuan dan jelaskan keterbatasan satu metode.
+2. Selidiki pengaruh gaya pada gerak
+   - **Aktivitas:** Uji gerak mobil mainan dengan mengubah kemiringan lintasan secara terkontrol.
+   - **Bukti:** Sajikan hasil berulang dan jelaskan hubungan variabel.
+3. Amati perpindahan kalor
+   - **Aktivitas:** Bandingkan penurunan suhu air hangat pada dua wadah yang aman atau tafsirkan data latihan.
+   - **Bukti:** Buat grafik dan jelaskan syarat perbandingan yang adil.
+4. Uji rangkaian dan sifat cahaya
+   - **Aktivitas:** Amati rangkaian baterai rendah tegangan atau bayangan cermin datar.
+   - **Bukti:** Buat skema berlabel, laporkan pengamatan, dan bedakan fakta dari dugaan.
+
 
 <a id="id-cp-fisika"></a>
-## Kurikulum Indonesia · CP Fisika SMA/MA
+## Kurikulum Indonesia 2025 · Fisika Fase F (SMA/MA)
 
-[Sumber resmi](https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/sd-sma/fisika/)
+[Sumber resmi](https://repositori.kemendikdasmen.go.id/33601/)
 
 ### 1. Keterampilan proses
 
 1. Pengukuran dan perencanaan penyelidikan
 2. Analisis data dan komunikasi hasil
 3. Tafsirkan gradien, satuan, dan ketidakpastian hasil
+4. Prediksi, uji variabel terkontrol, dan refleksi hasil penyelidikan
 
 ### 2. Gerak dan gaya
 
@@ -250,6 +392,8 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 2. Momentum, energi, dan penerapan mekanika
 3. Gunakan diagram gaya dan grafik gerak
 4. Pilih model konservasi energi atau momentum
+5. Gravitasi dan hubungan antara gaya dan gerak orbit
+6. Dinamika rotasi dan kesetimbangan benda tegar
 
 ### 3. Fluida dan termal
 
@@ -257,12 +401,15 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 2. Kalor dan termodinamika
 3. Terapkan model tekanan, gaya apung, atau kontinuitas
 4. Bandingkan model perpindahan kalor
+5. Rancang model penerapan fluida dan uji kinerjanya
+6. Jelaskan fenomena perubahan iklim menggunakan perpindahan energi
 
 ### 4. Getaran dan gelombang
 
 1. Gelombang mekanik dan superposisi
 2. Bunyi dan penerapan gelombang
 3. Jelaskan resonansi dan batas pendekatan model
+4. Selidiki hubungan frekuensi, panjang gelombang, dan laju rambat
 
 ### 5. Kelistrikan, magnet, dan fisika modern
 
@@ -270,6 +417,28 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 2. Kuantum, teknologi modern, dan dasar digital
 3. Bedakan medan, gaya, dan sumber induksi
 4. Pilih contoh penerapan fisika modern atau teknologi digital
+5. Evaluasi rangkaian DC dengan data tegangan, arus, dan daya
+6. Hubungkan induksi dan gelombang elektromagnetik dengan teknologi
+7. Analisis peran dualisme gelombang–partikel dalam contoh teknologi
+8. Bandingkan sinyal analog dan digital serta rancang sistem input–proses–output
+
+### 6. Proyek dan praktikum · Fisika Fase F 2025
+
+1. Gerak, gaya dan kesetimbangan
+   - **Aktivitas:** Ambil data gerak atau uji keseimbangan penggaris dengan beban kecil.
+   - **Bukti:** Bandingkan prediksi model dengan grafik atau pengukuran.
+2. Prinsip fluida dalam sebuah karya
+   - **Aktivitas:** Rancang model apung sederhana, uji dengan variasi beban, lalu perbaiki hasilnya.
+   - **Bukti:** Dokumentasikan kriteria fungsi, data uji dan alasan perbaikan.
+3. Kalor, perubahan iklim, dan evaluasi bukti
+   - **Aktivitas:** Bandingkan data pendinginan atau model keseimbangan energi dengan data yang disediakan.
+   - **Bukti:** Jelaskan apa yang didukung bukti dan batas analogi terhadap iklim.
+4. Gelombang dan resonansi
+   - **Aktivitas:** Uji pola gelombang menggunakan tali atau simulasi dan ubah satu variabel.
+   - **Bukti:** Hubungkan pola dengan frekuensi dan panjang gelombang.
+5. Listrik, induksi, dan sistem digital
+   - **Aktivitas:** Uji rangkaian tegangan rendah, data induksi, atau tabel kebenaran sistem sederhana.
+   - **Bukti:** Jelaskan masukan, keluaran, kecocokan model dan batas pengujian.
 
 
 <a id="id-k13-fisika-2018"></a>
@@ -297,6 +466,18 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 2. Relativitas, kuantum, teknologi digital, dan nuklir
 3. Bedakan rangkaian arus searah dan bolak-balik
 4. Hubungkan model kuantum, inti, dan aplikasi teknologi
+
+### 4. Praktikum menurut KD keterampilan · rujukan K13
+
+1. Kelas X: gerak dan pengukuran
+   - **Aktivitas:** Ambil data posisi terhadap waktu atau waktu tempuh benda pada lintasan pendek.
+   - **Bukti:** Sajikan data dalam tabel/grafik dan pilih model yang sesuai.
+2. Kelas XI: fluida, kalor atau gelombang
+   - **Aktivitas:** Gunakan model benda terapung, data kalor, atau gelombang pada tali.
+   - **Bukti:** Jelaskan variabel, laporan hasil dan penerapan dengan merujuk KD yang dipilih.
+3. Kelas XII: rangkaian, induksi atau data fisika modern
+   - **Aktivitas:** Uji baterai dan resistor, atau tafsirkan data asli/simulasi induksi atau kuantum.
+   - **Bukti:** Dokumentasikan prosedur/data dan berikan kesimpulan yang sesuai bukti.
 
 
 <a id="id-tka-fisika"></a>
@@ -351,6 +532,18 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 4. Kapasitansi dan energi pada rangkaian kapasitor
 5. Rangkaian DC seri–paralel, Hukum Ohm dan Kirchhoff, serta daya
 
+### 7. Keterampilan proses · stimulus pada tes tertulis
+
+1. Baca alat ukur dan laporkan angka penting
+   - **Aktivitas:** Gunakan gambar skala jangka sorong, mikrometer atau neraca dari contoh orisinal.
+   - **Bukti:** Pilih hasil ukur yang sesuai alat, skala dan aturan angka penting.
+2. Tafsirkan data pengukuran dan grafik
+   - **Aktivitas:** Gunakan grafik gerak, data kalor atau pengamatan fluida dari stimulus buatan sendiri.
+   - **Bukti:** Hubungkan kemiringan atau pola dengan besaran yang relevan.
+3. Telaah diagram dan kesimpulan eksperimen
+   - **Aktivitas:** Gunakan skema rangkaian DC, grafik data atau teks penyelidikan untuk menilai klaim.
+   - **Bukti:** Tentukan kontrol atau keterbatasan, tanpa menganggap ada ujian praktik langsung.
+
 
 <a id="osn-smp-ipa-2026"></a>
 ## OSN 2026 · IPA SMP/MTs/Sederajat
@@ -392,6 +585,18 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 1. Bumi, Bulan, Matahari, dan fenomena alam
 2. Soal integrasi IPA dan penalaran berbasis bukti
 3. Periksa asumsi model Bumi–Bulan–Matahari dalam soal
+
+### 7. Praktikum pembinaan · bedakan OSN-K dan final nasional
+
+1. Massa jenis dan gaya apung
+   - **Aktivitas:** Pilih alat ukur, bandingkan beberapa benda aman yang mengapung atau tenggelam, dan dokumentasikan datanya.
+   - **Bukti:** Pertahankan kesimpulan menggunakan massa jenis dan bukti terukur.
+2. Konversi energi pada sistem sederhana
+   - **Aktivitas:** Uji perpindahan kalor atau rangkaian baterai rendah tegangan dengan satu perubahan terkontrol.
+   - **Bukti:** Susun grafik atau tabel dan ajukan perbaikan yang bisa diuji.
+3. Penyelidikan IPA terpadu
+   - **Aktivitas:** Rancang satu uji aman yang menghubungkan pengamatan fisika dengan konteks IPA lain.
+   - **Bukti:** Catat kontrol, prosedur, data dan penalaran; ini latihan final, bukan format resmi OSN-K.
 
 
 <a id="osn-sma-fisika-2026"></a>
@@ -435,3 +640,15 @@ Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). Checklist marks 
 1. Perancangan pengukuran dan eksperimen
 2. Keterampilan eksperimen dan analisis data
 3. Lineariskan data, analisis galat, dan uji model praktikum
+
+### 7. Praktikum pembinaan · persiapan final nasional
+
+1. Mekanika dan penentuan parameter
+   - **Aktivitas:** Gunakan sistem mekanik yang aman untuk menentukan konstanta dari hubungan yang dapat dilinierkan.
+   - **Bukti:** Verifikasi model dari grafik dan laporkan parameter beserta ketidakpastian.
+2. Listrik dan magnet atau optika
+   - **Aktivitas:** Gunakan rangkaian tegangan rendah, optik nonlaser, atau data yang disediakan untuk menguji hubungan.
+   - **Bukti:** Tentukan variabel kontrol, analisis galat, dan bandingkan dua model yang masuk akal.
+3. Fisika modern: evaluasi data
+   - **Aktivitas:** Gunakan data pengukuran yang disediakan atau simulasi yang diberi label, tanpa radiasi atau tegangan tinggi.
+   - **Bukti:** Tentukan parameter dan batas kesimpulan; fisika modern dicatat untuk jalur praktikum, bukan daftar teori OSN-K.

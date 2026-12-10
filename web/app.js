@@ -2,7 +2,7 @@
 
 const copy = {
   en: {
-    newDraft:"New draft", openDraft:"View draft", importDraft:"Import JSON", exportDraft:"Export JSON",
+    newDraft:"New draft", legacyReview:"Older draft: choose Edit draft, then Save changes to create the current script, worksheet and review checklist.", openDraft:"View draft", importDraft:"Import JSON", exportDraft:"Export JSON",
     importReplace:"Replace the current form contents? Saved drafts will not be changed.", importInvalid:"Use a valid Creator Studio draft JSON file under 128 KB.", importReady:"Draft loaded in the form. Review it, then select Save imported draft.", importSave:"Save imported draft",
     providerTitle:"Production provider", providerLabel:"Optional vidIQ connection", providerLocal:"Local (default)", providerInfo:"Check your vidIQ account and credits. Drafts still run locally. No uploads or publishing.", providerCheck:"Check connection and credits",
     providerState:{checking:"Checking vidIQ…", missing_key:"Add a vidIQ MCP API key in WSL. Do not paste it in the browser or chat.", invalid_key:"vidIQ rejected the key. Check or replace it in WSL.", unavailable:"Could not verify vidIQ. Check the key or try again.", busy:"A check is already running.", connected:"vidIQ connected. Credits remaining: ", unlimited:"Unlimited"},
@@ -24,7 +24,7 @@ const copy = {
     ready: "Ready", draft: "Draft", completed: "Completed", pending: "Pending",
   },
   id: {
-    newDraft:"Draf baru", openDraft:"Buka draf", importDraft:"Impor JSON", exportDraft:"Ekspor JSON",
+    newDraft:"Draf baru", legacyReview:"Draf versi lama: pilih Edit draf lalu Simpan perubahan untuk membuat narasi, worksheet dan daftar cek versi baru.", openDraft:"Buka draf", importDraft:"Impor JSON", exportDraft:"Ekspor JSON",
     importReplace:"Ganti isi formulir saat ini? Draf yang tersimpan tidak berubah.", importInvalid:"Gunakan berkas JSON draf Creator Studio yang valid, maksimal 128 KB.", importReady:"Draf sudah dimuat ke formulir. Periksa, lalu pilih Simpan draf impor.", importSave:"Simpan draf impor",
     providerTitle:"Penyedia produksi", providerLabel:"Koneksi vidIQ opsional", providerLocal:"Lokal (default)", providerInfo:"Cek akun dan kredit vidIQ. Pembuatan draf tetap lokal. Tidak ada unggahan atau publikasi.", providerCheck:"Cek koneksi dan kredit",
     providerState:{checking:"Memeriksa vidIQ…", missing_key:"Pasang API key vidIQ MCP di WSL. Jangan tempel di browser atau chat.", invalid_key:"Kunci ditolak vidIQ. Periksa atau ganti di WSL.", unavailable:"Koneksi vidIQ belum bisa diverifikasi. Periksa kunci atau coba lagi.", busy:"Pemeriksaan lain sedang berjalan.", connected:"vidIQ terhubung. Sisa kredit: ", unlimited:"Tak terbatas"},
@@ -47,8 +47,8 @@ const copy = {
   },
 };
 const keyLabels = {
-  en: { narration_draft: "YouTube narration draft", learning_goal: "Learning Goal", introduction: "Introduction", main: "Main", closing: "Closing", ideas: "Ideas", packaging: "Packaging", learning_design: "Learning design", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
-  id: { narration_draft: "Draf narasi YouTube", learning_goal: "Tujuan belajar", introduction: "Pembuka", main: "Isi", closing: "Penutup", ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
+  en: { lesson_quality: "Lesson alignment and quality review", audience: "Audience", duration_target_seconds: "Target duration (seconds)", review_status: "Review status", focus_question_number:"Focus question in worksheet", video_practice_prompt:"On-screen question", reveal_after_pause_seconds:"Pause before answer (seconds)", teacher_answer_or_criteria:"Answer / judging criteria (teacher)", follow_up_question_numbers:"Worksheet questions for follow-up", preflight_checks:"Review before producing", playback_checks:"Review after rendering", narration_draft: "YouTube narration draft", learning_goal: "Learning Goal", introduction: "Introduction", main: "Main", closing: "Closing", ideas: "Ideas", packaging: "Packaging", learning_design: "Learning design", outline: "Script outline", production: "Production notes", shot_outline: "Shot outline", quality_checks: "Quality checks", qa: "Quality checks", review: "Review", mode: "Mode", title: "Title", description: "Description", hook: "Hook" },
+  id: { lesson_quality: "Keselarasan materi dan tinjauan kualitas", audience: "Audiens", duration_target_seconds: "Target durasi (detik)", review_status: "Status tinjauan", focus_question_number:"Soal fokus pada worksheet", video_practice_prompt:"Soal yang tampil di video", reveal_after_pause_seconds:"Jeda sebelum jawaban (detik)", teacher_answer_or_criteria:"Jawaban / kriteria (guru)", follow_up_question_numbers:"Nomor soal tindak lanjut", preflight_checks:"Cek sebelum produksi", playback_checks:"Cek setelah render", narration_draft: "Draf narasi YouTube", learning_goal: "Tujuan belajar", introduction: "Pembuka", main: "Isi", closing: "Penutup", ideas: "Ide konten", packaging: "Kemasan video", learning_design: "Desain pembelajaran", outline: "Rancangan naskah", production: "Catatan produksi", shot_outline: "Rancangan adegan", quality_checks: "Daftar periksa", qa: "Daftar periksa", review: "Tinjauan", mode: "Mode", title: "Judul", description: "Deskripsi", hook: "Pembuka" },
 };
 const $ = id => document.getElementById(id);
 let isImport = false;
@@ -245,6 +245,7 @@ function exportWorksheet(plan, answers) {
     dictionary().focusItem+": "+ws.focus_item,"",
     ...(ws.kind==="guided_worksheet" ? [dictionary().guided,""] : []),
     plain(ws.scenario),"",
+    ...(ws.practical_success_criteria ? [plain(ws.practical_success_criteria),""] : []),
     ...(answers ? ws.answer_key : ws.questions).flatMap((line,i)=>[(i+1)+". "+plain(line),""]),
     ...referenceMarkdown(plan.plan),
   ];
@@ -267,6 +268,19 @@ function exportPlan(plan) {
       plain(data.learning_design.practical), plain(data.learning_design.evidence), ""] : []),
     ...(data.narration_draft ? ["## " + prettyName("narration_draft"), dictionary().scriptNote, "",
       ...["learning_goal","introduction","main","closing"].flatMap(key=>["### "+prettyName(key),plain(data.narration_draft[key]),""])] : []),
+    ...(data.lesson_quality ? [
+      "## " + prettyName("lesson_quality"), plain(data.lesson_quality.review_status),
+      prettyName("audience") + ": " + plain(data.lesson_quality.audience),
+      prettyName("video_practice_prompt") + ": " + plain(data.lesson_quality.video_practice_prompt),
+      prettyName("reveal_after_pause_seconds") + ": " + Number(data.lesson_quality.reveal_after_pause_seconds),
+      prettyName("teacher_answer_or_criteria") + ": " + plain(data.lesson_quality.teacher_answer_or_criteria),
+      prettyName("follow_up_question_numbers") + ": " + data.lesson_quality.follow_up_question_numbers.join(", "),
+      "### " + prettyName("preflight_checks"),
+      ...data.lesson_quality.preflight_checks.map(x=>"- [ ] "+plain(x)),
+      "### " + prettyName("playback_checks"),
+      ...data.lesson_quality.playback_checks.map(x=>"- [ ] "+plain(x)),
+      "",
+    ] : []),
     ...referenceMarkdown(data),
     "## " + prettyName("outline"), "",
     ...(data.outline ?? []).map(beat => "- " + beat.start_seconds + "–" + beat.end_seconds + " s: " + (beat.part ? plain(beat.part) + " · " : "") + plain(beat.narration_beat) + " / " + plain(beat.shot)),
@@ -328,7 +342,7 @@ function renderPlans(openId) {
         actions.append(button);
       }
     }
-    const sections = data && ["narration_draft", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
+    const sections = data && ["lesson_quality", "narration_draft", "learning_design", "ideas", "packaging", "outline", "production", "qa"].filter(k => data[k] !== undefined);
 
     if (data?.syllabus_reference) {
       const ref = data.syllabus_reference;
@@ -364,6 +378,7 @@ function renderPlans(openId) {
       content.append(steps);
     }
     if (data?.narration_draft) content.append(node("p",dictionary().scriptNote,"quiet"));
+    if (!data?.lesson_quality) content.append(node("p",dictionary().legacyReview,"quiet"));
     if (sections?.length) {
       for (const key of sections) {
         content.append(node("h3", prettyName(key)), renderValue(data[key]));
@@ -372,6 +387,7 @@ function renderPlans(openId) {
     if (data?.worksheet) {
       const worksheet = node("details");
       worksheet.append(node("summary",dictionary().worksheet), node("p",data.worksheet.scenario),
+        ...(data.worksheet.practical_success_criteria ? [node("p",data.worksheet.practical_success_criteria)] : []),
         node("p",data.worksheet.focus+" · "+dictionary().focusItem+": "+data.worksheet.focus_item), renderValue(data.worksheet.questions), referenceRow(data));
       const key = node("details");
       key.append(node("summary",dictionary().answers), renderValue(data.worksheet.answer_key), referenceRow(data));

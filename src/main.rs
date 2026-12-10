@@ -2,6 +2,7 @@ mod catalog;
 mod learning;
 mod narration;
 mod pipeline;
+mod quality;
 mod syllabi;
 mod vidiq;
 mod workflow;

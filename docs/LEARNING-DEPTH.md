@@ -73,6 +73,20 @@ SL and HL share scientific-investigation criteria. Keep SL/HL topic scope separa
 | Intermediate | Calculate, Analyse, Explain | Apply a relationship and analyse data or a representation to establish what matters. | Plot a trend with appropriate units and uncertainties and use it to compare models. | Link working and observations to the explanation, with a clear limit on the claim. |
 | Advanced | Discuss, Suggest | Compare defensible interpretations and identify where a model becomes unreliable. | Design or critique a reproducible investigation and explain how a change would improve it. | Give a qualified conclusion, evidence, limitation, and feasible next step. |
 
+## CSCA Physics (2025 Edition)
+
+[Official source](https://admission.zstu.edu.cn/upfile/csca/CSCA%20Physics%20Examination%20Syllabus-2025.pdf) · Teaching prompts; no subject-specific command glossary verified here.
+
+The 2025 paper has 48 single-answer multiple-choice questions in 60 minutes, scored out of 100 and offered in English or Chinese. The Studio selects English by default. These are practice verbs, not an official command glossary or topic weightings.
+
+This is a written multiple-choice exam. Use demos, simulations and original data to build reasoning; no separate practical is specified in the 2025 Physics syllabus.
+
+| Depth | Command words / prompts | Key content | Practical work | Evidence of learning |
+| --- | --- | --- | --- | --- |
+| Basic | Identify, Explain | Recognise the governing relationship and interpret its symbols, units and direction. | Observe a motion, circuit or ray diagram and label the variables before calculating. | Choose the one answer consistent with the concept and state why one plausible distractor fails. |
+| Intermediate | Calculate, Analyse | Apply a relationship to original data or a diagram, checking the sign and units. | Use an original velocity–time graph or compare simulated DC circuits. | Show the calculation or graph inference and eliminate an incorrect option. |
+| Advanced | Evaluate, Justify | Test model assumptions and connect more than one relationship to solve a new task. | Compare two simulated outcomes or analyse a photoelectric threshold graph with original values. | Justify why exactly one option follows from the evidence and identify an assumption. |
+
 ## Kurikulum Indonesia · CP IPA SMP (Fase D)
 
 [Sumber resmi](https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf#page=157) · Kata kerja kompetensi dan latihan; bukan glosarium perintah ujian.
@@ -87,13 +101,13 @@ IPA Fase D bersifat terpadu; gunakan praktikum aman dan sederhana. Tentukan apak
 | Menengah | Bandingkan, Jelaskan | Hubungkan perubahan dengan model IPA yang relevan. | Buat uji adil sederhana dan bandingkan dua hasil dengan tabel atau grafik. | Pakai data untuk menjelaskan perbedaan, bukan sekadar menyebutkan hasil. |
 | Lanjut | Evaluasi, Rancang | Nilai alasan yang berbeda dan pilih simpulan yang cocok dengan data. | Usulkan uji lanjutan aman dan tentukan satu variabel yang dikendalikan. | Sampaikan kesimpulan, satu keterbatasan dan cara mengeceknya. |
 
-## Kurikulum Indonesia · CP Fisika SMA/MA
+## Kurikulum Indonesia 2025 · Fisika Fase F (SMA/MA)
 
-[Sumber resmi](https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf#page=160) · Kata kerja kompetensi dan latihan; bukan glosarium perintah ujian.
+[Sumber resmi](https://repositori.kemendikdasmen.go.id/33601/) · Kata kerja kompetensi dan latihan; bukan glosarium perintah ujian.
 
-Kata kerja kompetensi dan contoh perintah belajar; bukan glosarium ujian tersendiri.
+Panduan BSKAP 2025 menerjemahkan CP Fase F ke pembelajaran kelas XI–XII. Baca pemahaman fisika dan keterampilan proses bersama-sama. Kata kerja di bawah ini untuk perencanaan/latihan, bukan glosarium ujian atau ATP yang wajib.
 
-Fokus Fisika Fase F SMA/MA. Praktikum adalah keterampilan proses, tidak disamakan dengan kertas ujian Cambridge atau IB.
+Susun kegiatan memahami, mengaplikasi, dan merefleksi. Mulai dari pertanyaan kontekstual, lakukan pengukuran atau gunakan data, lalu nilai kekuatan kesimpulan. Fase E tetap di jalur IPA; TKA dan OSN tetap terpisah.
 
 | Kedalaman | Kata kerja soal / latihan | Konsep inti | Praktikum | Bukti pemahaman |
 | --- | --- | --- | --- | --- |

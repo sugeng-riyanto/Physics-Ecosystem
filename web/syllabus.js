@@ -9,7 +9,7 @@
       title: "Syllabus checklist", eyebrow: "CURRICULUM",
       intro: "Browse topics, track your progress, or start a content plan from a section.",
       select: "Syllabus", source: "Open official source", done: "completed", map: "Download syllabus map",
-      groups: {cambridge: "Cambridge", ib: "International Baccalaureate", indonesia: "Kurikulum Indonesia", osn: "OSN Indonesia"},
+      groups: {cambridge: "Cambridge", ib: "International Baccalaureate", csca: "CSCA", indonesia: "Kurikulum Indonesia", osn: "OSN Indonesia"},
       use: "Use for a plan", loading: "Loading syllabi…",
       error: "Syllabi could not be loaded.", retry: "Try again",
       empty: "No syllabi available yet.", noTopics: "No topics in this syllabus.",
@@ -22,7 +22,7 @@
       title: "Daftar periksa silabus", eyebrow: "KURIKULUM",
       intro: "Jelajahi topik, catat kemajuan, atau buat rencana konten dari satu bagian silabus.",
       select: "Silabus", source: "Buka sumber resmi", done: "selesai", map: "Unduh peta silabus",
-      groups: {cambridge: "Cambridge", ib: "International Baccalaureate", indonesia: "Kurikulum Indonesia", osn: "OSN Indonesia"},
+      groups: {cambridge: "Cambridge", ib: "International Baccalaureate", csca: "CSCA", indonesia: "Kurikulum Indonesia", osn: "OSN Indonesia"},
       use: "Pakai untuk rencana", loading: "Memuat silabus…",
       error: "Silabus tidak dapat dimuat.", retry: "Coba lagi",
       empty: "Belum ada silabus.", noTopics: "Silabus ini belum memiliki topik.",
@@ -238,7 +238,12 @@
           const tick = el("label", undefined, "syllabus-tick");
           const caption = el("span", section.title);
           caption.lang = active.language;
-          tick.append(check, caption);
+          if (section.practical_task) {
+            const wrap = el("span");
+            wrap.append(caption, el("small", copy.practical + ": " + section.practical_task, "syllabus-example"),
+              el("small", copy.evidence + ": " + section.practical_evidence, "syllabus-example"));
+            tick.append(check,wrap);
+          } else tick.append(check,caption);
           check.addEventListener("change", () => {
             if (check.checked) checked.add(id);
             else checked.delete(id);

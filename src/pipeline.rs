@@ -1,4 +1,4 @@
-use crate::{catalog, learning, narration, syllabi, workflow, worksheet};
+use crate::{catalog, learning, narration, quality, syllabi, workflow, worksheet};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -184,6 +184,19 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
         id,
         &brief.worksheet,
     );
+    if let Some(task) = design["practical"]
+        .as_str()
+        .filter(|_| design["practical_selected"] == true)
+    {
+        plan["worksheet"]["scenario"] = if brief.worksheet.scenario.trim().is_empty() {
+            json!(task)
+        } else {
+            json!(brief.worksheet.scenario.trim())
+        };
+    }
+    if let Some(evidence) = design["practical_evidence"].as_str() {
+        plan["worksheet"]["practical_success_criteria"] = json!(evidence);
+    }
     plan["references"] = json!({
         "official": reference.as_ref().and_then(|s|s["source_url"].as_str()),
         "syllabus_map": "/syllabus-map.md",
@@ -253,9 +266,18 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
     }
     if let Some(outline) = plan["outline"].as_array_mut() {
         outline[2]["practical_focus"] = design["practical"].clone();
-        outline[3]["target_evidence"] = design["evidence"].clone();
+        outline[3]["target_evidence"] = design["practical_evidence"]
+            .as_str()
+            .map_or_else(|| design["evidence"].clone(), |s| json!(s));
     }
-    plan["schema_version"] = json!(5);
+    let pack = quality::lesson_pack(&plan, &brief.audience, duration, id);
+    if let Some(outline) = plan["outline"].as_array_mut() {
+        outline[0]["shared_learning_goal"] = pack["learning_goal"].clone();
+        outline[3]["video_practice_prompt"] = pack["video_practice_prompt"].clone();
+        outline[3]["teacher_answer_or_criteria"] = pack["teacher_answer_or_criteria"].clone();
+    }
+    plan["lesson_quality"] = pack;
+    plan["schema_version"] = json!(6);
     plan["learning_design"] = design;
     if let Some(section) = reference {
         plan["syllabus_reference"] = section;
@@ -307,6 +329,49 @@ pub fn run(topic: &str, language: &str, mut brief: Brief) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn one_goal_one_question_and_matching_worksheet_follow_up() {
+        let p = run(
+            "Motion and forces",
+            "en",
+            Brief {
+                syllabus_section_id: "ib-dp-phy-2025-01-1".into(),
+                objective: "Explain the gradient of a velocity-time graph.".into(),
+                audience: "First-year IB Physics students".into(),
+                ..Brief::default()
+            },
+        );
+        let q = &p["lesson_quality"];
+        let focus = q["focus_question_number"].as_u64().unwrap() as usize;
+        assert_eq!(q["audience"], "First-year IB Physics students");
+        assert_eq!(q["learning_goal"], p["worksheet"]["learning_goal"]);
+        assert_eq!(q["learning_goal"], p["outline"][0]["shared_learning_goal"]);
+        assert_eq!(
+            q["video_practice_prompt"],
+            p["outline"][3]["video_practice_prompt"]
+        );
+        assert_eq!(
+            q["video_practice_prompt"],
+            p["worksheet"]["questions"][focus - 1]
+        );
+        assert_eq!(
+            q["teacher_answer_or_criteria"],
+            p["worksheet"]["answer_key"][focus - 1]
+        );
+        assert_eq!(
+            q["reveal_after_pause_seconds"],
+            p["outline"][3]["answer_pause_seconds"]
+        );
+        assert!(
+            q["follow_up_question_numbers"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .all(|n| n != &json!(focus))
+        );
+        assert_eq!(p["qa"]["can_publish"], false);
+    }
 
     #[test]
     fn selected_idea_flows_into_packaging_and_timeline() {

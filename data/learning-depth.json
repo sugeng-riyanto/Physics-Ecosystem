@@ -152,9 +152,9 @@
   "id-cp-fisika": {
     "language": "id",
     "command_basis": "curriculum_verbs",
-    "source_url": "https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf#page=160",
-    "command_note": "Kata kerja kompetensi dan contoh perintah belajar; bukan glosarium ujian tersendiri.",
-    "practical_context": "Fokus Fisika Fase F SMA/MA. Praktikum adalah keterampilan proses, tidak disamakan dengan kertas ujian Cambridge atau IB.",
+    "source_url": "https://repositori.kemendikdasmen.go.id/33601/",
+    "command_note": "Panduan BSKAP 2025 menerjemahkan CP Fase F ke pembelajaran kelas XI–XII. Baca pemahaman fisika dan keterampilan proses bersama-sama. Kata kerja di bawah ini untuk perencanaan/latihan, bukan glosarium ujian atau ATP yang wajib.",
+    "practical_context": "Susun kegiatan memahami, mengaplikasi, dan merefleksi. Mulai dari pertanyaan kontekstual, lakukan pengukuran atau gunakan data, lalu nilai kekuatan kesimpulan. Fase E tetap di jalur IPA; TKA dan OSN tetap terpisah.",
     "levels": {
       "basic": {
         "commands": [
@@ -366,6 +366,42 @@
         "priority": "Uji klaim dengan bukti, jelaskan asumsi dan nilai batas kesimpulan.",
         "practical": "Bandingkan dua metode atau rancang pengukuran sederhana dengan variabel kontrol; ini pengayaan belajar.",
         "evidence": "Hubungkan kesimpulan dengan data, jelaskan keterbatasan, dan ajukan perbaikan yang dapat diuji."
+      }
+    }
+  },
+  "csca-physics-2025": {
+    "language": "en",
+    "command_basis": "teaching_prompts",
+    "source_url": "https://admission.zstu.edu.cn/upfile/csca/CSCA%20Physics%20Examination%20Syllabus-2025.pdf",
+    "command_note": "The 2025 paper has 48 single-answer multiple-choice questions in 60 minutes, scored out of 100 and offered in English or Chinese. The Studio selects English by default. These are practice verbs, not an official command glossary or topic weightings.",
+    "practical_context": "This is a written multiple-choice exam. Use demos, simulations and original data to build reasoning; no separate practical is specified in the 2025 Physics syllabus.",
+    "levels": {
+      "basic": {
+        "commands": [
+          "Identify",
+          "Explain"
+        ],
+        "priority": "Recognise the governing relationship and interpret its symbols, units and direction.",
+        "practical": "Observe a motion, circuit or ray diagram and label the variables before calculating.",
+        "evidence": "Choose the one answer consistent with the concept and state why one plausible distractor fails."
+      },
+      "intermediate": {
+        "commands": [
+          "Calculate",
+          "Analyse"
+        ],
+        "priority": "Apply a relationship to original data or a diagram, checking the sign and units.",
+        "practical": "Use an original velocity–time graph or compare simulated DC circuits.",
+        "evidence": "Show the calculation or graph inference and eliminate an incorrect option."
+      },
+      "advanced": {
+        "commands": [
+          "Evaluate",
+          "Justify"
+        ],
+        "priority": "Test model assumptions and connect more than one relationship to solve a new task.",
+        "practical": "Compare two simulated outcomes or analyse a photoelectric threshold graph with original values.",
+        "evidence": "Justify why exactly one option follows from the evidence and identify an assumption."
       }
     }
   }

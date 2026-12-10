@@ -6,7 +6,7 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 ## Referensi kurikulum
 
-[Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) dan [Peta Silabus per Topik dan Bagian](docs/SYLLABUS-MAP.md) mencakup Cambridge, Kurikulum Indonesia, IB, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
+[Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) dan [Peta Silabus per Topik dan Bagian](docs/SYLLABUS-MAP.md) mencakup Cambridge, Kurikulum Indonesia, IB, CSCA, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
 
 [Panduan kedalaman belajar](docs/LEARNING-DEPTH.md) memetakan kata kerja soal, konsep inti, dan praktikum dari Dasar ke Lanjut untuk setiap jalur. Ini bukan glosarium resmi lintas kurikulum.
 
@@ -15,6 +15,10 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 Di Creator Studio pilih bagian silabus, bahasa, kedalaman, proses Bloom dan kata kerja. Learning Goal terisi pada draf bila tidak ditulis manual. Buat, buka, edit, atau hapus draf; satu kombinasi hanya punya satu draf. Badge daftar silabus berasal dari draf yang benar-benar tersimpan dan terpisah dari checklist kemajuan belajar. Draf lama tetap dapat dibuka dan bisa ditingkatkan lewat Edit → Simpan.
 
 Narasi Pembuka / Isi / Penutup adalah draf awal untuk ditinjau, belum rekaman. Worksheet dan kunci memiliki unduhan Markdown terpisah, dengan rujukan silabus. Beberapa bagian memakai soal orisinal dengan data dan solusi lengkap; bagian lain memakai latihan terpandu dan kriteria jawaban, untuk dilengkapi dengan contoh pelajaran. Tidak mengunggah ke YouTube maupun menerbitkan draf.
+
+Setiap draf baru mempunyai **Lesson alignment and quality review**. Gunakan Learning Goal yang sama untuk narasi, visual, dan worksheet; soal fokus video berasal dari lembar yang sama, dengan jeda sebelum pembahasan. Dua soal lain disiapkan sebagai tindak lanjut. Cek audiens, ketepatan konsep dan kedalaman sebelum produksi, lalu dengarkan audio, cek sinkronisasi slide/subtitle, dan jalankan soal transfer sebelum publikasi. Checklist belum dianggap lulus hanya karena draf berhasil dibuat. Draf lama bisa diperbarui dengan **Edit → Save changes**.
+
+Setiap silabus memiliki bagian latihan praktikum atau keterampilan eksperimen dengan aktivitas dan bukti yang dapat diperiksa. Bedakan ujian praktik langsung, penilaian perencanaan/analisis tertulis, dan pengayaan. Khusus CSCA dan TKA, contoh eksperimen di Studio bukan komponen ujian praktik resmi.
 
 ### Cadangan draf
 
@@ -85,7 +89,7 @@ TEST_DATABASE_URL=postgresql://localhost/physics_ecosystem_test cargo test --loc
 ### API lokal
 
 - `GET /api/learning-depth`: profil panduan pembelajaran, tiga tingkat untuk tiap silabus.
-- `GET /api/syllabi`: indeks topik/bagian dari sepuluh silabus atau panduan, termasuk TKA Fisika.
+- `GET /api/syllabi`: indeks topik/bagian dari sebelas silabus atau panduan, termasuk TKA Fisika dan CSCA Physics.
 - `GET /api/catalog`: satu bab percontohan dengan video EN/ID dan tujuan kanal yang sudah ditetapkan, tanpa akses publikasi.
 - `GET /health`: liveness aplikasi, bukan pemeriksaan dependensi.
 - `POST /api/plans`: buat draf dari `{"topic":"Besaran Fisika dan Satuan","language":"id"}` (`id` atau `en`). Opsional: objek `brief` dengan `duration_seconds` (300/600/900), `angle` (`prediction`, `demonstration`, `misconception`), `audience`, `objective`, serta `depth` (`basic`, `intermediate` atau `advanced`) dan rujukan `chapter_id` atau `syllabus_section_id`. Data lama dan permintaan tanpa `brief` tetap didukung.

@@ -88,6 +88,36 @@
             "title": "Use a model to explain a repeating sky pattern"
           }
         ]
+      },
+      {
+        "title": "Practical enquiry · Thinking and Working Scientifically",
+        "practical": true,
+        "sections": [
+          {
+            "id": "cam-0893-fw-pr-01",
+            "title": "Fair test: ramp and toy car",
+            "practical_task": "Vary ramp height, keep the same car and surface, and repeat the run.",
+            "practical_evidence": "Identify the control variables, record results and compare repeats."
+          },
+          {
+            "id": "cam-0893-fw-pr-02",
+            "title": "Measure density with mass and displacement",
+            "practical_task": "Use a balance and water displacement to find the density of a safe solid.",
+            "practical_evidence": "Record measurements and units and explain why a fully submerged object is needed."
+          },
+          {
+            "id": "cam-0893-fw-pr-03",
+            "title": "Investigate a low-voltage circuit",
+            "practical_task": "Compare lamp brightness with dry-cell circuits or a simulation.",
+            "practical_evidence": "Draw the circuit and explain how the changed component affected the observation."
+          },
+          {
+            "id": "cam-0893-fw-pr-04",
+            "title": "Investigate cooling",
+            "practical_task": "Compare cooling in two containers with the same starting conditions; use warm water and supervision or supplied data.",
+            "practical_evidence": "Plot temperature against time and identify a measurement limitation."
+          }
+        ]
       }
     ],
     "language": "en",
@@ -201,6 +231,48 @@
           {
             "id": "cam-0625-26-28-06-3",
             "title": "Use observations to compare models of stellar evolution"
+          }
+        ]
+      },
+      {
+        "title": "Experimental skills · Paper 5 and Paper 6",
+        "practical": true,
+        "sections": [
+          {
+            "id": "cam-0625-26-28-pr-01",
+            "title": "Read scales and record repeated measurements",
+            "practical_task": "Measure a strip or cylinder and compare readings from appropriate instruments.",
+            "practical_evidence": "Show units and justified precision; explain the effect of a zero error."
+          },
+          {
+            "id": "cam-0625-26-28-pr-02",
+            "title": "Mechanics: measure an oscillation or balance a rule",
+            "practical_task": "Use a tabletop pendulum or balance a supported metre rule with small masses.",
+            "practical_evidence": "Record measurements, graph a relationship and estimate a slope with units."
+          },
+          {
+            "id": "cam-0625-26-28-pr-03",
+            "title": "Thermal physics: compare cooling rates",
+            "practical_task": "Record a cooling curve using safe warm water or a supplied dataset.",
+            "practical_evidence": "Explain fair conditions and compare readings or graph gradients."
+          },
+          {
+            "id": "cam-0625-26-28-pr-04",
+            "title": "Electricity: current and voltage",
+            "practical_task": "Use a low-voltage circuit to measure potential difference and current across a resistor.",
+            "practical_evidence": "Draw the circuit and use readings to determine resistance."
+          },
+          {
+            "id": "cam-0625-26-28-pr-05",
+            "title": "Optics: ray tracing, reflection or refraction",
+            "practical_task": "Use a safe ray box under supervision or trace rays from a supplied diagram.",
+            "practical_evidence": "Mark the normal, measure angles and identify a source of uncertainty."
+          },
+          {
+            "id": "cam-0625-26-28-pr-06",
+            "title": "Paper 6: plan and evaluate from a diagram or data",
+            "practical_task": "Use an original apparatus sketch and data table to plan a fair investigation on paper.",
+            "practical_evidence": "State control variables and measurements, interpret the pattern and propose a specific improvement."
           }
         ]
       }
@@ -363,6 +435,42 @@
             "title": "Use physical evidence to compare astronomical models"
           }
         ]
+      },
+      {
+        "title": "Experimental skills · AS Paper 3 and A Level Paper 5",
+        "practical": true,
+        "sections": [
+          {
+            "id": "cam-9702-25-27-pr-01",
+            "title": "AS Paper 3: measurement, repeats and precision",
+            "practical_task": "Use a ruler, caliper or timer on a safe setup and record repeated measurements.",
+            "practical_evidence": "Report appropriate significant figures, uncertainties and units."
+          },
+          {
+            "id": "cam-9702-25-27-pr-02",
+            "title": "AS Paper 3: plot a line and find its gradient",
+            "practical_task": "Collect spring-extension or pendulum data and choose sensible graph scales.",
+            "practical_evidence": "Show data points, a best-fit line, gradient and units."
+          },
+          {
+            "id": "cam-9702-25-27-pr-03",
+            "title": "AS Paper 3: evaluate an experimental method",
+            "practical_task": "Compare two ways to determine a motion or equilibrium quantity from a supervised setup.",
+            "practical_evidence": "Describe one specific limitation and a practical improvement."
+          },
+          {
+            "id": "cam-9702-25-27-pr-04",
+            "title": "A Level Paper 5: design an investigation on paper",
+            "practical_task": "Use a testable relationship to choose variables, apparatus, ranges, safety checks and a recording method.",
+            "practical_evidence": "Produce a clear annotated diagram and a repeatable plan."
+          },
+          {
+            "id": "cam-9702-25-27-pr-05",
+            "title": "A Level Paper 5: linearise data and evaluate uncertainty",
+            "practical_task": "Use supplied data to choose transformed axes and compare acceptable lines.",
+            "practical_evidence": "Infer a parameter, give its uncertainty and evaluate the conclusion."
+          }
+        ]
       }
     ],
     "language": "en",
@@ -482,10 +590,176 @@
             "title": "Use uncertainty and assumptions to judge an investigation"
           }
         ]
+      },
+      {
+        "title": "Experimental programme · SL/HL and scientific investigation",
+        "practical": true,
+        "sections": [
+          {
+            "id": "ib-dp-phy-2025-pr-01",
+            "title": "Research design and pilot study",
+            "practical_task": "Write a focused original question; trial one setup and justify the method and data range.",
+            "practical_evidence": "Explain controls, repeats, safety and why the measurements address the question."
+          },
+          {
+            "id": "ib-dp-phy-2025-pr-02",
+            "title": "Data collection and analysis",
+            "practical_task": "Collect or appropriately source data; compare a graph or model with observed values.",
+            "practical_evidence": "Show transparent processing, units and treatment of uncertainty."
+          },
+          {
+            "id": "ib-dp-phy-2025-pr-03",
+            "title": "Conclusion and evaluation",
+            "practical_task": "Compare results with an expected model or accepted context.",
+            "practical_evidence": "Make an evidence-based conclusion, evaluate limitations and propose specific improvements."
+          },
+          {
+            "id": "ib-dp-phy-2025-pr-04",
+            "title": "Classroom investigation: motion, circuits or thermal transfer",
+            "practical_task": "Select a safe example consistent with the SL/HL topic and available instruments or a simulation.",
+            "practical_evidence": "Separate observation from inference and explain one limitation of the model."
+          }
+        ]
       }
     ],
     "language": "en",
     "group": "ib"
+  },
+  {
+    "id": "csca-physics-2025",
+    "title": "CSCA Physics (2025 Edition)",
+    "source_url": "https://admission.zstu.edu.cn/upfile/csca/CSCA%20Physics%20Examination%20Syllabus-2025.pdf",
+    "topics": [
+      {
+        "title": "Mechanics",
+        "sections": [
+          {
+            "id": "csca-physics-2025-01-1",
+            "title": "Interpret motion graphs for constant acceleration and free fall"
+          },
+          {
+            "id": "csca-physics-2025-01-2",
+            "title": "Use a force diagram to predict acceleration"
+          },
+          {
+            "id": "csca-physics-2025-01-3",
+            "title": "Track impulse and momentum through a collision"
+          },
+          {
+            "id": "csca-physics-2025-01-4",
+            "title": "Explain energy changes using work and conservation"
+          },
+          {
+            "id": "csca-physics-2025-01-5",
+            "title": "Connect circular motion with gravitational attraction"
+          },
+          {
+            "id": "csca-physics-2025-01-6",
+            "title": "Compare oscillation and travelling-wave behaviour"
+          }
+        ]
+      },
+      {
+        "title": "Electromagnetism",
+        "sections": [
+          {
+            "id": "csca-physics-2025-02-1",
+            "title": "Relate electric force, field and potential"
+          },
+          {
+            "id": "csca-physics-2025-02-2",
+            "title": "Compare current and voltage in DC series and parallel networks"
+          },
+          {
+            "id": "csca-physics-2025-02-3",
+            "title": "Predict magnetic forces on charges and current-carrying wires"
+          },
+          {
+            "id": "csca-physics-2025-02-4",
+            "title": "Use flux changes to explain induced voltage and its direction"
+          }
+        ]
+      },
+      {
+        "title": "Thermodynamics",
+        "sections": [
+          {
+            "id": "csca-physics-2025-03-1",
+            "title": "Explain gas pressure with a particle model"
+          },
+          {
+            "id": "csca-physics-2025-03-2",
+            "title": "Use pressure, volume and temperature data for an ideal gas"
+          },
+          {
+            "id": "csca-physics-2025-03-3",
+            "title": "Account for heat, work and internal-energy changes"
+          }
+        ]
+      },
+      {
+        "title": "Optics",
+        "sections": [
+          {
+            "id": "csca-physics-2025-04-1",
+            "title": "Use ray diagrams to explain reflection and refraction"
+          },
+          {
+            "id": "csca-physics-2025-04-2",
+            "title": "Explain fringe patterns using interference and diffraction"
+          }
+        ]
+      },
+      {
+        "title": "Modern Physics",
+        "sections": [
+          {
+            "id": "csca-physics-2025-05-1",
+            "title": "Interpret a photoelectric-effect threshold or graph"
+          },
+          {
+            "id": "csca-physics-2025-05-2",
+            "title": "Connect energy levels with atomic structure"
+          },
+          {
+            "id": "csca-physics-2025-05-3",
+            "title": "Use basic models of nuclei and radioactive processes"
+          }
+        ]
+      },
+      {
+        "title": "Experimental thinking · enrichment for the written exam",
+        "practical": true,
+        "sections": [
+          {
+            "id": "csca-physics-2025-pr-01",
+            "title": "Mechanics: read motion evidence",
+            "practical_task": "Use tracking data or a motion graph to compare acceleration and force predictions.",
+            "practical_evidence": "Choose the supported interpretation and reject one distractor."
+          },
+          {
+            "id": "csca-physics-2025-pr-02",
+            "title": "Electromagnetism: interpret circuit or flux data",
+            "practical_task": "Use a dry-cell circuit or simulated data to compare DC resistance or induced voltage.",
+            "practical_evidence": "Relate a graph trend to an applicable law and check the sign."
+          },
+          {
+            "id": "csca-physics-2025-pr-03",
+            "title": "Thermodynamics: infer gas behaviour",
+            "practical_task": "Use supplied pressure, volume and temperature readings to compare two processes.",
+            "practical_evidence": "Distinguish observed trends from the assumptions of an ideal-gas model."
+          },
+          {
+            "id": "csca-physics-2025-pr-04",
+            "title": "Optics and modern physics: analyse original diagrams or data",
+            "practical_task": "Use a ray sketch, an interference simulation or photoelectric-effect data; no source exposure is needed.",
+            "practical_evidence": "Identify the evidence for refraction, wave behaviour or a photoelectric threshold."
+          }
+        ]
+      }
+    ],
+    "language": "en",
+    "group": "csca"
   },
   {
     "id": "id-cp-ipa",
@@ -580,6 +854,36 @@
             "title": "Pakai model untuk menjelaskan fase Bulan atau gerhana"
           }
         ]
+      },
+      {
+        "title": "Praktikum IPA terpadu · Fase D dan IPA Fase E",
+        "practical": true,
+        "sections": [
+          {
+            "id": "id-cp-ipa-pr-01",
+            "title": "Ukur massa, volume, dan massa jenis",
+            "practical_task": "Bandingkan cara mengukur volume benda beraturan dan benda kecil tak beraturan.",
+            "practical_evidence": "Catat hasil bersatuan dan jelaskan keterbatasan satu metode."
+          },
+          {
+            "id": "id-cp-ipa-pr-02",
+            "title": "Selidiki pengaruh gaya pada gerak",
+            "practical_task": "Uji gerak mobil mainan dengan mengubah kemiringan lintasan secara terkontrol.",
+            "practical_evidence": "Sajikan hasil berulang dan jelaskan hubungan variabel."
+          },
+          {
+            "id": "id-cp-ipa-pr-03",
+            "title": "Amati perpindahan kalor",
+            "practical_task": "Bandingkan penurunan suhu air hangat pada dua wadah yang aman atau tafsirkan data latihan.",
+            "practical_evidence": "Buat grafik dan jelaskan syarat perbandingan yang adil."
+          },
+          {
+            "id": "id-cp-ipa-pr-04",
+            "title": "Uji rangkaian dan sifat cahaya",
+            "practical_task": "Amati rangkaian baterai rendah tegangan atau bayangan cermin datar.",
+            "practical_evidence": "Buat skema berlabel, laporkan pengamatan, dan bedakan fakta dari dugaan."
+          }
+        ]
       }
     ],
     "language": "id",
@@ -587,8 +891,8 @@
   },
   {
     "id": "id-cp-fisika",
-    "title": "Kurikulum Indonesia · CP Fisika SMA/MA",
-    "source_url": "https://guru.kemendikdasmen.go.id/kurikulum/referensi-penerapan/capaian-pembelajaran/sd-sma/fisika/",
+    "title": "Kurikulum Indonesia 2025 · Fisika Fase F (SMA/MA)",
+    "source_url": "https://repositori.kemendikdasmen.go.id/33601/",
     "topics": [
       {
         "title": "Keterampilan proses",
@@ -604,6 +908,10 @@
           {
             "id": "id-cp-fisika-01-3",
             "title": "Tafsirkan gradien, satuan, dan ketidakpastian hasil"
+          },
+          {
+            "id": "id-cp-fisika-01-4",
+            "title": "Prediksi, uji variabel terkontrol, dan refleksi hasil penyelidikan"
           }
         ]
       },
@@ -625,6 +933,14 @@
           {
             "id": "id-cp-fisika-02-4",
             "title": "Pilih model konservasi energi atau momentum"
+          },
+          {
+            "id": "id-cp-fisika-02-5",
+            "title": "Gravitasi dan hubungan antara gaya dan gerak orbit"
+          },
+          {
+            "id": "id-cp-fisika-02-6",
+            "title": "Dinamika rotasi dan kesetimbangan benda tegar"
           }
         ]
       },
@@ -646,6 +962,14 @@
           {
             "id": "id-cp-fisika-03-4",
             "title": "Bandingkan model perpindahan kalor"
+          },
+          {
+            "id": "id-cp-fisika-03-5",
+            "title": "Rancang model penerapan fluida dan uji kinerjanya"
+          },
+          {
+            "id": "id-cp-fisika-03-6",
+            "title": "Jelaskan fenomena perubahan iklim menggunakan perpindahan energi"
           }
         ]
       },
@@ -663,6 +987,10 @@
           {
             "id": "id-cp-fisika-04-3",
             "title": "Jelaskan resonansi dan batas pendekatan model"
+          },
+          {
+            "id": "id-cp-fisika-04-4",
+            "title": "Selidiki hubungan frekuensi, panjang gelombang, dan laju rambat"
           }
         ]
       },
@@ -684,6 +1012,58 @@
           {
             "id": "id-cp-fisika-05-4",
             "title": "Pilih contoh penerapan fisika modern atau teknologi digital"
+          },
+          {
+            "id": "id-cp-fisika-05-5",
+            "title": "Evaluasi rangkaian DC dengan data tegangan, arus, dan daya"
+          },
+          {
+            "id": "id-cp-fisika-05-6",
+            "title": "Hubungkan induksi dan gelombang elektromagnetik dengan teknologi"
+          },
+          {
+            "id": "id-cp-fisika-05-7",
+            "title": "Analisis peran dualisme gelombang–partikel dalam contoh teknologi"
+          },
+          {
+            "id": "id-cp-fisika-05-8",
+            "title": "Bandingkan sinyal analog dan digital serta rancang sistem input–proses–output"
+          }
+        ]
+      },
+      {
+        "title": "Proyek dan praktikum · Fisika Fase F 2025",
+        "practical": true,
+        "sections": [
+          {
+            "id": "id-cp-fisika-pr-01",
+            "title": "Gerak, gaya dan kesetimbangan",
+            "practical_task": "Ambil data gerak atau uji keseimbangan penggaris dengan beban kecil.",
+            "practical_evidence": "Bandingkan prediksi model dengan grafik atau pengukuran."
+          },
+          {
+            "id": "id-cp-fisika-pr-02",
+            "title": "Prinsip fluida dalam sebuah karya",
+            "practical_task": "Rancang model apung sederhana, uji dengan variasi beban, lalu perbaiki hasilnya.",
+            "practical_evidence": "Dokumentasikan kriteria fungsi, data uji dan alasan perbaikan."
+          },
+          {
+            "id": "id-cp-fisika-pr-03",
+            "title": "Kalor, perubahan iklim, dan evaluasi bukti",
+            "practical_task": "Bandingkan data pendinginan atau model keseimbangan energi dengan data yang disediakan.",
+            "practical_evidence": "Jelaskan apa yang didukung bukti dan batas analogi terhadap iklim."
+          },
+          {
+            "id": "id-cp-fisika-pr-04",
+            "title": "Gelombang dan resonansi",
+            "practical_task": "Uji pola gelombang menggunakan tali atau simulasi dan ubah satu variabel.",
+            "practical_evidence": "Hubungkan pola dengan frekuensi dan panjang gelombang."
+          },
+          {
+            "id": "id-cp-fisika-pr-05",
+            "title": "Listrik, induksi, dan sistem digital",
+            "practical_task": "Uji rangkaian tegangan rendah, data induksi, atau tabel kebenaran sistem sederhana.",
+            "practical_evidence": "Jelaskan masukan, keluaran, kecocokan model dan batas pengujian."
           }
         ]
       }
@@ -756,6 +1136,30 @@
           {
             "id": "id-k13-fisika-2018-03-4",
             "title": "Hubungkan model kuantum, inti, dan aplikasi teknologi"
+          }
+        ]
+      },
+      {
+        "title": "Praktikum menurut KD keterampilan · rujukan K13",
+        "practical": true,
+        "sections": [
+          {
+            "id": "id-k13-fisika-2018-pr-01",
+            "title": "Kelas X: gerak dan pengukuran",
+            "practical_task": "Ambil data posisi terhadap waktu atau waktu tempuh benda pada lintasan pendek.",
+            "practical_evidence": "Sajikan data dalam tabel/grafik dan pilih model yang sesuai."
+          },
+          {
+            "id": "id-k13-fisika-2018-pr-02",
+            "title": "Kelas XI: fluida, kalor atau gelombang",
+            "practical_task": "Gunakan model benda terapung, data kalor, atau gelombang pada tali.",
+            "practical_evidence": "Jelaskan variabel, laporan hasil dan penerapan dengan merujuk KD yang dipilih."
+          },
+          {
+            "id": "id-k13-fisika-2018-pr-03",
+            "title": "Kelas XII: rangkaian, induksi atau data fisika modern",
+            "practical_task": "Uji baterai dan resistor, atau tafsirkan data asli/simulasi induksi atau kuantum.",
+            "practical_evidence": "Dokumentasikan prosedur/data dan berikan kesimpulan yang sesuai bukti."
           }
         ]
       }
@@ -913,6 +1317,30 @@
             "title": "Rangkaian DC seri–paralel, Hukum Ohm dan Kirchhoff, serta daya"
           }
         ]
+      },
+      {
+        "title": "Keterampilan proses · stimulus pada tes tertulis",
+        "practical": true,
+        "sections": [
+          {
+            "id": "id-tka-fisika-pr-01",
+            "title": "Baca alat ukur dan laporkan angka penting",
+            "practical_task": "Gunakan gambar skala jangka sorong, mikrometer atau neraca dari contoh orisinal.",
+            "practical_evidence": "Pilih hasil ukur yang sesuai alat, skala dan aturan angka penting."
+          },
+          {
+            "id": "id-tka-fisika-pr-02",
+            "title": "Tafsirkan data pengukuran dan grafik",
+            "practical_task": "Gunakan grafik gerak, data kalor atau pengamatan fluida dari stimulus buatan sendiri.",
+            "practical_evidence": "Hubungkan kemiringan atau pola dengan besaran yang relevan."
+          },
+          {
+            "id": "id-tka-fisika-pr-03",
+            "title": "Telaah diagram dan kesimpulan eksperimen",
+            "practical_task": "Gunakan skema rangkaian DC, grafik data atau teks penyelidikan untuk menilai klaim.",
+            "practical_evidence": "Tentukan kontrol atau keterbatasan, tanpa menganggap ada ujian praktik langsung."
+          }
+        ]
       }
     ],
     "group": "indonesia",
@@ -1022,6 +1450,30 @@
           {
             "id": "osn-smp-ipa-2026-06-3",
             "title": "Periksa asumsi model Bumi–Bulan–Matahari dalam soal"
+          }
+        ]
+      },
+      {
+        "title": "Praktikum pembinaan · bedakan OSN-K dan final nasional",
+        "practical": true,
+        "sections": [
+          {
+            "id": "osn-smp-ipa-2026-pr-01",
+            "title": "Massa jenis dan gaya apung",
+            "practical_task": "Pilih alat ukur, bandingkan beberapa benda aman yang mengapung atau tenggelam, dan dokumentasikan datanya.",
+            "practical_evidence": "Pertahankan kesimpulan menggunakan massa jenis dan bukti terukur."
+          },
+          {
+            "id": "osn-smp-ipa-2026-pr-02",
+            "title": "Konversi energi pada sistem sederhana",
+            "practical_task": "Uji perpindahan kalor atau rangkaian baterai rendah tegangan dengan satu perubahan terkontrol.",
+            "practical_evidence": "Susun grafik atau tabel dan ajukan perbaikan yang bisa diuji."
+          },
+          {
+            "id": "osn-smp-ipa-2026-pr-03",
+            "title": "Penyelidikan IPA terpadu",
+            "practical_task": "Rancang satu uji aman yang menghubungkan pengamatan fisika dengan konteks IPA lain.",
+            "practical_evidence": "Catat kontrol, prosedur, data dan penalaran; ini latihan final, bukan format resmi OSN-K."
           }
         ]
       }
@@ -1137,6 +1589,30 @@
           {
             "id": "osn-sma-fisika-2026-06-3",
             "title": "Lineariskan data, analisis galat, dan uji model praktikum"
+          }
+        ]
+      },
+      {
+        "title": "Praktikum pembinaan · persiapan final nasional",
+        "practical": true,
+        "sections": [
+          {
+            "id": "osn-sma-fisika-2026-pr-01",
+            "title": "Mekanika dan penentuan parameter",
+            "practical_task": "Gunakan sistem mekanik yang aman untuk menentukan konstanta dari hubungan yang dapat dilinierkan.",
+            "practical_evidence": "Verifikasi model dari grafik dan laporkan parameter beserta ketidakpastian."
+          },
+          {
+            "id": "osn-sma-fisika-2026-pr-02",
+            "title": "Listrik dan magnet atau optika",
+            "practical_task": "Gunakan rangkaian tegangan rendah, optik nonlaser, atau data yang disediakan untuk menguji hubungan.",
+            "practical_evidence": "Tentukan variabel kontrol, analisis galat, dan bandingkan dua model yang masuk akal."
+          },
+          {
+            "id": "osn-sma-fisika-2026-pr-03",
+            "title": "Fisika modern: evaluasi data",
+            "practical_task": "Gunakan data pengukuran yang disediakan atau simulasi yang diberi label, tanpa radiasi atau tegangan tinggi.",
+            "practical_evidence": "Tentukan parameter dan batas kesimpulan; fisika modern dicatat untuk jalur praktikum, bukan daftar teori OSN-K."
           }
         ]
       }

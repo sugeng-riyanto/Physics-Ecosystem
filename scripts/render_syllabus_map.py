@@ -11,10 +11,11 @@ out = [
     "# Physics Ecosystem | Syllabus Map", "",
     "This is an original production map for books and videos, not an official syllabus "
     "transcription or a certified learning-outcome crosswalk. Use the official source for exact "
-    "scope, wording, level, and examination year. Cambridge and IB entries are in English; "
+    "scope, wording, level, and examination year. Cambridge, IB and CSCA entries are in English; "
     "Kurikulum Indonesia and OSN entries are in Bahasa Indonesia.", "",
     "Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). "
     "Checklist marks are personal progress stored in Creator Studio, not in this file.", "",
+    "Practical preparation is a set of original teaching activities. Check the assessment route; classroom demos and enrichment are not automatically exam requirements.", "",
     "| Programme | Language | Topics | Sections |", "| --- | --- | ---: | ---: |",
 ]
 for s in index:
@@ -29,6 +30,10 @@ for s in index:
         out.extend([f'### {i}. {t["title"]}', ""])
         for j, section in enumerate(t["sections"], start=1):
             out.append(f'{j}. {section["title"]}')
+            if t.get("practical"):
+                labels = ("Aktivitas", "Bukti") if s["language"] == "id" else ("Task", "Evidence")
+                out.append(f'   - **{labels[0]}:** {section["practical_task"]}')
+                out.append(f'   - **{labels[1]}:** {section["practical_evidence"]}')
         out.append("")
 expected = "\n".join(out).rstrip() + "\n"
 

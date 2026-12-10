@@ -70,13 +70,18 @@ pub fn build(syllabus: Option<&Value>, depth: &str, language: &str) -> Value {
         .and_then(|p| p["levels"].get(depth));
     let get =
         |key: &str, fallback: Value| picked.and_then(|p| p.get(key)).cloned().unwrap_or(fallback);
+    let detail = syllabus.filter(|s| s["syllabus_language"] == language);
+    let practical = detail.and_then(|s| s["practical_task"].as_str());
+    let practical_evidence = detail.and_then(|s| s["practical_evidence"].as_str());
     json!({
         "depth":depth,"label":label,"bloom":bloom,
         "commands":get("commands",json!(prompts)),
         "command_basis":picked.and(profile).and_then(|p|p["command_basis"].as_str()).unwrap_or("teaching_prompts"),
         "uses_syllabus_examples":picked.is_some(),
         "priority":get("priority",json!(concepts)),
-        "practical":get("practical",json!(practice)),
+        "practical":practical.map(|t| json!(t)).unwrap_or_else(|| get("practical",json!(practice))),
+        "practical_selected":practical.is_some(),
+        "practical_evidence":practical_evidence,
         "evidence":get("evidence",json!(evidence)),
         "selected_section":syllabus.and_then(|s|s["section"].as_str()),
     })
