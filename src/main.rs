@@ -7,8 +7,8 @@ mod quality;
 mod source;
 mod syllabi;
 mod video;
-mod voice_storage;
 mod vidiq;
+mod voice_storage;
 mod workflow;
 mod worksheet;
 
@@ -391,7 +391,11 @@ async fn local_headers(req: Request, next: Next) -> Response {
         headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
         headers.insert(
             "permissions-policy",
-            HeaderValue::from_static(if is_voice { "microphone=(self), camera=()" } else { "microphone=(), camera=()" }),
+            HeaderValue::from_static(if is_voice {
+                "microphone=(self), camera=()"
+            } else {
+                "microphone=(), camera=()"
+            }),
         );
     } else {
         headers.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static("default-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"));
@@ -457,7 +461,8 @@ fn app_with_voice(store: Store, voice: voice_storage::Database) -> Router {
             get(|| async {
                 asset(
                     "text/html; charset=utf-8",
-                    include_str!("../web/index.html").replace("<!-- BOOK_CHAPTER_OPTIONS -->", &catalog::options_html()),
+                    include_str!("../web/index.html")
+                        .replace("<!-- BOOK_CHAPTER_OPTIONS -->", &catalog::options_html()),
                 )
             }),
         )
@@ -489,32 +494,119 @@ fn app_with_voice(store: Store, voice: voice_storage::Database) -> Router {
                 Json(json!({"status":"ok","service":"physics-ecosystem","mode":"local_demo"}))
             }),
         )
-        .route("/api/catalog", get(|| async { Json(json!({
-            "publication_target": catalog::target(),
-            "chapters": catalog::index()
-        })) }))
-        .route("/voice-studio", get(|| async { asset("text/html; charset=utf-8",include_str!("../web/voice.html")) }))
-        .route("/voice-library.js", get(|| async { asset("text/javascript; charset=utf-8", include_str!("../web/voice-library.js")) }))
-        .route("/voice.js", get(|| async { asset("text/javascript; charset=utf-8",include_str!("../web/voice.js")) }))
-        .route("/voice.css", get(|| async { asset("text/css; charset=utf-8",include_str!("../web/voice.css")) }))
-        .route("/syllabus.js", get(|| async { asset("text/javascript; charset=utf-8", include_str!("../web/syllabus.js")) }))
-        .route("/syllabus.css", get(|| async { asset("text/css; charset=utf-8", include_str!("../web/syllabus.css")) }))
-        .route("/syllabus-map.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/SYLLABUS-MAP.md")) }))
-        .route("/learning-depth.md", get(|| async { asset("text/markdown; charset=utf-8", include_str!("../docs/LEARNING-DEPTH.md")) }))
-        .route("/api/learning-depth", get(|| async { Json(learning::profiles()) }))
+        .route(
+            "/api/catalog",
+            get(|| async {
+                Json(json!({
+                    "publication_target": catalog::target(),
+                    "chapters": catalog::index()
+                }))
+            }),
+        )
+        .route(
+            "/voice-studio",
+            get(|| async {
+                asset(
+                    "text/html; charset=utf-8",
+                    include_str!("../web/voice.html"),
+                )
+            }),
+        )
+        .route(
+            "/voice-library.js",
+            get(|| async {
+                asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../web/voice-library.js"),
+                )
+            }),
+        )
+        .route(
+            "/voice.js",
+            get(|| async {
+                asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../web/voice.js"),
+                )
+            }),
+        )
+        .route(
+            "/voice.css",
+            get(|| async { asset("text/css; charset=utf-8", include_str!("../web/voice.css")) }),
+        )
+        .route(
+            "/syllabus.js",
+            get(|| async {
+                asset(
+                    "text/javascript; charset=utf-8",
+                    include_str!("../web/syllabus.js"),
+                )
+            }),
+        )
+        .route(
+            "/syllabus.css",
+            get(|| async {
+                asset(
+                    "text/css; charset=utf-8",
+                    include_str!("../web/syllabus.css"),
+                )
+            }),
+        )
+        .route(
+            "/syllabus-map.md",
+            get(|| async {
+                asset(
+                    "text/markdown; charset=utf-8",
+                    include_str!("../docs/SYLLABUS-MAP.md"),
+                )
+            }),
+        )
+        .route(
+            "/learning-depth.md",
+            get(|| async {
+                asset(
+                    "text/markdown; charset=utf-8",
+                    include_str!("../docs/LEARNING-DEPTH.md"),
+                )
+            }),
+        )
+        .route(
+            "/api/learning-depth",
+            get(|| async { Json(learning::profiles()) }),
+        )
         .route("/api/goal-options/{section}", get(goal_options))
         .route("/api/syllabi", get(|| async { Json(syllabi::index()) }))
         .route("/api/vidiq/balance", axum::routing::post(vidiq::check))
-        .route("/api/plans/import-preview", axum::routing::post(preview_import))
-        .route("/api/source/preview", axum::routing::post(source::extract).layer(DefaultBodyLimit::max(10 * 1024 * 1024)))
-        .route("/api/plans/{id}/video", get(video::status).post(video::start))
-        .route("/api/plans/{id}/video/publish", axum::routing::post(video::publish))
+        .route(
+            "/api/plans/import-preview",
+            axum::routing::post(preview_import),
+        )
+        .route(
+            "/api/source/preview",
+            axum::routing::post(source::extract).layer(DefaultBodyLimit::max(10 * 1024 * 1024)),
+        )
+        .route(
+            "/api/plans/{id}/video",
+            get(video::status).post(video::start),
+        )
+        .route(
+            "/api/plans/{id}/video/publish",
+            axum::routing::post(video::publish),
+        )
         .route("/api/plans/{id}/video/assets/{file}", get(video::asset))
         .route("/api/plans", get(list).post(create))
         .route("/api/plans/{id}", get(read).put(update).delete(remove))
         .route("/api/voice/takes", get(voice_storage::list))
-        .route("/api/voice/takes", axum::routing::post(voice_storage::save).layer(DefaultBodyLimit::max(8 * 1024 * 1024)))
-        .route("/api/voice/takes/{id}", get(voice_storage::audio).patch(voice_storage::update).delete(voice_storage::delete))
+        .route(
+            "/api/voice/takes",
+            axum::routing::post(voice_storage::save).layer(DefaultBodyLimit::max(8 * 1024 * 1024)),
+        )
+        .route(
+            "/api/voice/takes/{id}",
+            get(voice_storage::audio)
+                .patch(voice_storage::update)
+                .delete(voice_storage::delete),
+        )
         .layer(DefaultBodyLimit::max(128 * 1024))
         .layer(axum::Extension(voice))
         .layer(middleware::from_fn(local_headers))
@@ -560,9 +652,12 @@ async fn main() -> Result<(), &'static str> {
             .local_addr()
             .map_err(|_| "Unable to read bind address.")?
     );
-    axum::serve(listener, app_with_voice(store, voice_storage::connect().await?))
-        .await
-        .map_err(|_| "HTTP server stopped.")
+    axum::serve(
+        listener,
+        app_with_voice(store, voice_storage::connect().await?),
+    )
+    .await
+    .map_err(|_| "HTTP server stopped.")
 }
 
 #[cfg(test)]
