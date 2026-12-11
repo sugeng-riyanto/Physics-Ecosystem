@@ -4,6 +4,8 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 **Status:** prototipe lokal. Empat tahap saat ini berbasis aturan, bukan agen LLM atau analitik YouTube. Tidak mengambil statistik sungguhan, tidak membuat video, dan tidak bisa memublikasikan apa pun.
 
+**Mulai di sini:** [Playbook Produksi dan Katalog Pelajaran](docs/PRODUCTION-PLAYBOOK.md) untuk preset video, alur narasi dan worksheet, contoh rilis, serta evaluasi tooling animasi.
+
 ## Referensi kurikulum
 
 [Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) dan [Peta Silabus per Topik dan Bagian](docs/SYLLABUS-MAP.md) mencakup Cambridge, Kurikulum Indonesia, IB, CSCA, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
