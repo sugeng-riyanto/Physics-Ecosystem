@@ -600,7 +600,14 @@ mod tests {
 
     #[test]
     fn selected_book_chapter_reaches_description() {
-        let p = run("Waves", "en", Brief { chapter_id: "as9702-topic-08".into(), ..Brief::default() });
+        let p = run(
+            "Waves",
+            "en",
+            Brief {
+                chapter_id: "as9702-topic-08".into(),
+                ..Brief::default()
+            },
+        );
         let description = p["packaging"]["description"].as_str().unwrap();
         assert!(description.contains("Read the companion chapter: https://sugeng-riyanto.github.io/ASA-Summaries/topic-08-waves.html"));
         assert!(!description.contains("topic-01-physical-quantities"));
