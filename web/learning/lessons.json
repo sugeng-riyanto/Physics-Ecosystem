@@ -1,0 +1,100 @@
+{
+  "cam-0625-26-28-01-2": {
+    "title": {
+      "en": "Momentum and collisions",
+      "id": "Momentum dan tumbukan"
+    },
+    "videos": [
+      {
+        "language": "en",
+        "id": "MbmI0ZCG21A"
+      }
+    ],
+    "worksheet": {
+      "html": "/worksheets/momentum",
+      "pdf": "/worksheets/momentum/pdf",
+      "docx": "/worksheets/momentum/docx",
+      "epub": "/worksheets/momentum/epub",
+      "flipbook": "/worksheets/momentum/flipbook"
+    },
+    "scope": {
+      "en": "Momentum supplement; not the whole section."
+    }
+  },
+  "cam-9702-25-27-01-1": {
+    "title": {
+      "en": "Physical quantities and SI units",
+      "id": "Besaran fisika dan satuan SI"
+    },
+    "videos": [
+      {
+        "language": "en",
+        "id": "VkpriA4EkaU"
+      },
+      {
+        "language": "id",
+        "id": "SvHpfJbMMAA"
+      }
+    ],
+    "worksheet": {
+      "html": "/worksheets/quantities/html",
+      "pdf": "/worksheets/quantities/pdf",
+      "docx": "/worksheets/quantities/docx",
+      "epub": "/worksheets/quantities/epub",
+      "flipbook": "/worksheets/quantities/flipbook"
+    },
+    "scope": {
+      "en": "Topic 01 companion lesson and worksheet covering SI units, measurement uncertainties and vectors."
+    },
+    "book": "https://sugeng-riyanto.github.io/ASA-Summaries/topic-01-physical-quantities.html"
+  },
+  "cam-9702-25-27-01-2": {
+    "title": {
+      "en": "Uncertainties and vectors",
+      "id": "Ketidakpastian dan vektor"
+    },
+    "videos": [
+      {
+        "language": "en",
+        "id": "VkpriA4EkaU"
+      },
+      {
+        "language": "id",
+        "id": "SvHpfJbMMAA"
+      }
+    ],
+    "worksheet": {
+      "html": "/worksheets/quantities/html",
+      "pdf": "/worksheets/quantities/pdf",
+      "docx": "/worksheets/quantities/docx",
+      "epub": "/worksheets/quantities/epub",
+      "flipbook": "/worksheets/quantities/flipbook"
+    },
+    "scope": {
+      "en": "Use questions 3 and 4; this worksheet does not assess graphing."
+    },
+    "book": "https://sugeng-riyanto.github.io/ASA-Summaries/topic-01-physical-quantities.html"
+  },
+  "id-cp-fisika-03-1": {
+    "title": {
+      "en": "Fluids at rest and in motion",
+      "id": "Fluida diam dan bergerak"
+    },
+    "videos": [
+      {
+        "language": "id",
+        "id": "eQ89m48xwOo"
+      }
+    ],
+    "worksheet": {
+      "html": "/worksheets/fluids/html",
+      "pdf": "/worksheets/fluids/pdf",
+      "docx": "/worksheets/fluids/docx",
+      "epub": "/worksheets/fluids/epub",
+      "flipbook": "/worksheets/fluids/flipbook"
+    },
+    "scope": {
+      "en": "Grade XI: pressure, hydraulics, buoyancy and ideal flow."
+    }
+  }
+}

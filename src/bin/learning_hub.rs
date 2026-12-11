@@ -213,6 +213,18 @@ async fn mark_scheme(State(pool): State<PgPool>, h: HeaderMap) -> DbResult<Respo
 fn page(m: &'static str, txt: &'static str) -> Response {
     ([(header::CONTENT_TYPE, m)], txt).into_response()
 }
+async fn worksheet_asset(Path((slug, fmt)): Path<(String, String)>) -> Response {
+    let (mime, bytes): (&str, &[u8]) = include!("learning_assets.inc");
+    let mut response = ([(header::CONTENT_TYPE, mime)], bytes).into_response();
+    if matches!(fmt.as_str(), "pdf" | "docx" | "epub") {
+        let value = format!("attachment; filename={slug}-worksheet.{fmt}");
+        response.headers_mut().insert(
+            header::CONTENT_DISPOSITION,
+            HeaderValue::from_str(&value).expect("static worksheet filename"),
+        );
+    }
+    response
+}
 async fn guard(req: Request, next: Next) -> Response {
     let headers = req.headers();
     let host = headers
@@ -313,6 +325,38 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 )
             }),
         )
+        .route(
+            "/catalog.js",
+            get(|| async {
+                page(
+                    "application/javascript; charset=utf-8",
+                    include_str!("../../web/learning/catalog.js"),
+                )
+            }),
+        )
+        .route(
+            "/worksheet.css",
+            get(|| async {
+                page(
+                    "text/css; charset=utf-8",
+                    include_str!("../../web/learning/worksheet.css"),
+                )
+            }),
+        )
+        .route(
+            "/api/catalog/syllabi",
+            get(|| async { page("application/json", include_str!("../../data/syllabi.json")) }),
+        )
+        .route(
+            "/api/catalog/lessons",
+            get(|| async {
+                page(
+                    "application/json",
+                    include_str!("../../web/learning/lessons.json"),
+                )
+            }),
+        )
+        .route("/worksheets/{slug}/{fmt}", get(worksheet_asset))
         .route("/api/teacher/momentum-key", get(mark_scheme))
         .route("/api/workspace", get(workspace))
         .route("/api/demo/start", post(login))

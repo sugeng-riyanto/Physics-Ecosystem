@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [5 0 R 7 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1236 >>
+stream
+0.03 0.34 0.48 rg BT /F1 20 Tf 46 793 Td (Physical quantities and units) Tj ET
+0.08 0.16 0.27 rg BT /F1 10 Tf 46 767 Td (Cambridge AS Level Physics 9702 | Topic 01 | 20 marks) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 751 Td (Show your working and include units. Student edition.) Tj ET
+0.03 0.34 0.48 rg BT /F1 14 Tf 46 722 Td (1. Units and conversion) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 702 Td (\(a\) Convert 24.0 mm to metres. [2]) Tj ET
+0.85 0.90 0.94 RG 46 680 m 548 680 l S
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 668 Td (\(b\) Convert 3.0 mm^2 to m^2. Explain why you square the length conversion factor. [3]) Tj ET
+0.85 0.90 0.94 RG 46 646 m 548 646 l S
+0.03 0.34 0.48 rg BT /F1 14 Tf 46 619 Td (2. Dimensions and units) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 599 Td (\(a\) Derive the SI base units of pressure from p = F/A and F = ma. [3]) Tj ET
+0.85 0.90 0.94 RG 46 577 m 548 577 l S
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 565 Td (\(b\) The terms in s = ut + at^2 have matching dimensions. Explain why a dimensional check) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 548 Td (cannot detect the missing factor 1/2. [2]) Tj ET
+0.85 0.90 0.94 RG 46 526 m 548 526 l S
+0.08 0.16 0.27 rg BT /F1 9 Tf 46 499 Td (Physics Ecosystem | Page 1) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1365 >>
+stream
+0.03 0.34 0.48 rg BT /F1 20 Tf 46 793 Td (Physical quantities and units) Tj ET
+0.08 0.16 0.27 rg BT /F1 10 Tf 46 767 Td (Cambridge AS Level Physics 9702 | Topic 01 | 20 marks) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 751 Td (Show your working and include units. Student edition.) Tj ET
+0.03 0.34 0.48 rg BT /F1 14 Tf 46 722 Td (3. Measurement and uncertainty) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 702 Td (A micrometer reads 15.62 mm and has a positive zero error of 0.12 mm.) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 685 Td (\(a\) Calculate the corrected reading. [2]) Tj ET
+0.85 0.90 0.94 RG 46 663 m 548 663 l S
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 651 Td (\(b\) A ruler gives a length of \(20.0 +/- 0.2\) cm. Calculate the percentage uncertainty. [2]) Tj ET
+0.85 0.90 0.94 RG 46 629 m 548 629 l S
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 617 Td (\(c\) Explain the effect of repeating a measurement with an uncorrected zero error. [2]) Tj ET
+0.85 0.90 0.94 RG 46 595 m 548 595 l S
+0.03 0.34 0.48 rg BT /F1 14 Tf 46 568 Td (4. Vector reasoning) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 548 Td (Two forces of 6.0 N east and 8.0 N north act at the same point. Draw a vector diagram and) Tj ET
+0.08 0.16 0.27 rg BT /F1 11 Tf 46 531 Td (determine the magnitude and direction of the resultant. [4]) Tj ET
+0.08 0.16 0.27 rg BT /F1 9 Tf 46 499 Td (Physics Ecosystem | Page 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001479 00000 n 
+0000001605 00000 n 
+0000003022 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3148
+%%EOF

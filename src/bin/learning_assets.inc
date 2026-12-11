@@ -1,0 +1,18 @@
+match (slug.as_str(), fmt.as_str()) {
+("momentum", "html") => ("text/html; charset=utf-8", include_bytes!("../../web/learning/assets/momentum.html")),
+("momentum", "pdf") => ("application/pdf", include_bytes!("../../web/learning/assets/momentum.pdf")),
+("momentum", "docx") => ("application/vnd.openxmlformats-officedocument.wordprocessingml.document", include_bytes!("../../web/learning/assets/momentum.docx")),
+("momentum", "epub") => ("application/epub+zip", include_bytes!("../../web/learning/assets/momentum.epub")),
+("momentum", "flipbook") => ("text/html; charset=utf-8", include_bytes!("../../web/learning/assets/momentum.flipbook")),
+("quantities", "html") => ("text/html; charset=utf-8", include_bytes!("../../web/learning/assets/quantities.html")),
+("quantities", "pdf") => ("application/pdf", include_bytes!("../../web/learning/assets/quantities.pdf")),
+("quantities", "docx") => ("application/vnd.openxmlformats-officedocument.wordprocessingml.document", include_bytes!("../../web/learning/assets/quantities.docx")),
+("quantities", "epub") => ("application/epub+zip", include_bytes!("../../web/learning/assets/quantities.epub")),
+("quantities", "flipbook") => ("text/html; charset=utf-8", include_bytes!("../../web/learning/assets/quantities.flipbook")),
+("fluids", "html") => ("text/html; charset=utf-8", include_bytes!("../../web/learning/assets/fluids.html")),
+("fluids", "pdf") => ("application/pdf", include_bytes!("../../web/learning/assets/fluids.pdf")),
+("fluids", "docx") => ("application/vnd.openxmlformats-officedocument.wordprocessingml.document", include_bytes!("../../web/learning/assets/fluids.docx")),
+("fluids", "epub") => ("application/epub+zip", include_bytes!("../../web/learning/assets/fluids.epub")),
+("fluids", "flipbook") => ("text/html; charset=utf-8", include_bytes!("../../web/learning/assets/fluids.flipbook")),
+_ => return StatusCode::NOT_FOUND.into_response(),
+}
