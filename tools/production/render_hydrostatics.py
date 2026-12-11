@@ -8,7 +8,7 @@ from pathlib import Path
 import argparse
 
 PALETTES = {
-    'motion': ('#F3F8FF', '#10284A', secondary, '#ABE4F6', '#216B9E', '#B34D08'),
+    'motion': ('#F3F8FF', '#10284A', '#355883', '#ABE4F6', '#216B9E', '#B34D08'),
     'fluids': ('#F0FCF7', '#112F34', '#305953', '#A5E7D6', '#086B63', '#AD4B04'),
     'waves': ('#FAF5FF', '#2F214D', '#544376', '#DDD2FD', '#6346AB', '#A13660'),
     'thermal': ('#FFF8F0', '#3C251B', '#614735', '#FBDBC0', '#A34A29', '#17636B'),
@@ -40,6 +40,7 @@ bx.grid(alpha=.22)
 line,=bx.plot([],[],color=line_color,lw=2)
 dot=bx.scatter([],[],c=emphasis,s=55,zorder=5)
 info=f.text(.08,.105,'',fontsize=17,weight='bold')
+formula = f.text(.60,.10,'',fontsize=16,color=ink,weight='bold')
 f.text(.08,.052,'Data simulasi, bukan pengukuran. Tekanan atmosfer tidak termasuk dalam angka di grafik.',fontsize=11,color=secondary)
 def update(frame):
  j=min(frame//72,3)
@@ -48,6 +49,7 @@ def update(frame):
  line.set_data(np.r_[0,h[:j+1]*100],np.r_[0,p[:j+1]])
  dot.set_offsets(np.column_stack((h[:j+1]*100,p[:j+1])))
  info.set_text(f'h = {h[j]*100:.0f} cm  •  A dan B masing-masing {p[j]:.0f} Pa')
- return d,s,line,dot,info
+ formula.set_text(r'$p-p_0=\rho gh=\mathrm{'+f'{p[j]:.0f}'+r'\ Pa}$')
+ return d,s,line,dot,info,formula
 anim=FuncAnimation(f,update,frames=288)
 anim.save(args.output,writer=FFMpegWriter(fps=24,codec='libx264',extra_args=['-pix_fmt','yuv420p','-threads','2','-movflags','+faststart']),dpi=100)
