@@ -71,7 +71,7 @@ pub fn chapter(key: &str, language: &str) -> Option<Value> {
     });
     if key == CHAPTER_ID {
         let en = "https://www.youtube.com/watch?v=VkpriA4EkaU";
-        let id = "https://www.youtube.com/watch?v=TsJfGYccRJQ";
+        let id = "https://www.youtube.com/watch?v=SvHpfJbMMAA";
         chapter["companion_videos"] = json!({"en": en, "id": id});
         chapter["existing_video_for_language"] = json!(if language == "id" { id } else { en });
     }
