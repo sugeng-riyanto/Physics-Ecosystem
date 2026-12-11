@@ -42,7 +42,7 @@ Siapkan untuk ditinjau. Jangan unggah atau ubah visibilitas tanpa instruksi untu
 | --- | --- | --- |
 | IGCSE Physics 0625/42, May/June 2024 | [Video revisi Public](https://www.youtube.com/watch?v=fYiufOPJSDM) | Pembahasan teori 35 menit, soal bernomor, alur pemecahan, diagram baru tanpa logo Cambridge |
 | IGCSE Physics 0625/22, May/June 2024 | [Video Public](https://www.youtube.com/watch?v=l80t56EwJy0) dan [Concept Lab](https://sugeng-riyanto.github.io/ASA-Summaries/physics-ecosystem/igcse/0625-22-mj-2024/) | 40 soal, chapter per soal, hitung mundur, dua kuis YouTube, enam model web. Di video, jeda dan visual bukan kontrol interaktif; model web benar-benar bisa dicoba |
-| AS Physics Kinematics, English | Video dan paket diserahkan privat; belum diunggah saat pencatatan | MP4 20:00, 12 chapter, 206 subtitle, lima jeda berpikir, thumbnail dan deskripsi. Worksheet A4: enam soal orisinal, 40 marks, saran 45 menit. PDF kunci guru terpisah, berisi reasoning, pembagian poin dan pemetaan chapter |
+| AS Physics Kinematics, English | [Video Public](https://www.youtube.com/watch?v=fwzRsWCTnZE); aset guru tetap privat | MP4 20:00, 12 chapter, 206 subtitle, lima jeda berpikir, thumbnail dan deskripsi. Worksheet A4: enam soal orisinal, 40 marks, saran 45 menit. PDF kunci guru terpisah, berisi reasoning, pembagian poin dan pemetaan chapter |
 
 Untuk sesi Kinematics, cocokkan latihan dengan chapter: 01:04 vektor; 02:35 speed/velocity; 05:53 luas bertanda dan kemiringan grafik; 07:40 persamaan percepatan konstan; 09:19 pengereman; 11:02 jatuh bebas; 13:01 gerak dua tahap; 14:43 proyektil horizontal; 16:47 proyektil bersudut.
 
@@ -55,3 +55,45 @@ Untuk sesi Kinematics, cocokkan latihan dengan chapter: 01:04 vektor; 02:35 spee
 ## Batas arsip publik
 
 Repo kode publik menyimpan panduan, sumber publik, konfigurasi contoh, dan metadata rilis yang boleh dibagikan. Rekaman mentah/master suara, kredensial, data siswa, scan soal, mark scheme, worksheet/kunci yang dimaksudkan privat, dan video yang belum diterbitkan tidak ikut diunggah. Pisahkan penyimpanan privat, periksa hak aksesnya, dan jangan memasukkan tautan privat ke dokumentasi publik. Rilis konten berikutnya memerlukan keputusan untuk versi dan visibilitasnya sendiri.
+
+
+## Peta topik produksi: konsep → hukum/hubungan → model
+
+Peta ini menyusun playlist dan storyboard, bukan mengganti struktur silabus resmi. Satu konten boleh diberi lebih dari satu tag. **Konsep** adalah gagasan yang perlu dipahami. **Hukum atau hubungan** memberi prediksi yang dapat diuji. **Prinsip/model** menjelaskan pola serta batas berlakunya. Jangan memaksakan satu label kalau memang lebih tepat disebut hubungan matematika.
+
+| Rumpun | Konsep | Hukum/hubungan | Model visual |
+| --- | --- | --- | --- |
+| Mechanics | Gerak, gaya, momentum | Hukum Newton | Troli dan grafik sinkron. Kekekalan momentum saat impuls eksternal dapat diabaikan. |
+| Thermal Physics | Suhu, kalor, energi internal | Hukum I Termodinamika | Piston; perlihatkan energi masuk/keluar dan definisikan tanda kerja yang dipakai. |
+| Light / Optics | Pembiasan, pemantulan, bayangan | Hukum Snell | Diagram sinar dengan garis normal; sudut diukur dari normal, bukan permukaan. |
+| Waves | Amplitudo, frekuensi, fase | Hubungan v = fλ | Dua pulsa bertemu; superposisi berlaku dalam model linear. |
+| Electricity | Arus, beda potensial, hambatan | Hukum Ohm untuk komponen ohmik pada kondisi tetap | Rangkaian arus tunak; konservasi muatan di simpul. |
+| Magnetism & Electromagnetism | Medan, fluks, induksi | Hukum Faraday dan aturan arah Lenz | Magnet masuk dan keluar kumparan; sambungkan pembacaan meter dengan perubahan fluks. |
+| Atomic & Nuclear | Isotop, peluruhan, waktu paruh | Peluruhan eksponensial | Populasi kecil dan besar dibandingkan dengan kurva harapan; kejadian individual tetap acak. |
+| Space Physics | Gravitasi, orbit, redshift | Gravitasi Newton dan hukum Kepler | Orbit sebagai jatuh bebas; bedakan vektor kecepatan dan percepatan. |
+| Modern Physics (tag lintas rumpun) | Foton, spektrum, probabilitas, relativitas | Pilih sesuai model: E = hf, selisih tingkat energi, atau transformasi relativistik | Mulai dari pembacaan alat, spektrum, titik detektor, atau jam; jangan gambar klasik sebagai fakta kuantum. |
+
+## Standar visual: mulai dari yang dapat diukur
+
+- **Demo nyata → overlay model → persamaan → soal transfer.** Satu adegan menekankan satu perubahan. Kamera tetap, frame rate diketahui, dan skala berada di bidang gerak. Jika animasi diperlambat, beri label dan bedakan waktu simulasi dari waktu tayang.
+- **Satu jam untuk semua representasi.** Hitung koordinat, panah, penanda grafik dan penghitung waktu dari sumber waktu yang sama. Motion dapat digunakan untuk label dan transisi; jangan tambahkan easing ke koordinat fisika kecuali model memang memprediksi itu. Uji beberapa frame dengan hitungan manual, satu kondisi batas, dan satu kondisi yang diubah.
+- **Pisahkan rekaman, simulasi, dan prediksi.** Gunakan label berbeda dan jelaskan asumsi. Pada dua bola dengan ketinggian awal sama dan hambatan udara diabaikan, setelah 0,50 s keduanya turun sekitar 1,23 m; bola dengan kecepatan horizontal 6 m/s juga maju 3,00 m. [Foto stroboskop dan model OpenStax](https://openstax.org/books/university-physics-volume-1/pages/4-1-displacement-and-velocity-vectors).
+- **Beri kesempatan berpikir.** Urutkan prediksi → bukti → penjelasan; sinkronkan penjelasan lisan dan label, gunakan chapter, dan ajak penonton menjeda ketika soal membutuhkan lebih banyak waktu. [Prinsip segmentasi Mayer](https://www.cambridge.org/core/books/abs/multimedia-learning/segmenting-principle/37240877DDA0362355ADB39936027982).
+
+### Referensi Modern Physics
+
+| Topik | Adegan yang disarankan | Referensi ilmiah |
+| --- | --- | --- |
+| Efek fotolistrik | Ubah intensitas pada frekuensi tetap, lalu ubah frekuensi. Tampilkan arus dan energi maksimum sebagai besaran yang berbeda. | [OpenStax](https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect) · [PhET](https://phet.colorado.edu/oc/simulations/photoelectric-effect) |
+| Spektrum hidrogen | Garis spektrum ↔ selisih energi; panah diagram bukan orbit elektron. | [PhET: Models of the Hydrogen Atom](https://phet.colorado.edu/en/simulations/models-of-the-hydrogen-atom) |
+| Celah ganda kuantum | Titik detektor individual membentuk pola. Labeli titik hasil sampling sebagai simulasi; jangan gambar lintasan pasti elektron. | [Eksperimen elektron Bach dkk.](https://iopscience.iop.org/article/10.1088/1367-2630/15/3/033018) |
+| Radioaktivitas | Tampilkan cacah mentah, background, dan hasil koreksi; bandingkan sampel kecil dan besar dengan kurva harapan. Gunakan data sintetis yang transparan, bukan sumber radioaktif untuk video rumahan. | [OpenStax: Radioactive Decay](https://openstax.org/books/university-physics-volume-3/pages/10-3-radioactive-decay) |
+| Relativitas khusus | Bandingkan dua kerangka pada jam cahaya dan labeli dua peristiwa yang sama. | [OpenStax: Time Dilation](https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation) |
+
+Referensi cara bercerita: [Veritasium: mulai dari eksperimen](https://www.youtube.com/watch?v=GzbKb59my3U); [MinutePhysics: diagram ruang-waktu](https://www.youtube.com/watch?v=hTxWAQGgeQw); [Cognito: grafik dan latihan waktu paruh](https://www.youtube.com/watch?v=wvgT52mwM3Y). Gunakan pola visual dan pedagoginya; gunakan gambar dan narasi orisinal sendiri.
+
+### Manim dan perlengkapan produksi
+
+- [3b1b/manim](https://github.com/3b1b/manim) adalah mesin yang digunakan 3Blue1Brown. [Manim Community](https://github.com/ManimCommunity/manim/) adalah fork yang dipelihara komunitas. API dan contoh kode kedua varian tidak selalu dapat dipertukarkan. Untuk belajar dan membuat purwarupa baru, pilih Community Edition serta dokumentasi yang sesuai, sebagaimana [disarankan oleh 3Blue1Brown](https://www.3blue1brown.com/about/).
+- **Belum menjadi dependensi produksi.** Uji kandidat Manim dengan satu adegan pendek, misalnya menyorot background pada grafik peluruhan, kemudian bandingkan hasil rendernya dengan storyboard yang sama. Periksa persamaan, keterbacaan HP, durasi, dan kemampuan mengulang hasil. Jangan ganti alur 15 menit yang sudah berjalan hanya karena pustaka baru tersedia.
+- **Produksi tanpa Codex** sesuai pilihan pemilik. Python/Pillow, narasi lokal dan FFmpeg masih menjadi alur yang sudah berfungsi. Motion 15.0.2 dan Motion AI Kit 14.5.0 diuji terpisah di cloud: interpolasi Motion lulus, koneksi MCP belum diuji dan bukan syarat render. Jangan memasukkan konfigurasi pribadi atau kredensial ke repo.
