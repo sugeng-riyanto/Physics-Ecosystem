@@ -12,8 +12,7 @@ In WSL as a regular user, install Rust (see rust-toolchain.toml), PostgreSQL 14+
 ## Syllabus catalog
 
 English is the default interface and worksheet language. The syllabus browser reads
-the same section IDs as Creator Studio. Turn off With a video or worksheet to
-browse the full syllabus, including sections that have no released materials.
+the same section IDs as Creator Studio. The full syllabus map is visible by default with collapsible programmes and topics. Ready to study links open the corresponding section. Check With a video or worksheet to show only published material. Section links use stable IDs.
 Videos are labelled by spoken language and load only on user click. The
 Cambridge IGCSE Momentum, Cambridge AS quantities, and Indonesian Grade XI
 fluids packs each have PDF, DOCX, HTML, EPUB and flipbook. The AS lesson is linked
