@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title desc">
+<title id="title">Hooke's law apparatus</title><desc id="desc">A hanging spring with mass hanger and pointer next to a vertical ruler; extension is the difference between loaded and reference readings.</desc>
+<rect width="640" height="400" fill="#fff"/>
+<g stroke="#17212b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<rect x="75" y="354" width="300" height="18" rx="3"/><rect x="123" y="30" width="10" height="324"/><path d="M133 48H300M285 48V65l-14 9 28 14 -28 14 28 14 -28 14 28 14 -28 14 28 14 -28 14 28 14 -14 10V238"/>
+<path d="M285 238H330L322 233M285 238V260"/><rect x="260" y="260" width="50" height="44" rx="2" fill="#e2e8f0"/>
+<rect x="346" y="65" width="42" height="270" fill="#f8fafc"/>
+<path d="M346 85h18m-18 20h10m-10 20h18m-18 20h10m-10 20h18m-18 20h10m-10 20h18m-18 20h10m-10 20h18m-18 20h10m-10 20h18m-18 20h10m-10 20h18"/>
+<path d="M245 158H410M330 238H410" stroke-dasharray="6 5" stroke-width="1.5"/>
+<path d="M410 158V238M405 165L410 158L415 165M405 231L410 238L415 231" stroke="#2563eb"/>
+</g><g font-family="sans-serif" font-size="15" fill="#17212b"><text x="422" y="162">reference reading</text><text x="422" y="242">loaded reading</text><text x="422" y="199" fill="#2563eb">extension x</text><text x="188" y="291">load</text><text x="74" y="390">labeled schematic — not to scale</text></g>
+</svg>
