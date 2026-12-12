@@ -20,3 +20,5 @@ Untuk topik grafik kecepatan–waktu, siswa tidak cukup menghitung gradien denga
 Bekukan versi profil saat tugas diberikan; perubahan tidak boleh mengubah nilai lama diam-diam. Status aktivasi: referensi → rubrik dan sumber terverifikasi → uji lokal → aktif. Uji skor nol vs kosong, skor di luar rentang, retake, publikasi guru, pembatasan lintas kelas/sekolah melalui URL dan ekspor PDF/XLSX, serta akses kunci jawaban. Hanya guru berwenang yang mengesahkan nilai; siswa melihat hasil miliknya setelah diterbitkan. Laporan wali dan sekolah mengikuti lingkup peran; investor hanya agregat tanpa identitas.
 
 Saat ini contoh penilaian terstruktur **IGCSE 0625** telah diuji lokal. Profil lain belum otomatis aktif. Prioritas pilot berikut: IB SL/HL dengan latihan per level dan rubrik IA, lalu Kurikulum Nasional dan jalur lainnya. Dokumen ini tidak mengubah nilai, fitur atau produksi.
+
+[Template asesmen berkala](ASSESSMENT-CADENCE.md) memetakan diagnostik, exit ticket, tes unit, praktikum, PTS/PAS, mock exam dan retake ke pengukuran progres.
