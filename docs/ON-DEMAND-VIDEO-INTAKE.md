@@ -15,6 +15,12 @@ Run requested episodes alongside the regular syllabus queue. Use a unique lesson
 
 For SMP episodes that combine Cambridge Lower Secondary Science (Checkpoint) and IPA Kurikulum Nasional, use the [Checkpoint × IPA production prompt](CHECKPOINT-IPA-VIDEO-PROMPT.md) before drafting. It also applies to dual-curriculum episodes in the regular syllabus queue. Keep official curriculum overlap separate from optional enrichment; do not force alignment.
 
+## Default quality standard for every YouTube episode
+
+Apply the [faceless YouTube strategy](FACELESS-YOUTUBE-STRATEGY.md) alongside this checklist for both on-demand and scheduled episodes. Start with a visible phenomenon that delivers the title and thumbnail promise. Build from prediction to evidence and explanation before the transfer question. Use the approved personal voice at a natural pace, with real thinking time and captions synced to the final audio.
+
+Before marking a cut ready, play the actual export. Check that scientific models, signs, scales and units agree with the narration; diagrams and captions are readable on a phone; and the worksheet and its separate answer key assess the stated objectives. If a check fails, keep the cut in preview and fix it before scheduling. When enough analytics are available, use comparable retention and traffic-source data to improve future cuts, without lowering the quality gate.
+
 ## Production checklist
 
 1. Verify source, copyright, goal, numbers and assumptions. Write an original example and an independently checked answer.
