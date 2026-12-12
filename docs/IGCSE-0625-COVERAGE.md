@@ -6,19 +6,19 @@ Audit draft for Physics Ecosystem · 2026–2028, Version 2 (December 2025). [Of
 
 | Evidence state | Core | Supplement | Total |
 |---|---:|---:|---:|
-| Planned – gap | 3 | 0 | 3 |
+| In production – gap | 3 | 0 | 3 |
 | Preview evidenced | 1 | 3 | 4 |
-| Preview partial | 2 | 1 | 3 |
+| Preview partial | 3 | 1 | 4 |
 | Public evidenced | 8 | 6 | 14 |
 | Public partial | 12 | 9 | 21 |
-| Unmapped | 171 | 108 | 279 |
+| Unmapped | 170 | 108 | 278 |
 | **Official objectives** | **197** | **127** | **324** |
 
 The **58** objective-bearing subsections below contain **324 numbered objectives** and **105 lettered clauses** recorded under parent objectives (clauses are not counted again). Rows `3.2.2:C2` or `5.2.4:S3` use the official section and printed number, with an audit tier prefix (C = Core, S = Supplement). Check the entire official requirement and all lettered clauses before upgrading a row. **Extended covers both C and S.**
 
 - **Public evidenced:** the audited channel lesson and matching production assets evidence the full objective. **Public partial:** some elements are visible or documented; do not count as complete. The public list was checked in Studio on 12 Dec 2026; evidence was cross-checked against lesson materials, not a fresh full watch of every public video.
 - **Preview evidenced / partial:** the same distinction for the private IG‑01 cut; preview is not public coverage and is not final QA approval. Private review links stay in the internal release sheet.
-- **Planned – gap** and **Unmapped** are gaps in verified mapping, not evidence the topic has never appeared. To upgrade, add the exact title/video ID, chapter or elapsed time, artifact revision where applicable, and verify the whole objective.
+- **In production – gap** and **Unmapped** are gaps in verified mapping, not evidence the topic has never appeared. To upgrade, add the exact title/video ID, chapter or elapsed time, artifact revision where applicable, and verify the whole objective.
 - Full-past-paper videos are not used as coverage by default. Only an audited checkpoint with an exact mapping could count, and a worked exam item alone does not necessarily teach a full learning objective.
 
 ### Evidence labels
@@ -31,7 +31,7 @@ The **58** objective-bearing subsections below contain **324 numbered objectives
 
 ### Next standalone lesson: IG‑08, *Where does a ray bend?*
 
-The existing queue places this after IG‑01 within IGCSE. Target **3.2.2 C1–C3** ([p.24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24)): measure angles from the normal, use **two block shapes** in a ray-box investigation, and explain ray paths on entry and exit. A bright top-down ray-box scene plus a documented simulation could test the misconception that angles are measured to the surface. Show a rectangle and semicircle, use measured values only if a real experiment provides them, and distinguish the observed ray from the simulated ray. Leave **C4–C5 and S6–S9** for dedicated follow-up objectives; do not claim the whole refraction unit. The existing public Concept Lab is a useful companion but not a standalone C1–C3 lesson. This is a production recommendation, not a date change or public booking.
+The existing queue places this after IG‑01 within IGCSE. Target **3.2.2 C1–C3** ([p.24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24)): measure angles from the normal, use **two block shapes** in a ray-box investigation, and explain ray paths on entry and exit. A bright top-down ray-box scene plus a documented simulation could test the misconception that angles are measured to the surface. Show a rectangle and semicircle, use measured values only if a real experiment provides them, and distinguish the observed ray from the simulated ray. Leave **C4–C5 and S6–S9** for dedicated follow-up objectives; do not claim the whole refraction unit. The existing public Concept Lab is a useful companion but not a standalone C1–C3 lesson. Production started: the technical visual proof and storyboard exist; no narrated end-to-end preview or public video is claimed. This is not a date change or public booking.
 
 ## Subject objectives
 
@@ -53,7 +53,7 @@ The existing queue places this after IG‑01 within IGCSE. Target **3.2.2 C1–C
 |---|---|---|---|---|
 | `1.2:C1` | [13](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=13) | — | Public partial | Q 00:20: distance/time as derived speed unit; no verified worked speed calculation. |
 | `1.2:C2` | [13](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=13) | — | Public partial | M vector segment: velocity contrasted with speed; formal definition not explicitly verified. |
-| `1.2:C3` | [13](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=13) | — | Unmapped | — |
+| `1.2:C3` | [13](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=13) | — | Preview partial | G companion package includes average-speed reasoning; dedicated worked calculation in the exact cut not verified. |
 | `1.2:C4` | [13](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=13) | — | Preview partial | G 00:39–01:43: interpret speed–time only; plotting/sketching and distance–time not complete. |
 | `1.2:C5` | [13](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=13) | (a) (b) (c) (d) | Preview partial | G 01:15–03:03: constant, speeding up and slowing down; add an explicit stationary segment. |
 | `1.2:C6` | [13](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=13) | — | Unmapped | — |
@@ -297,9 +297,9 @@ The existing queue places this after IG‑01 within IGCSE. Target **3.2.2 C1–C
 
 | Item ID | Official page | Lettered clauses | Evidence status | Proof or missing detail |
 |---|---|---|---|---|
-| `3.2.2:C1` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | Planned – gap | IG‑08: label and measure both ray angles relative to the normal. |
-| `3.2.2:C2` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | Planned – gap | IG‑08: compare a rectangular and a semicircular transparent block; label simulated data. |
-| `3.2.2:C3` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | Planned – gap | IG‑08: model entry and exit, normal incidence and differing directions of travel across interfaces. |
+| `3.2.2:C1` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | In production – gap | IG‑08: label and measure both ray angles relative to the normal. |
+| `3.2.2:C2` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | In production – gap | IG‑08: compare a rectangular and a semicircular transparent block; label simulated data. |
+| `3.2.2:C3` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | In production – gap | IG‑08: model entry and exit, normal incidence and differing directions of travel across interfaces. |
 | `3.2.2:C4` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | Unmapped | — |
 | `3.2.2:C5` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | Unmapped | — |
 | `3.2.2:S6` | [24](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf#page=24) | — | Unmapped | — |
