@@ -21,6 +21,19 @@ Apply the [faceless YouTube strategy](FACELESS-YOUTUBE-STRATEGY.md) alongside th
 
 Before marking a cut ready, play the actual export. Check that scientific models, signs, scales and units agree with the narration; diagrams and captions are readable on a phone; and the worksheet and its separate answer key assess the stated objectives. If a check fails, keep the cut in preview and fix it before scheduling. When enough analytics are available, use comparable retention and traffic-source data to improve future cuts, without lowering the quality gate.
 
+## Visual theme follows the physics
+
+Vary looks between episodes; keep colors meaningful and consistent within each lesson. Pick one main palette from the scientific model and use the same semantic labels in the companion lab. Use direct labels, dashed lines or distinct shapes as well as color; check the graph and caption at phone size and greyscale. These are starting points, not fixed genre rules:
+
+| Topic | Recommended direction | What the palette should make clear |
+| --- | --- | --- |
+| Measurement and graphs | Light Lab: paper white, navy ink, teal and orange accents | Read axes, compare scales, distinguish a model from measurements; reserve orange for a highlighted point or anomaly. |
+| Mechanics and energy | Clear Motion: bright cool background, navy lines, cobalt and coral vectors | Distinguish direction and changing quantities; keep the same label and color for each tracked quantity. |
+| Optics and waves | Modern Dark: navy/slate, amber or cyan, pale dashed guides | Keep the ray or wave visible; label normal, incident/refracted rays or phase explicitly. |
+| Thermal physics and fluids | Deep teal and warm copper, or a light variation for data tables | Indicate warm/cool only where the color scale is explained; use visible labels for pressure, depth and direction. |
+
+Keep the channel identity through consistent type, layout and thumbnails; do not change palette mid-explanation just for variety. Verify accessible contrast before locking the visual cut.
+
 ## Production checklist
 
 1. Verify source, copyright, goal, numbers and assumptions. Write an original example and an independently checked answer.
