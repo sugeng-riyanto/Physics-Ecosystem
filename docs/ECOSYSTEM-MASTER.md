@@ -32,6 +32,10 @@ Satu topik dan tujuan resmi bisa dipakai ulang secara terkendali. Mulai dengan p
 
 Satu topik yang beririsan boleh berbagi simulasi inti (misalnya grafik gerak). Buat varian per silabus hanya jika tujuan, kedalaman, istilah, bahasa, praktikum, atau penilaiannya berbeda. Catat padanan yang terverifikasi, bukan menganggap skala nilai atau cakupan Cambridge dan Kurikulum Nasional sama. Versi dan hak akses aset tetap terpisah; jangan menggandakan master bagi setiap siswa.
 
+## Penilaian per silabus
+
+[Standar penilaian](ASSESSMENT-BY-SYLLABUS.md) membedakan skor tugas, level berdasarkan bukti, dan hasil mock. Jangan pakai satu skala grade untuk semua kurikulum.
+
 ## Pilot dan batas siap
 
 Pilot: **AS Level, Bab 1 — Physical Quantities, Measurement Techniques & Experimental Skills**. Sebelum menyebut satu bab siap:
