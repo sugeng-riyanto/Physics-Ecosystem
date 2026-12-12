@@ -20,6 +20,18 @@
 - **Drive Restricted** menyimpan sumber dan paket hasil versi tertentu; **Release Queue** menunjukkan status terverifikasi; **YouTube Studio** adalah sumber kebenaran untuk jadwal dan visibility; **LMS** menyimpan akses, percobaan, anotasi, penilaian dan progres. Jangan menaruh data siswa, kunci guru, raw voice atau kredensial di GitHub.
 - Paket siswa: bacaan, video/caption, simulasi atau demonstrasi, worksheet dan umpan balik sesuai akses. Paket guru: tujuan dan rubrik, kunci bernalar, penugasan, hasil kelas dan ekspor sesuai hak. Jangan menandai format PDF/DOCX/HTML/EPUB/flipbook sebagai tersedia jika belum dibuat dan diuji.
 
+## Matriks produk berdasarkan silabus
+
+Satu topik dan tujuan resmi bisa dipakai ulang secara terkendali. Mulai dengan paket pelajaran terkecil, lalu gabungkan hanya materi yang sudah lolos cek pada tingkat yang sesuai.
+
+| Tingkat paket | Produk yang dapat lahir | Pemeriksaan sebelum dirilis |
+| --- | --- | --- |
+| Satu tujuan / topik | Bagian bab, video konsep, satu simulasi atau demonstrasi, worksheet siswa dan kunci guru terpisah, tugas LMS. | Tujuan, data, istilah dan tingkat kesulitan cocok pada semua aset. |
+| Satu bab | E-book/bab cetak, playlist bab, workbook, praktikum/Concept Lab, paket guru dengan rubrik, laporan progres LMS. | Cakupan subtopik dan praktikum terpetakan; tidak semua tujuan perlu video tersendiri. |
+| Satu jalur silabus | Buku lengkap per jenjang/edisi, seri YouTube, bank soal orisinal, paket revisi ujian/OSN, paket guru/sekolah. | Audit seluruh cakupan, edisi dan prasyarat; jangan memakai soal atau gambar berhak cipta tanpa izin. |
+
+Satu topik yang beririsan boleh berbagi simulasi inti (misalnya grafik gerak). Buat varian per silabus hanya jika tujuan, kedalaman, istilah, bahasa, praktikum, atau penilaiannya berbeda. Catat padanan yang terverifikasi, bukan menganggap skala nilai atau cakupan Cambridge dan Kurikulum Nasional sama. Versi dan hak akses aset tetap terpisah; jangan menggandakan master bagi setiap siswa.
+
 ## Pilot dan batas siap
 
 Pilot: **AS Level, Bab 1 — Physical Quantities, Measurement Techniques & Experimental Skills**. Sebelum menyebut satu bab siap:
