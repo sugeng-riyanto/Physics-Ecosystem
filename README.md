@@ -6,6 +6,8 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 **Mulai di sini:** [Playbook Produksi dan Katalog Pelajaran](docs/PRODUCTION-PLAYBOOK.md) untuk preset video, alur narasi dan worksheet, contoh rilis, serta evaluasi tooling animasi.
 
+**Peta utama lintas produk:** [Physics Ecosystem — Peta Utama](docs/ECOSYSTEM-MASTER.md) menyatukan buku, YouTube, worksheet, produksi dan Learning Hub. Peta ini membedakan rancangan dari fitur yang sudah diuji.
+
 ## Referensi kurikulum
 
 [Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) dan [Peta Silabus per Topik dan Bagian](docs/SYLLABUS-MAP.md) mencakup Cambridge, Kurikulum Indonesia, IB, CSCA, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
