@@ -12,6 +12,10 @@ One coordinator owns the daily sprint; specialist roles hand off artifacts, not 
 | Voice and Render | Uses exact owner-approved EN/ID narration, freezes audio and captions, and renders from the manifest on qualified PC/laptop/cloud. Emits immutable preview and technical report. | Animation proof can render early; final-cut assembly waits for matching approved audio, cue times and scene assets. |
 | QA and Release | Independently reviews rendered science, playback, narration, subtitles and worksheet, then checks scheduling authorization and YouTube Studio evidence. Only this role can mark final QA, Scheduled or Public verified. | Exact preview and classroom materials exist. Existing first-seven QA and owner approvals still apply. |
 
+## Book-linked episodes
+
+For book projects, follow the [book companion workflow](BOOK-COMPANIONS.md). The shared input is the manuscript chapter/version and its learning objectives. Classroom Materials and Video Production must map their outputs to the same chapter objectives. QA reviews manuscript ↔ exact video ↔ student worksheet ↔ separate teacher key before the book receives a verified public link or QR.
+
 ## Memory that survives a machine or chat
 
 - GitHub: generic role handoffs, [intake/quality gate](ON-DEMAND-VIDEO-INTAKE.md), [cloud renderer](CLOUD-DRIVE-RENDERING.md), [cross-device tests](RENDER-PARITY.md) and [faceless strategy](FACELESS-YOUTUBE-STRATEGY.md). No private voice, books, pupil data or credentials.
