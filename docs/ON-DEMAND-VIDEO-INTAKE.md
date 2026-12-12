@@ -1,0 +1,22 @@
+# On-demand Physics Ecosystem video intake
+
+Run requested episodes alongside the regular syllabus queue. Use a unique lesson ID and an immutable source version. An on-demand request starts preparation; it does not displace a scheduled episode or authorize publishing sooner.
+
+| Intake field | Default if omitted |
+| --- | --- |
+| Syllabus, edition, topic, and intended level | Derive from the supplied source, then verify the official scope; flag uncertainty before recording |
+| Language and duration | Use the syllabus language; 5–6 min for one concept, 10 min for a worked investigation, longer for past-paper discussion |
+| Sources | Owner-supplied PDF/MD/slides plus verified syllabus; IGCSE uses authorized MCE, OUP, CUP or Hodder references, with Save My Exams only for presentation inspiration |
+| Audience and use | Mobile-first lesson and classroom-ready worksheet; private preview first |
+| Narration | Approved owner voice only when available, with natural pauses and no generic voice substitution |
+| Publication target | Physics Ecosystem; preserve the standing release queue, 06:00 WIB target and launch gates |
+
+## Production checklist
+
+1. Verify source, copyright, goal, numbers and assumptions. Write an original example and an independently checked answer.
+2. Keep three sections: title and measurable objectives; main phenomenon → model → reasoning → evidence; closing that answers the objectives.
+3. Produce a visual proof early. Use equation-driven Python/Manim/Matplotlib for video and a lightweight HTML/SVG companion when sliders or in-page feedback help. Use one set of model parameters for both. YouTube-native quiz optional; no fake clickable motion graphics.
+4. Produce captions from the exact narration, an original thumbnail, worksheet and separate restricted teacher key. Keep teacher keys and private voice samples out of GitHub and public materials.
+5. Verify exact render, timing, equations, audio, and readable frames on a phone before sharing a restricted preview. Schedule only under the approved release queue; if a slot is not ready, leave it unchanged rather than publishing a draft.
+
+Avoid duplicate renders: keep the exact inputs, audio cues and rendered artifact hash linked to the same lesson ID. The queue can continue while a requested episode renders or another awaits review.
