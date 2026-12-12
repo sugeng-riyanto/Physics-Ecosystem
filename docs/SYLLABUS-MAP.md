@@ -76,6 +76,8 @@ Practical preparation is a set of original teaching activities. Check the assess
 
 [Official source](https://www.cambridgeinternational.org/Images/697209-2026-2028-syllabus.pdf)
 
+**Production references:** Use the official Cambridge syllabus to determine scope, Core and Supplement content, and assessment alignment. For lessons, worksheets, and answer keys, verify the physics and worked examples against authorized editions from Marshall Cavendish Education (MCE), Oxford University Press (OUP), Cambridge University Press (CUP), and Hodder Education as relevant. Record the title, edition, and relevant pages. Use Save My Exams for presentation inspiration only, not as evidence for scientific claims, questions, answer keys, marking criteria, or diagrams. Keep reference PDFs private and create original student-facing materials.
+
 ### 1. Motion, forces, and energy
 
 1. Measurement, motion, forces, and moments
