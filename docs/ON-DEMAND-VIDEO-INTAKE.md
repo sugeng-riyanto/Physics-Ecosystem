@@ -11,6 +11,10 @@ Run requested episodes alongside the regular syllabus queue. Use a unique lesson
 | Narration | Approved owner voice only when available, with natural pauses and no generic voice substitution |
 | Publication target | Physics Ecosystem; preserve the standing release queue, 06:00 WIB target and launch gates |
 
+## Curriculum-specific templates
+
+For SMP episodes that combine Cambridge Lower Secondary Science (Checkpoint) and IPA Kurikulum Nasional, use the [Checkpoint × IPA production prompt](CHECKPOINT-IPA-VIDEO-PROMPT.md) before drafting. It also applies to dual-curriculum episodes in the regular syllabus queue. Keep official curriculum overlap separate from optional enrichment; do not force alignment.
+
 ## Production checklist
 
 1. Verify source, copyright, goal, numbers and assumptions. Write an original example and an independently checked answer.
