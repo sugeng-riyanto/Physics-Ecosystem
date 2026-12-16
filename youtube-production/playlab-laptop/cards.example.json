@@ -1,0 +1,16 @@
+{
+  "title": "Build a Mini Obby",
+  "objectives": [
+    ["Add and resize a Part", "Create one platform and set its size."],
+    ["Turn on Anchored", "Keep the platform in place when you press Play."],
+    ["Playtest the jump", "Check that a player can reach the next platform."]
+  ],
+  "answers": [
+    ["We added and resized a platform", "The Part is the surface your player jumps onto."],
+    ["We anchored the platform", "It stayed put when we tested the game."],
+    ["We tested the jump in Play mode", "Too far? Move the platforms closer and test again."]
+  ],
+  "opening_audio": "opening.m4a",
+  "closing_audio": "closing.m4a",
+  "closing_prompt": "Thanks for watching. Subscribe to PlayLab Ecosystem."
+}
