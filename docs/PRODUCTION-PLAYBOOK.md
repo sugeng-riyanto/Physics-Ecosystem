@@ -36,6 +36,15 @@ Prepare the package for review. Do not upload or change visibility without relea
 6. **Check the files before delivery.** Verify the final duration, playback from start to finish, audio levels, key narration passages, readable diagrams and thumbnail, subtitle order, and the match between description and chapters. Independently check calculations, signs, units, and answers. For publication, verify the audience setting and rights, upload to the correct channel, and check the URL and visibility. If the upload result is unclear, check Studio before trying again. This pilot does not require vidIQ.
 7. **Record the release.** Note the lesson code and topic, language, actual duration, version, chapters, status (`draft`, `reviewed`, `public`), video URL once public, companion page, assets, and QA results. Keep private drafts separate from verified public URLs.
 
+## Collaborative release gate (approved policy; enable only after a successful pilot)
+
+1. **Submit.** Registered production members can push a versioned content package to the team's restricted staging area and request the matching channel's release workflow. GitHub write access by itself does not confer release authority. Keep the teacher key, source voice assets, and credentials outside the release package.
+2. **Upload Private.** Validate the package against this playbook and the channel's pre-upload QC checklist. Record the SOP revision, package version, assets, requester, and target channel. Upload as **Private** only, then record the returned video ID. Never upload to a different channel or retry an ambiguous upload without checking Studio first.
+3. **Review and approve Public.** A registered release approver, not necessarily ScanGrade, can approve after checking the processed **1080p** video on a phone, including playback, sound, captions, and thumbnail. Record the approver's authenticated identity, QC evidence, and exact video ID and package version. An edited package or a different video ID requires a new review. Do not treat a staging edit, shared link, unchecked template, or unverified identity as approval.
+4. **Release and verify.** The designated channel connection, controlled by its owner, publishes the **same** reviewed video only after the approval gate passes. Scope Physics, Math, and PlayLab to their own channels; verify the account and resulting visibility, and record the final link. Update the public companion page and student resources only after publication is confirmed. Do not share a YouTube password or token with reviewers.
+
+Keep automation in dry-run mode until eligible identities, folder access, and the channel connection have been verified. Run one Private-only pilot before permitting Public. Do not grant new channel access just to make an approval work.
+
 ## Published examples
 
 | Lesson | Recorded status | Assets and reusable patterns |
