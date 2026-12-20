@@ -80,6 +80,13 @@ Use this map to organise playlists and storyboards without replacing the officia
 - **Distinguish footage, simulation, and prediction.** Label each and state assumptions. If two balls start at the same height and air resistance is neglected, both fall about 1.23 m in 0.50 s; the ball with a horizontal velocity of 6 m/s also travels 3.00 m horizontally. See [OpenStax's strobe photograph and model](https://openstax.org/books/university-physics-volume-1/pages/4-1-displacement-and-velocity-vectors).
 - **Give viewers time to think.** Sequence prediction, evidence, and explanation. Align spoken explanations with labels, add chapters, and invite viewers to pause for harder questions. See the [Mayer segmenting principle](https://www.cambridge.org/core/books/abs/multimedia-learning/segmenting-principle/37240877DDA0362355ADB39936027982).
 
+### Canvas pencil and exponent legibility (required QC)
+
+- **Make the exponent clearly raised.** Keep the base on the writing line. Raise the entire exponent, including its minus sign, and keep it large and dark enough to read on a phone. Place it immediately after its base, with enough clearance to avoid touching the base or the next symbol. If it can be read as subtraction, enlarge or reposition it.
+- **Keep symbols distinct.** Use upright unit symbols and spaces between unit factors: **20 m s⁻¹**, **9.81 m s⁻²** and **12 N m⁻¹**. Check superscript 1 versus 2, minus (−) versus a dash, × versus the variable x, and the detached dot of a question mark. Do not rely on colour for the distinction.
+- **Write with deliberate strokes.** Trace each glyph with firm, continuous strokes. Lift and reposition the pencil between separate strokes, including when moving up to the exponent. Match the writing to the spoken explanation, and hold the completed result long enough to read.
+- **Pass/fail before release.** On the exported video at normal phone size, read each base, exponent and sign without zooming. Check the matching worksheet in grayscale at print size. If either fails, fix the layout and check the export again. Match notation across video, worksheet and teacher key.
+
 ### Modern Physics references
 
 | Topic | Suggested scene | Scientific reference |
