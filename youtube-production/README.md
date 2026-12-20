@@ -213,3 +213,7 @@ The notebook checks the file’s technical properties. It cannot confirm whether
 ## Conclusion
 
 Your first video is ready when the Full HD clip plays through and shows why **3 m/s × 4 s = 12 m**. With the worksheet, the learner should be able to repeat the reasoning with new numbers and explain why one cyclist travels **10 m** and the other **8 m**. If you add narration, play the whole clip again to check that the voice matches the graph. Keep it private until you’ve checked the final video.
+
+## Reusable 3D physics animations
+
+Use the [Physics 3D Animation Kit](physics-3d/) for physically checked 3D scenes, starting with the football projectile demo. It includes one-command rendering and the next-topic queue.

@@ -1,0 +1,14 @@
+/frames/
+/public/
+/node_modules/
+__pycache__/
+.cache/
+.npm/
+*.mp4
+*.png
+*.log
+*.blend
+*.wav
+*.ogg
+*.env
+join-list
