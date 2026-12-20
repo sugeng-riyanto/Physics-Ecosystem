@@ -38,3 +38,7 @@ For future episodes: **predict → observe → calculate → explain**. Show rea
 | Physics for medicine | Start with ultrasound pulse–echo. Contrast outgoing pulse and returned echo, then show `d = ct/2` and why the factor of two is needed. Use fictional, non-clinical numbers; no diagnosis. |
 | TEM (transmission electron microscopy) | Follow transmitted electrons through a thin sample, then connect contrast to a detector/image. Do not blend this with SEM surface imaging. |
 | SEM (scanning electron microscopy) | Animate a raster-scanned beam and map a surface-sensitive secondary-electron signal to image pixels; contrast with the TEM path through the sample. |
+
+## Visual references
+
+See the [transcribed animation styles and camera moves](ANIMATION-REFERENCES.md) for shot planning. These are reference labels, not installed commands.
