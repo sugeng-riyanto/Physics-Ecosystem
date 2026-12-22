@@ -20,3 +20,12 @@ This checklist supports phone-first review and resilient production when a lapto
 ## Decision log fields
 
 Date/time, lesson ID, stage, exact revision/hash, verified checkpoint, missing component, recovery action, next check, and release state. Distinguish an environment that is available from an actual completed job. Never claim a scheduled or proposed job has already run.
+
+## Release gate rejects valid QC evidence
+
+If the scheduled publisher completes but no receipt appears, inspect its execution log before retrying. A validation rejection is not a failed upload; confirm the exact job is absent from Studio and no upload is pending before any retry.
+
+- Compare the approval's SOP revision with the production version pinned by the publisher. Review the actual repository diff and accept only explicitly reviewed revisions. Do not relabel an older or newer release as compliant simply to satisfy a version check.
+- If authentic, substantive QC evidence exceeds a configured text-length limit, reconcile that limit and documented record format. Keep the evidence intact, require nonempty/nonplaceholder evidence, and retain a bounded record size. Never turn off required QC, exact asset checksum, authorized reviewer, channel, marker, or receipt validation.
+- Test with the existing authenticated marker and normal idempotent trigger. Confirm the exact video ID, source checksum, and Private receipt; do not replace the marker or submit another upload solely because a receipt was delayed. Continue the usual processed playback QC before changing visibility.
+- A Private watch URL can be unavailable to someone signed into another account even when the upload succeeded. Offer the matching restricted Drive review file and verify the signed-in channel and exact processed YouTube video. Do not make a video Unlisted or Public just to bypass Private access; only release it after the established QC gate passes.
