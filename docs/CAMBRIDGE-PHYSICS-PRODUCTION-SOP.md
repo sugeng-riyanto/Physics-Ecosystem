@@ -2,6 +2,8 @@
 
 Use this standard for new Physics Ecosystem lessons, private reviews, and companion worksheets. It extends the [Production Playbook](PRODUCTION-PLAYBOOK.md); it does not grant permission to publish or change the application.
 
+For recurring work, use the [autonomous production runbook](AUTONOMOUS-PHYSICS-PRODUCTION.md), [exact-cut release QC record](RELEASE-QC-RECORD.md), and [cloud recovery checklist](CLOUD-PRODUCTION-RECOVERY.md).
+
 ## 1. Set the route and the target
 
 | Track | Label and target | Opening sequence and scope |
@@ -45,7 +47,8 @@ Use **PASS**, **HOLD**, or justified **N/A** for each row. A failed eligible che
 | Packaging consistency | Variant name and colours; level and syllabus code on title card, thumbnail, transitions and worksheet; phone and grayscale checks. |
 | Objectives and reasoning | Objective-to-scene, practice and closing mapping; verified equation, command word, units and expected depth. |
 | Apparatus and pacing | Object identity and readings; evidence of wide/close-up, pointer placement, readable scale, unsped timing and simulation labelling where used. |
-| Instrument fidelity and timing | Verify meniscus visible without pointer; scale and capacity; stopwatch resolution, reset/start/stop, reference, one complete cycle, actual count/display alignment, and reaction-time explanation. |\n| Data and uncertainty | Raw table, units, stated method, exact computed results, fit/gradient verification, and appropriate explanation of improvement. |
+| Instrument fidelity and timing | Verify meniscus visible without pointer; scale and capacity; stopwatch resolution, reset/start/stop, reference, one complete cycle, actual count/display alignment, and reaction-time explanation. |
+| Data and uncertainty | Raw table, units, stated method, exact computed results, fit/gradient verification, and appropriate explanation of improvement. |
 | Audio and captions | Approved voice and full listening check, synced captions, key number/action alignment, intact pauses. |
 | Review and release | Lesson ID, exact export revision and checksum, 1080p mobile review, owner decision and date. Follow the [existing release gate](PRODUCTION-PLAYBOOK.md#collaborative-release-gate-approved-policy-enable-only-after-a-successful-pilot). Do not modify an existing public video, audience setting, QR or booking by applying this SOP. |
 
