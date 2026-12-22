@@ -24,7 +24,8 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | Opening, spoken hook, 4 s pause, measurable objectives; concluding answer and transfer | | |
 | Colour/level identity; 3D cover, text and exponent legibility at phone size | | |
 | Actual apparatus/allowed model; correct scale, reading, timing and uncertainty | | |
-| Data table, repeats, graph, ruler and gradient where applicable | | |
+| Actual time-based movement, labelled simulation/slow-motion/freeze-frame where applicable; timecodes | | |
+| Data table, repeats, progressive pencil plotting; appropriate ruler straight fit/tangent/triangle or pencil smooth curve; gradient and timecodes (or justified N/A) | | |
 | Concept → exam-style practice, command words, response space and common mistakes | | |
 | Approved voice throughout, full playback, audio/visual timing, pauses, intelligibility | | |
 | Exact captions match spoken words, numbers, units and action | | |
