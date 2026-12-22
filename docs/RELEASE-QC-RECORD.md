@@ -1,0 +1,56 @@
+# Exact-cut release QC record
+
+Copy this template into each restricted lesson package. Follow the [Production Playbook](PRODUCTION-PLAYBOOK.md) and [Cambridge SOP](CAMBRIDGE-PHYSICS-PRODUCTION-SOP.md). This blank form grants no approval. Evidence must refer to the actual version, not a different preview.
+
+## Package identification
+
+- Lesson ID / public episode / title:
+- Channel / authenticated channel identity:
+- Syllabus code, edition, sections and assessment component:
+- Verified objective-to-scene / question / conclusion mapping:
+- Export revision, file name, SHA-256, duration, frame rate and resolution:
+- Voice preset and verified source/renderer revision (no private source links in public metadata):
+- Student worksheet revision / restricted teacher-key revision:
+- Target release slot and prerequisites:
+
+## Pre-upload record
+
+Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidence and timestamp/page as relevant. Blank is not PASS.
+
+| Gate | Status | Evidence |
+| --- | --- | --- |
+| Syllabus, level, scope, grade and objective depth | | |
+| Original examples; independent equations, signs, units, results/marks | | |
+| Opening, spoken hook, 4 s pause, measurable objectives; concluding answer and transfer | | |
+| Colour/level identity; 3D cover, text and exponent legibility at phone size | | |
+| Actual apparatus/allowed model; correct scale, reading, timing and uncertainty | | |
+| Data table, repeats, graph, ruler and gradient where applicable | | |
+| Concept → exam-style practice, command words, response space and common mistakes | | |
+| Approved voice throughout, full playback, audio/visual timing, pauses, intelligibility | | |
+| Exact captions match spoken words, numbers, units and action | | |
+| Full HD 30 fps, no glitches, correct duration and readable export | | |
+| Thumbnail, chapters, title, description, end screen, cards/quiz/CTA per SOP | | |
+| Student worksheet and separate teacher key, answer/score fields, grayscale print | | |
+| Rights/privacy; no exposed voice master, restricted source, key, credentials | | |
+| Target channel, release slot and prerequisites; no duplicate or existing pending upload | | |
+
+## Private upload and processed-video QC
+
+- Request ID, authenticated requester, timestamp, exact package revision:
+- Receipt, returned video ID and initial Private status:
+- Processing complete, 1080p playback:
+- Mobile readability, sound, English CC and thumbnail verified on that exact ID:
+- Reviewer, QC evidence and timestamp:
+- Registered release approver authorization / exact-video approval receipt:
+- Decision (HOLD or PUBLIC_APPROVED), reason if held:
+
+## Publication evidence
+
+- Same reviewed video ID and authenticated channel:
+- Actual Public visibility and playable link (verified without creator sign-in):
+- Release time and verification time:
+- Playlist / student resource / verified QR update:
+- Follow-on Short/Reel status where applicable:
+- Post-public feedback / correction log:
+
+Keep this completed record private; publish only appropriate student materials and verified public metadata. A missing receipt is not proof of either a successful or failed upload. Reconcile before retrying.
