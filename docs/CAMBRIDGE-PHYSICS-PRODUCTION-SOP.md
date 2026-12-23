@@ -62,4 +62,10 @@ Use **PASS**, **HOLD**, or justified **N/A** for each row. A failed eligible che
 | Audio and captions | Approved voice and full listening check, synced captions, key number/action alignment, intact pauses. |
 | Review and release | Lesson ID, exact export revision and checksum, 1080p mobile review, owner decision and date. Follow the [existing release gate](PRODUCTION-PLAYBOOK.md#collaborative-release-gate-approved-policy-enable-only-after-a-successful-pilot). Do not modify an existing public video, audience setting, QR or booking by applying this SOP. |
 
+## Natural pencil stroke animation (owner refinement, 23 December 2026)
+
+- The pencil tip must trace the actual sequential writing, numeral and symbol strokes and diagram lines, including curves, reversals and lifts. Move between separate strokes without leaving ink; keep completed marks visible. A lateral masking reveal, typewriter wipe or decorative pencil sliding along the text is not a passing simulation.
+- Keep pencil motion synchronized to the narrated reason and instrument state, use natural legible timing, and leave space for pupils to predict or reconstruct. Phone-readable line thickness, correct mathematical symbols/units, stable finished work and no premature solution reveal remain mandatory. Use the same method across IGCSE 0625, AS 9702, A Level 9702 and applicable Shorts. Static text is acceptable where no drawing is pedagogically needed.
+- QC samples actual encoded frames at start, curve/reversal, lifted transition and completed equation; review the motion itself. HOLD if the tip does not follow the ink or writes while lifted. Preserve approved audio, captions and visual content on a pencil-only revision; use a new exact candidate, no duplicate/retraction of existing publication without reconciliation.
+
 This file deliberately contains no private footage, recordings, unreleased media, student details, keys or credentials.
