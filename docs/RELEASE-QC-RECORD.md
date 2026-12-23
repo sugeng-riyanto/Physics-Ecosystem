@@ -21,6 +21,7 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | --- | --- | --- |
 | Syllabus, level, scope, grade and objective depth | | |
 | Original examples; independent equations, signs, units, results/marks | | |
+| AS/A Level 9702 final compound-unit notation: m s⁻¹, m s⁻², kg m⁻³, rad s⁻¹; no slash unless expressly specified; upright, spaced, readable negative exponents in frame, captions, worksheet and key (IGCSE N/A) | | |
 | Opening, spoken hook, 4 s pause, measurable objectives; concluding answer and transfer | | |
 | Colour/level identity; 3D cover, text and exponent legibility at phone size | | |
 | Actual apparatus/allowed model; correct scale, reading, timing and uncertainty | | |
