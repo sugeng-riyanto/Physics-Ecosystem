@@ -24,7 +24,8 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | AS/A Level 9702 final compound-unit notation: m s⁻¹, m s⁻², kg m⁻³, rad s⁻¹; no slash unless expressly specified; upright, spaced, readable negative exponents in frame, captions, worksheet and key (IGCSE N/A) | | |
 | Opening, spoken hook, 4 s pause, measurable objectives; concluding answer and transfer | | |
 | Colour/level identity; 3D cover, text and exponent legibility at phone size | | |
-| Actual apparatus/allowed model; correct scale, reading, timing and uncertainty | | |
+| Actual apparatus/allowed model; correct geometry, controls, scale, reading, timing and uncertainty | | |
+| Physics Olympiad operation sequence and animated pencil canvas (IGCSE, AS, A Level, Shorts): setup, zero/reset, loading/positioning/adjustment, settle, read, unit/uncertainty and error prevention; pencil visibly draws and writes steps in sync with 3D state and speech. Exact timecodes, phone readability, clear simulation label; justified N/A when no instrument is required | | |
 | Actual time-based movement, labelled simulation/slow-motion/freeze-frame where applicable; timecodes | | |
 | Data table, repeats, progressive pencil plotting; appropriate ruler straight fit/tangent/triangle or pencil smooth curve; gradient and timecodes (or justified N/A) | | |
 | Concept → exam-style practice, command words, response space and common mistakes | | |
