@@ -30,6 +30,7 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | Actual time-based movement, labelled simulation/slow-motion/freeze-frame where applicable; timecodes | | |
 | Data table, repeats, progressive pencil plotting; appropriate ruler straight fit/tangent/triangle or pencil smooth curve; gradient and timecodes (or justified N/A) | | |
 | Concept → exam-style practice, command words, response space and common mistakes | | |
+| Natural pencil stroke movement (applicable): actual decoded tip follows sequential vector strokes/curves, lifted travel creates no ink, previous marks retained, correct symbols, natural readable timing synchronized to speech; HOLD lateral mask or decorative-only motion | | |
 | Approved voice throughout, full playback, audio/visual timing, pauses, intelligibility | | |
 | Exact captions match spoken words, numbers, units and action | | |
 | Full HD 30 fps, no glitches, correct duration and readable export | | |
