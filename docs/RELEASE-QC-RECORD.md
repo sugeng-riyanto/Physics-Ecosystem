@@ -28,7 +28,7 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | Actual apparatus/allowed model; correct geometry, controls, scale, reading, timing and uncertainty | | |
 | Physics Olympiad operation sequence and animated pencil canvas (IGCSE, AS, A Level, Shorts): setup, zero/reset, loading/positioning/adjustment, settle, read, unit/uncertainty and error prevention; pencil visibly draws and writes steps in sync with 3D state and speech. Exact timecodes, phone readability, clear simulation label; justified N/A when no instrument is required | | |
 | Actual time-based movement, labelled simulation/slow-motion/freeze-frame where applicable; timecodes | | |
-| Data table, repeats, progressive pencil plotting; appropriate ruler straight fit/tangent/triangle or pencil smooth curve; gradient and timecodes (or justified N/A) | | |
+| Data table, repeats, progressive pencil plotting; appropriate ruler straight fit/tangent or pencil smooth curve; widely separated fit/tangent points and right-angle gradient triangle underneath line, regardless of slope sign; positive Δx, signed Δy, correct unit and legible labels; teacher worked graph matches, student numerical scale blank; actual decoded timecodes and grayscale proof (or justified N/A) | | |
 | Concept → exam-style practice, command words, response space and common mistakes | | |
 | Natural pencil stroke movement (applicable): actual decoded tip follows sequential vector strokes/curves, lifted travel creates no ink, previous marks retained, correct symbols, natural readable timing synchronized to speech; HOLD lateral mask or decorative-only motion | | |
 | Approved voice throughout, full playback, audio/visual timing, pauses, intelligibility | | |
