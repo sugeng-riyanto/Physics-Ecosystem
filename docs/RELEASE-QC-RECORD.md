@@ -41,6 +41,9 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | Thumbnail, chapters, title, description, end screen, cards/quiz/CTA per SOP | | |
 | Student worksheet and separate teacher key, answer/score fields, grayscale print | | |
 | Actual friction/drag motion, relative-fluid/contact direction, qualitative force/velocity effects, decoded start/mid/end frames, no false CFD or measurements; HOLD static-only motion-critical scene | | |
+| Native continuous motion, physically correct contact and meaningful instrument close-ups; actual decoded start/mid/end, labels and data consistency | | |
+| Cambridge-style original Sankey: contiguous proportional shafts, curved downward dissipated branch, correct conservation and units; grayscale / phone QC | | |
+| Worked uncertainty: source, numerical steps, final value ± uncertainty and unit, syllabus depth and separate key; wall support constraint compatibility where relevant | | |
 | Rights/privacy; no exposed voice master, restricted source, key, credentials | | |
 | Target channel, release slot and prerequisites; no duplicate or existing pending upload | | |
 
