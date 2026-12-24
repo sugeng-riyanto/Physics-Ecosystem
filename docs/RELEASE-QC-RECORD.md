@@ -37,6 +37,7 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | Full HD 30 fps, no glitches, correct duration and readable export | | |
 | Thumbnail, chapters, title, description, end screen, cards/quiz/CTA per SOP | | |
 | Student worksheet and separate teacher key, answer/score fields, grayscale print | | |
+| Actual friction/drag motion, relative-fluid/contact direction, qualitative force/velocity effects, decoded start/mid/end frames, no false CFD or measurements; HOLD static-only motion-critical scene | | |
 | Rights/privacy; no exposed voice master, restricted source, key, credentials | | |
 | Target channel, release slot and prerequisites; no duplicate or existing pending upload | | |
 
