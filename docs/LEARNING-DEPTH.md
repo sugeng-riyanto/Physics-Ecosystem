@@ -96,7 +96,7 @@ Use the Indonesian verbs below to plan IPA learning outcomes and process-skills 
 IPA Fase D is integrated science. Choose safe, simple practical work. Decide whether the lesson focuses on physics or how it connects to another area of science.
 
 | Depth | Task or practice verbs (ID) | Core concepts | Practical work | Evidence of understanding |
-| Depth | Task or practice verbs (ID) | Core concepts | Practical work | Evidence of understanding |
+| --- | --- | --- | --- | --- |
 | Basic | Amati, Identifikasi | Recognise features of the phenomenon, what the equipment does, and which quantity to observe. | Observe temperature or motion in a safe setting and use a simple table. | State what changed and distinguish observation from inference. |
 | Intermediate | Bandingkan, Jelaskan | Connect the change to a relevant science model. | Run a simple fair test and compare two outcomes using a table or graph. | Use data to explain a difference rather than simply describing the result. |
 | Advanced | Evaluasi, Rancang | Evaluate different explanations and choose a conclusion that fits the data. | Propose a safe follow-up and identify one controlled variable. | State a conclusion, one limitation, and how you would check it. |

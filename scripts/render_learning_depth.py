@@ -7,6 +7,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 profiles = json.loads((root / "data/learning-depth.json").read_text(encoding="utf-8"))
 programmes = json.loads((root / "data/syllabi.json").read_text(encoding="utf-8"))
+# English guidance for the public guide. The app keeps the Indonesian text in data/learning-depth.json.
+guidance = json.loads((root / "data/doc-guidance-en.json").read_text(encoding="utf-8"))["learning_depth"]
 target = root / "docs/LEARNING-DEPTH.md"
 content = [
     "# Learning Depth | Command Words and Practical Work",
@@ -30,33 +32,34 @@ content = [
     "",
 ]
 labels_en = ("Depth", "Command words / prompts", "Key content", "Practical work", "Evidence of learning")
-labels_id = ("Kedalaman", "Kata kerja soal / latihan", "Konsep inti", "Praktikum", "Bukti pemahaman")
+labels_id = ("Depth", "Task or practice verbs (ID)", "Core concepts", "Practical work", "Evidence of understanding")
 basis_en = {
     "official_examples": "Selected official command words; the levels and lesson tasks are ours.",
     "teaching_prompts": "Teaching prompts; no subject-specific command glossary verified here.",
     "curriculum_verbs": "Curriculum competency verbs and teaching prompts; not an exam glossary."
 }
 basis_id = {
-    "official_examples": "Contoh kata kerja resmi; pengelompokan level dan aktivitas adalah rancangan kita.",
-    "teaching_prompts": "Kata kerja latihan; bukan glosarium perintah ujian resmi.",
-    "curriculum_verbs": "Kata kerja kompetensi dan latihan; bukan glosarium perintah ujian."
+    "official_examples": "Selected official command words; the levels and lesson tasks are ours.",
+    "teaching_prompts": "Practice verbs, not official exam command words.",
+    "curriculum_verbs": "Competency and practice verbs, not an exam command-word glossary."
 }
 for s in programmes:
     row = profiles[s["id"]]
     ind = row["language"] == "id"
     labels = labels_id if ind else labels_en
-    names = ["Dasar", "Menengah", "Lanjut"] if ind else ["Basic", "Intermediate", "Advanced"]
+    names = ["Basic", "Intermediate", "Advanced"]
     basis = (basis_id if ind else basis_en)[row["command_basis"]]
-    source = "Sumber resmi" if ind else "Official source"
+    english = guidance.get(s["id"], row)
     content.extend([
         "## " + s["title"], "",
-        f'[{source}]({row["source_url"]}) · {basis}', "",
-        row["command_note"], "", row["practical_context"], "",
+        f'[Official source]({row["source_url"]}) · {basis}', "",
+        english["command_note"], "", english["practical_context"], "",
         "| " + " | ".join(labels) + " |", "| " + " | ".join(["---"] * len(labels)) + " |"
     ])
     for name, depth in zip(names, ["basic", "intermediate", "advanced"]):
         t = row["levels"][depth]
-        fields = (name, ", ".join(t["commands"]), t["priority"], t["practical"], t["evidence"])
+        text = english["levels"][depth] if ind else t
+        fields = (name, ", ".join(t["commands"]), text["priority"], text["practical"], text["evidence"])
         content.append("| " + " | ".join(x.replace("|", "\\|") for x in fields) + " |")
     content.append("")
 expected = "\n".join(content).rstrip() + "\n"
