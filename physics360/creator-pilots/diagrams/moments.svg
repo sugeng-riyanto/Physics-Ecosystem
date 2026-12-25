@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Principle of moments balance beam</title><desc id="desc">Two vertical downward forces on opposite sides of a pivot, with horizontal perpendicular distances d1 and d2.</desc>
+<rect width="640" height="360" fill="#fff"/>
+<g stroke="#17212b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="60" y="135" width="520" height="14" rx="2" fill="#e2e8f0"/><path d="M320 149L284 212H356Z" fill="#f1f5f9"/><path d="M260 213H380"/>
+<path d="M130 80V135M123 125L130 135L137 125M500 80V135M493 125L500 135L507 125" stroke="#2563eb"/>
+<path d="M130 155V190H115V220H145V190H130M500 155V190H485V220H515V190H500" fill="#e2e8f0"/>
+<path d="M130 90V52M320 135V52M500 90V52" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M130 52H320M136 47L130 52L136 57M314 47L320 52L314 57M320 52H500M326 47L320 52L326 57M494 47L500 52L494 57" stroke="#2563eb"/>
+</g><g font-family="sans-serif" font-size="18" fill="#17212b"><text x="130" y="72" text-anchor="middle">F₁</text><text x="500" y="72" text-anchor="middle">F₂</text><text x="225" y="39" text-anchor="middle" fill="#2563eb">d₁</text><text x="410" y="39" text-anchor="middle" fill="#2563eb">d₂</text><text x="320" y="240" text-anchor="middle">pivot</text><text x="320" y="300" text-anchor="middle">compare F₁d₁ and F₂d₂</text><text x="70" y="340" font-size="14">labeled schematic — not to scale</text></g>
+</svg>
