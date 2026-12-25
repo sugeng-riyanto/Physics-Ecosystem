@@ -44,6 +44,7 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | Native continuous motion, physically correct contact and meaningful instrument close-ups; actual decoded start/mid/end, labels and data consistency | | |
 | Cambridge-style original Sankey: contiguous proportional shafts, curved downward dissipated branch, correct conservation and units; grayscale / phone QC | | |
 | Worked uncertainty: source, numerical steps, final value ± uncertainty and unit, syllabus depth and separate key; wall support constraint compatibility where relevant | | |
+| Informative original Cambridge-style visual grammar: conceptual line diagram conveys exact quantities, geometry, labels, arrows, axes and signs without copying protected art or revealing student answers; instrument native 3D/authorised footage shows actual setup, scale/readout, uncertainty and version-matched data, magnified when needed; every named store/pathway explained and Sankey contiguous/proportional. Record decoded timecodes plus grayscale/phone and companion data proof. HOLD inaccurate, unreadable or conflicting visual, unsupported real-data claim or purely decorative example | | |
 | Rights/privacy; no exposed voice master, restricted source, key, credentials | | |
 | Target channel, release slot and prerequisites; no duplicate or existing pending upload | | |
 
