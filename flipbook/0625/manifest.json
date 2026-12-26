@@ -1,8 +1,8 @@
 {
-  "bookTitle": "Cambridge IGCSE\u2122 Physics (0625) Complete Student Book",
+  "bookTitle": "Cambridge IGCSE™ Physics (0625) Complete Student Book",
   "shortTitle": "IGCSE Physics 0625",
   "edition": "First Edition 2027",
-  "syllabus": "Cambridge IGCSE Physics 0625 (2026\u20132028 Syllabus)",
+  "syllabus": "Cambridge IGCSE Physics 0625 (2026–2028 Syllabus)",
   "author": "Sugeng Riyanto, M.Sc.",
   "publisher": "PT Bahasa Cerdas Indonesia",
   "publisherUrl": "https://publikasi.bahasacerdas.com/",
@@ -12,19 +12,19 @@
   "videos": [
     {
       "id": "PlAFl756Z9Y",
-      "title": "Physics Ecosystem \u2014 Interactive Visual Learning",
+      "title": "Physics Ecosystem — Interactive Visual Learning",
       "channel": "@PhysicsEcosystem",
       "url": "https://youtu.be/PlAFl756Z9Y"
     },
     {
       "id": "F5-wYLxUbDU",
-      "title": "Physics Ecosystem \u2014 Core Concept Exploration",
+      "title": "Physics Ecosystem — Core Concept Exploration",
       "channel": "@PhysicsEcosystem",
       "url": "https://youtu.be/F5-wYLxUbDU"
     },
     {
       "id": "WODV0cS4RKs",
-      "title": "Physics Ecosystem \u2014 Exam Mastery & Lab Insights",
+      "title": "Physics Ecosystem — Exam Mastery & Lab Insights",
       "channel": "@PhysicsEcosystem",
       "url": "https://www.youtube.com/watch?v=WODV0cS4RKs"
     }
@@ -43,7 +43,7 @@
       "page": 9
     },
     {
-      "label": "A\u2013Z Glossary",
+      "label": "A–Z Glossary",
       "page": 395
     },
     {
@@ -108,7 +108,7 @@
       "id": "ch03",
       "unit": "Unit 1: Motion, Forces & Energy",
       "label": "Chapter 03",
-      "title": "1.3\u20131.4 Mass, Weight & Density",
+      "title": "1.3–1.4 Mass, Weight & Density",
       "pdf": "pdfs/0625-Ch03-1.3-1.4-Mass-Weight-Density-Student.pdf",
       "pageCount": 18,
       "startPage": 53,
@@ -128,7 +128,7 @@
       "id": "ch05",
       "unit": "Unit 1: Motion, Forces & Energy",
       "label": "Chapter 05",
-      "title": "1.5.2\u20131.5.3 Turning Effect & Centre of Gravity",
+      "title": "1.5.2–1.5.3 Turning Effect & Centre of Gravity",
       "pdf": "pdfs/0625-Ch05-1.5.2-1.5.3-Turning-Effect-Centre-of-Gravity-Student.pdf",
       "pageCount": 18,
       "startPage": 89,
@@ -218,7 +218,7 @@
       "id": "ch14",
       "unit": "Unit 3: Waves",
       "label": "Chapter 14",
-      "title": "3.3\u20133.4 Electromagnetic Spectrum & Sound",
+      "title": "3.3–3.4 Electromagnetic Spectrum & Sound",
       "pdf": "pdfs/0625-Ch14-3.3-3.4-EM-Spectrum-Sound-Student.pdf",
       "pageCount": 18,
       "startPage": 252,
@@ -238,7 +238,7 @@
       "id": "ch16",
       "unit": "Unit 4: Electricity & Magnetism",
       "label": "Chapter 16",
-      "title": "4.2\u20134.3 Electrical Quantities & Electric Circuits",
+      "title": "4.2–4.3 Electrical Quantities & Electric Circuits",
       "pdf": "pdfs/0625-Ch16-4.2-4.3-Electricity-and-Circuits-Student.pdf",
       "pageCount": 18,
       "startPage": 288,
@@ -268,7 +268,7 @@
       "id": "ch19",
       "unit": "Unit 5: Nuclear Physics",
       "label": "Chapter 19",
-      "title": "5.1\u20135.2 The Nuclear Model & Radioactivity",
+      "title": "5.1–5.2 The Nuclear Model & Radioactivity",
       "pdf": "pdfs/0625-Ch19-5.1-5.2-Nuclear-Physics-Student.pdf",
       "pageCount": 18,
       "startPage": 342,
@@ -278,7 +278,7 @@
       "id": "ch20",
       "unit": "Unit 6: Space Physics",
       "label": "Chapter 20",
-      "title": "6.1\u20136.2 Earth, Solar System & The Universe",
+      "title": "6.1–6.2 Earth, Solar System & The Universe",
       "pdf": "pdfs/0625-Ch20-6.1-6.2-Space-Physics-Student.pdf",
       "pageCount": 18,
       "startPage": 360,
@@ -298,7 +298,7 @@
       "id": "end-matter",
       "unit": "Appendices & Reference",
       "label": "End Matter",
-      "title": "Author Bio, A\u2013Z Glossary, Formulas & Back Cover",
+      "title": "Author Bio, A–Z Glossary, Formulas & Back Cover",
       "pdf": "pdfs/0625-99-End-Matter-Student.pdf",
       "pageCount": 10,
       "startPage": 396,
