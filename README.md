@@ -8,6 +8,8 @@ Ruang kerja untuk merencanakan video edukasi fisika: dari topik hingga draf judu
 
 **Peta utama lintas produk:** [Physics Ecosystem — Peta Utama](docs/ECOSYSTEM-MASTER.md) menyatukan buku, YouTube, worksheet, produksi dan Learning Hub. Peta ini membedakan rancangan dari fitur yang sudah diuji.
 
+**IGCSE 0625 — produksi dua arah:** [Dual-frontier production dan companion QC](docs/IGCSE-0625-DUAL-FRONTIER.md) membagi cakupan per bab, menetapkan satu objective ID untuk semua materi, dan mengatur titik pertemuan serta gerbang rilis.
+
 ## Referensi kurikulum
 
 [Indeks Referensi Silabus](docs/SYLLABUS-REFERENCES.md) dan [Peta Silabus per Topik dan Bagian](docs/SYLLABUS-MAP.md) mencakup Cambridge, Kurikulum Indonesia, IB, CSCA, dan OSN 2026. Dashboard menampilkan Silabus → Topik → Bagian, checklist tersimpan di browser yang sama, dan bagian terpilih dapat mengisi brief video.
