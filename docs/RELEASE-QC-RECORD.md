@@ -50,6 +50,7 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 | Instrument authenticity: prioritized authorised actual physical footage; otherwise physically faithful labelled native 3D with verified actual movement, scale/zero, contact, operation and readout. Do not misrepresent diagrams/visualizers as real footage or model data as measured | | |
 | Measurement agreement and mark-worthy practical reasoning: stated criterion, consistent units, computed uncertainty intervals / stipulated percentage threshold, numerical comparison, evidence-based compatible/not-compatible conclusion; avoid arbitrary universal tolerance or discarding raw data. Level-specific depth; source→effect→specific improvement; criterion→calculation→comparison→conclusion; independent original student questions, exact marks and scientifically equivalent accepted answers in restricted teacher model. Verify decoded pencil working, caption, graph/interval legend and phone/grayscale | | |
 | Equation typography: native superscripts/subscripts and Greek symbols, descriptive indices with true baseline, upright SI unit symbols with raised exponents, complete radical/fraction scope, explicit change versus uncertainty notation; same variable definition and exact values/marks in caption, decoded frame, graph and separate student/teacher pages. Actual phone/grayscale review, no missing glyph, clipping, flat index or answer leakage | | |
+| Companion/book readiness: measurable syllabus objectives, identity fields, mark-matched student questions and restricted teacher reasoning; conclusion covers objectives; original realistic apparatus and labelled model data; aligned equation rows and no split expressions; analysis/evaluation including suitable model, two-point constant test with specified uncertainty criterion where appropriate, fitted-line gradient distinct from raw data, legend and actual color/grayscale/phone audit. Physics Olympiad supporting reference only, not titles or branding. | | |
 | Rights/privacy; no exposed voice master, restricted source, key, credentials | | |
 | Target channel, release slot and prerequisites; no duplicate or existing pending upload | | |
 
@@ -68,7 +69,7 @@ Assign PASS, HOLD or justified N/A. Record reviewer, date/time, measured evidenc
 - Same reviewed video ID and authenticated channel:
 - Actual Public visibility and playable link (verified without creator sign-in):
 - Release time and verification time:
-- Playlist / student resource / verified QR update:
+- Playlist / matching student worksheet version / teacher-key restriction / decoded QR destination and independently verified exact Public video ID:
 - Follow-on Short/Reel status where applicable:
 - Post-public feedback / correction log:
 
