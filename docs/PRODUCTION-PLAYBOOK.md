@@ -2,6 +2,8 @@
 
 Originally updated on 11 December 2026. Start here to reproduce a physics lesson, a worked paper, or a practice worksheet. This guide describes production work outside Creator Studio's automatic previews. It does not change the app, publishing access, or deployment.
 
+For Cambridge Physics 0625 and 9702, apply the [Cambridge Physics production SOP and QC](CAMBRIDGE-PHYSICS-PRODUCTION-SOP.md) for each new package. It defines the syllabus lanes and grade targets, the three visual variants, and the evidence required at private review.
+
 ## Choose a production preset
 
 | Lesson type | Preset | Deliverables |
