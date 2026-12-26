@@ -7,7 +7,7 @@
   "publisher": "PT Bahasa Cerdas Indonesia",
   "publisherUrl": "https://publikasi.bahasacerdas.com/",
   "driveFolderUrl": "https://drive.google.com/drive/folders/1z7ZsgE7jYZYw8UuPkJOD-Mm89Q0Znpuo",
-  "totalPages": 402,
+  "totalPages": 403,
   "sectionCount": 23,
   "videos": [
     {
@@ -44,15 +44,15 @@
     },
     {
       "label": "A–Z Glossary",
-      "page": 394
+      "page": 395
     },
     {
       "label": "Formula Sheet",
-      "page": 397
+      "page": 398
     },
     {
       "label": "Back Cover",
-      "page": 402
+      "page": 403
     }
   ],
   "sections": [
@@ -210,9 +210,9 @@
       "label": "Chapter 13",
       "title": "3.2 Light",
       "pdf": "pdfs/0625-Ch13-3.2-Light-Student.pdf",
-      "pageCount": 18,
+      "pageCount": 19,
       "startPage": 233,
-      "endPage": 250
+      "endPage": 251
     },
     {
       "id": "ch14",
@@ -221,8 +221,8 @@
       "title": "3.3–3.4 Electromagnetic Spectrum & Sound",
       "pdf": "pdfs/0625-Ch14-3.3-3.4-EM-Spectrum-Sound-Student.pdf",
       "pageCount": 18,
-      "startPage": 251,
-      "endPage": 268
+      "startPage": 252,
+      "endPage": 269
     },
     {
       "id": "ch15",
@@ -231,8 +231,8 @@
       "title": "4.1 Simple Phenomena of Magnetism",
       "pdf": "pdfs/0625-Ch15-4.1-Simple-Phenomena-of-Magnetism-Student.pdf",
       "pageCount": 18,
-      "startPage": 269,
-      "endPage": 286
+      "startPage": 270,
+      "endPage": 287
     },
     {
       "id": "ch16",
@@ -241,8 +241,8 @@
       "title": "4.2–4.3 Electrical Quantities & Electric Circuits",
       "pdf": "pdfs/0625-Ch16-4.2-4.3-Electricity-and-Circuits-Student.pdf",
       "pageCount": 18,
-      "startPage": 287,
-      "endPage": 304
+      "startPage": 288,
+      "endPage": 305
     },
     {
       "id": "ch17",
@@ -251,8 +251,8 @@
       "title": "4.4 Electrical Safety",
       "pdf": "pdfs/0625-Ch17-4.4-Electrical-Safety-Student.pdf",
       "pageCount": 18,
-      "startPage": 305,
-      "endPage": 322
+      "startPage": 306,
+      "endPage": 323
     },
     {
       "id": "ch18",
@@ -261,8 +261,8 @@
       "title": "4.5 Electromagnetic Effects",
       "pdf": "pdfs/0625-Ch18-4.5-Electromagnetic-Effects-Student.pdf",
       "pageCount": 18,
-      "startPage": 323,
-      "endPage": 340
+      "startPage": 324,
+      "endPage": 341
     },
     {
       "id": "ch19",
@@ -271,8 +271,8 @@
       "title": "5.1–5.2 The Nuclear Model & Radioactivity",
       "pdf": "pdfs/0625-Ch19-5.1-5.2-Nuclear-Physics-Student.pdf",
       "pageCount": 18,
-      "startPage": 341,
-      "endPage": 358
+      "startPage": 342,
+      "endPage": 359
     },
     {
       "id": "ch20",
@@ -281,8 +281,8 @@
       "title": "6.1–6.2 Earth, Solar System & The Universe",
       "pdf": "pdfs/0625-Ch20-6.1-6.2-Space-Physics-Student.pdf",
       "pageCount": 18,
-      "startPage": 359,
-      "endPage": 376
+      "startPage": 360,
+      "endPage": 377
     },
     {
       "id": "appendix-a",
@@ -291,8 +291,8 @@
       "title": "Practical & Exam Skills Handbook",
       "pdf": "pdfs/0625-Appendix-A-Practical-and-Exam-Skills-Handbook-Student.pdf",
       "pageCount": 16,
-      "startPage": 377,
-      "endPage": 392
+      "startPage": 378,
+      "endPage": 393
     },
     {
       "id": "end-matter",
@@ -301,8 +301,8 @@
       "title": "Author Bio, A–Z Glossary, Formulas & Back Cover",
       "pdf": "pdfs/0625-99-End-Matter-Student.pdf",
       "pageCount": 10,
-      "startPage": 393,
-      "endPage": 402
+      "startPage": 394,
+      "endPage": 403
     }
   ]
 }
