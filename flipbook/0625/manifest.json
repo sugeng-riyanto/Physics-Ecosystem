@@ -7,7 +7,7 @@
   "publisher": "PT Bahasa Cerdas Indonesia",
   "publisherUrl": "https://publikasi.bahasacerdas.com/",
   "driveFolderUrl": "https://drive.google.com/drive/folders/1z7ZsgE7jYZYw8UuPkJOD-Mm89Q0Znpuo",
-  "totalPages": 405,
+  "totalPages": 413,
   "sectionCount": 23,
   "videos": [
     {
@@ -290,9 +290,9 @@
       "label": "Appendix A",
       "title": "Practical & Exam Skills Handbook",
       "pdf": "pdfs/0625-Appendix-A-Practical-and-Exam-Skills-Handbook-Student.pdf",
-      "pageCount": 18,
+      "pageCount": 26,
       "startPage": 378,
-      "endPage": 395
+      "endPage": 403
     },
     {
       "id": "end-matter",
@@ -301,8 +301,8 @@
       "title": "Author Bio, A–Z Glossary, Formulas & Back Cover",
       "pdf": "pdfs/0625-99-End-Matter-Student.pdf",
       "pageCount": 10,
-      "startPage": 396,
-      "endPage": 405
+      "startPage": 404,
+      "endPage": 413
     }
   ]
 }
