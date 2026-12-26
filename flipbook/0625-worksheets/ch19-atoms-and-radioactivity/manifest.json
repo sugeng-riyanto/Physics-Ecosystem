@@ -1,0 +1,42 @@
+{
+  "bookTitle": "Cambridge IGCSE Physics (0625) Companion Worksheet — Atoms and Radioactivity — Watch, Pause, and Answer",
+  "shortTitle": "Atoms and Radioactivity",
+  "edition": "First Edition 2027",
+  "syllabus": "Cambridge IGCSE Physics 0625 (2026–2028 Syllabus)",
+  "author": "Sugeng Riyanto, M.Sc.",
+  "publisher": "PT Bahasa Cerdas Indonesia",
+  "publisherUrl": "https://publikasi.bahasacerdas.com/",
+  "chapter": "Chapter 19 · 5.1–5.2 Nuclear Physics",
+  "totalPages": 2,
+  "sectionCount": 1,
+  "videos": [
+    {
+      "id": "yJ1b0OEYgtk",
+      "title": "Atoms and Radioactivity | Isotopes, Nuclear Decay and Half-Life",
+      "channel": "@PhysicsEcosystem",
+      "url": "https://youtu.be/yJ1b0OEYgtk"
+    }
+  ],
+  "quickBookmarks": [
+    {
+      "label": "Page 1",
+      "page": 1
+    },
+    {
+      "label": "Page 2",
+      "page": 2
+    }
+  ],
+  "sections": [
+    {
+      "id": "ch19-atoms-and-radioactivity",
+      "unit": "Chapter 19 · 5.1–5.2 Nuclear Physics",
+      "label": "Student Worksheet",
+      "title": "Atoms and Radioactivity — Watch, Pause, and Answer",
+      "pdf": "pdfs/0625-Ch19-Atoms-and-Radioactivity-Student-Worksheet.pdf",
+      "pageCount": 2,
+      "startPage": 1,
+      "endPage": 2
+    }
+  ]
+}

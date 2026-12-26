@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Physics Ecosystem — Digital Textbook Library</title>
-  <meta name="description" content="Official Physics Ecosystem Digital Textbook Library by Sugeng Riyanto, M.Sc., published by PT Bahasa Cerdas Indonesia (First Edition 2027). Read the complete 402-page Cambridge IGCSE Physics (0625) Interactive Flipbook on mobile, tablet, or desktop." />
+  <meta name="description" content="Official Physics Ecosystem Digital Textbook Library by Sugeng Riyanto, M.Sc., published by PT Bahasa Cerdas Indonesia (First Edition 2027). Read the complete 413-page Cambridge IGCSE Physics (0625) Student Book, the Teacher's Book, and Companion Worksheets as Interactive Flipbooks on mobile, tablet, or desktop." />
   <meta property="og:title" content="Physics Ecosystem — Digital Textbook Library" />
-  <meta property="og:description" content="Read the complete 402-page Cambridge IGCSE Physics (0625) Student Book interactive flipbook on any device." />
+  <meta property="og:description" content="Read the Cambridge IGCSE Physics (0625) Student Book, Teacher's Book, and Companion Worksheets as interactive flipbooks on any device." />
   <meta property="og:image" content="./assets/igcse-0625-cover.png" />
   <meta name="theme-color" content="#061A2D" />
   <style>
@@ -210,6 +210,24 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .nav-links .hide-sm { display: none; }
     }
+
+    /* Library sections (Student / Teacher / Worksheets) */
+    .series { margin: 8px 0 40px; }
+    .series-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:16px; }
+    .series-head h2 { font-size: clamp(20px, 3vw, 26px); }
+    .series-head .series-note { color: var(--muted); font-size: 13px; }
+    .grid-3cards { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:18px; }
+    .lib-card { background: var(--card-bg); border:1px solid var(--border); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+    .lib-card .thumb { border-radius:10px; overflow:hidden; aspect-ratio: 210/150; background: var(--navy-2); display:grid; place-items:center; border:1px solid rgba(255,255,255,0.06); }
+    .lib-card .thumb img { width:100%; height:100%; object-fit:cover; object-position: top; display:block; }
+    .lib-card .thumb .glyph { font-size: 30px; font-weight:800; letter-spacing:-0.02em; color: var(--cyan); text-align:center; }
+    .lib-card .thumb .glyph small { display:block; font-size: 12px; font-weight:600; color: var(--muted); letter-spacing:0.04em; margin-top:4px; }
+    .lib-card h3 { font-size: 18px; line-height:1.3; }
+    .lib-card p { font-size: 14px; color: var(--muted); }
+    .lib-card .cta-row { margin-top:auto; }
+    .kind { font-size: 11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color: var(--gold); }
+    .badge-live.small { margin-bottom:0; width: fit-content; }
+    @media (max-width: 860px) { .grid-3cards { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -224,7 +242,7 @@
       </a>
       <div class="nav-links">
         <a class="btn btn-outline hide-sm" href="https://publikasi.bahasacerdas.com/" target="_blank" rel="noopener">PT Bahasa Cerdas Indonesia</a>
-        <a class="btn btn-primary" href="./flipbook/0625/">Open 0625 Flipbook</a>
+        <a class="btn btn-primary" href="./flipbook/0625/">Open 0625 Student Book</a>
       </div>
     </div>
   </header>
@@ -241,12 +259,12 @@
         <img src="./assets/igcse-0625-cover.png" alt="Cambridge IGCSE Physics 0625 Complete Student Book Front Cover" />
       </a>
       <div>
-        <div class="badge-live"><span class="badge-dot"></span> Full 402-Page Edition Live</div>
+        <div class="badge-live"><span class="badge-dot"></span> Full 413-Page Edition Live</div>
         <h2>Cambridge IGCSE&trade; Physics (0625) Complete Student Book</h2>
         <div class="featured-meta">First Edition 2027 &bull; Syllabus 2026&ndash;2028 &bull; Sugeng Riyanto, M.Sc.</div>
         <p class="featured-desc">Complete Student Book from Front Cover through all 20 Chapters (Units 1&ndash;6), Appendix A (Practical &amp; Exam Skills Handbook), A&ndash;Z Glossary, Formula Reference, and Back Cover. Engineered for fast mobile reading with lazy per-chapter PDF loading.</p>
         <div class="stats">
-          <span class="stat-pill"><strong>402</strong> Pages</span>
+          <span class="stat-pill"><strong>413</strong> Pages</span>
           <span class="stat-pill"><strong>20</strong> Chapters + Appendix A</span>
           <span class="stat-pill"><strong>Mobile-First</strong> Swipe &amp; Pinch Zoom</span>
           <span class="stat-pill"><strong>2-Page</strong> Desktop Spread</span>
@@ -258,18 +276,58 @@
       </div>
     </section>
 
-    <h3 class="section-title">Upcoming Series Editions</h3>
-    <section class="grid-2">
-      <article class="card">
+    <section class="series" id="igcse-0625" aria-label="IGCSE Physics 0625 library">
+      <div class="series-head">
+        <h2 class="section-title" style="margin-bottom:0">Cambridge IGCSE&trade; Physics (0625) &bull; Library</h2>
+        <span class="series-note">Student Book &bull; Teacher's Book &bull; Companion Worksheets</span>
+      </div>
+      <div class="grid-3cards">
+        <article class="lib-card">
+          <a class="thumb" href="./flipbook/0625/"><img src="./assets/igcse-0625-cover.png" alt="IGCSE Physics 0625 Student Book front cover" /></a>
+          <div class="kind">Student Book</div>
+          <h3>Complete Student Book</h3>
+          <p>Front Cover, all 20 chapters, Appendix A Practical &amp; Exam Skills Handbook, glossary, formula sheet and Back Cover. 413 pages.</p>
+          <div class="cta-row"><a class="btn btn-primary" href="./flipbook/0625/">Open Flipbook &rarr;</a></div>
+        </article>
+        <article class="lib-card">
+          <a class="thumb" href="./flipbook/0625-teacher/"><img src="./assets/igcse-0625-teacher-cover.png" alt="IGCSE Physics 0625 Teacher's Book front cover" /></a>
+          <div class="kind">Teacher's Book</div>
+          <h3>Teacher's Book &amp; Assessment Guide</h3>
+          <p>Lesson pacing, differentiation, pedagogical notes, full mark schemes and worked solutions for all 20 chapters plus Appendix A. 214 pages.</p>
+          <div class="cta-row"><a class="btn btn-primary" href="./flipbook/0625-teacher/">Open Flipbook &rarr;</a></div>
+        </article>
+        <article class="lib-card">
+          <a class="thumb" href="./flipbook/0625-worksheets/"><div class="glyph">WS<small>COMPANION WORKSHEETS</small></div></a>
+          <div class="kind">Companion Worksheets</div>
+          <h3>Companion Worksheets (0625)</h3>
+          <p>Chapter companion worksheets that open directly in the Interactive Flipbook. 2 worksheets live now; more are added progressively as they are released.</p>
+          <div class="cta-row"><a class="btn btn-primary" href="./flipbook/0625-worksheets/">Browse Worksheets &rarr;</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="series" id="as-a-level-9702" aria-label="AS and A Level Physics 9702 library">
+      <div class="series-head">
+        <h2 class="section-title" style="margin-bottom:0">Cambridge International AS &amp; A Level Physics (9702)</h2>
         <span class="badge-soon">In Production</span>
-        <h3>Cambridge International AS &amp; A Level Physics (9702)</h3>
-        <p>Complete Student Book covering Mechanics, Waves, Electricity, Fields, Quantum, Nuclear, Medical Physics, and Astronomy &amp; Cosmology with rigorous vector diagrams and worked derivations.</p>
-      </article>
-      <article class="card">
+      </div>
+      <div class="grid-3cards">
+        <article class="lib-card"><div class="kind">Student Book</div><h3>Complete Student Book</h3><p>Mechanics, Waves, Electricity, Fields, Quantum, Nuclear, Medical Physics, and Astronomy &amp; Cosmology with rigorous vector diagrams and worked derivations.</p><span class="badge-soon">Coming Soon</span></article>
+        <article class="lib-card"><div class="kind">Teacher's Book</div><h3>Teacher's Book &amp; Assessment Guide</h3><p>Lesson pacing, full mark schemes and worked solutions, including Appendix A (AS Paper 3) and Appendix B (A Level Paper 5).</p><span class="badge-soon">Coming Soon</span></article>
+        <article class="lib-card"><div class="kind">Companion Worksheets</div><h3>Companion Worksheets (9702)</h3><p>Chapter companion worksheets, released progressively as Interactive Flipbooks.</p><span class="badge-soon">Coming Soon</span></article>
+      </div>
+    </section>
+
+    <section class="series" id="checkpoint-0893" aria-label="Checkpoint Science 0893 library">
+      <div class="series-head">
+        <h2 class="section-title" style="margin-bottom:0">Cambridge Lower Secondary Checkpoint Science (0893)</h2>
         <span class="badge-soon">Coming Soon</span>
-        <h3>Cambridge Lower Secondary Checkpoint Science (0893)</h3>
-        <p>Foundation Physics, Chemistry, and Earth &amp; Space modules designed for conceptual mastery and smooth transition into Cambridge IGCSE.</p>
-      </article>
+      </div>
+      <div class="grid-3cards">
+        <article class="lib-card"><div class="kind">Student Book</div><h3>Complete Student Book</h3><p>Foundation Physics, Chemistry, and Earth &amp; Space modules designed for conceptual mastery and smooth transition into Cambridge IGCSE.</p><span class="badge-soon">Coming Soon</span></article>
+        <article class="lib-card"><div class="kind">Teacher's Book</div><h3>Teacher's Book &amp; Assessment Guide</h3><p>Teaching notes, mark schemes and worked solutions for the Checkpoint Science modules.</p><span class="badge-soon">Coming Soon</span></article>
+        <article class="lib-card"><div class="kind">Companion Worksheets</div><h3>Companion Worksheets (0893)</h3><p>Chapter companion worksheets, released progressively as Interactive Flipbooks.</p><span class="badge-soon">Coming Soon</span></article>
+      </div>
     </section>
 
     <h3 class="section-title">Featured Videos &bull; @PhysicsEcosystem</h3>
@@ -295,7 +353,7 @@
   <footer>
     <div class="container footer-inner">
       <div>&copy; 2027 <strong>Sugeng Riyanto, M.Sc.</strong> &bull; Published by <a href="https://publikasi.bahasacerdas.com/" target="_blank" rel="noopener">PT Bahasa Cerdas Indonesia</a></div>
-      <div>Physics Ecosystem &bull; Student Edition Library</div>
+      <div>Physics Ecosystem &bull; Digital Textbook Library</div>
     </div>
   </footer>
 </body>

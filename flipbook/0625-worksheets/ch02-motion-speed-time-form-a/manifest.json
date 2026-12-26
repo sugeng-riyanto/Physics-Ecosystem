@@ -1,0 +1,42 @@
+{
+  "bookTitle": "Cambridge IGCSE Physics (0625) Companion Worksheet — Speed–Time Graphs — Form A",
+  "shortTitle": "Speed–Time Graphs Form A",
+  "edition": "First Edition 2027",
+  "syllabus": "Cambridge IGCSE Physics 0625 (2026–2028 Syllabus)",
+  "author": "Sugeng Riyanto, M.Sc.",
+  "publisher": "PT Bahasa Cerdas Indonesia",
+  "publisherUrl": "https://publikasi.bahasacerdas.com/",
+  "chapter": "Chapter 02 · 1.2 Motion",
+  "totalPages": 2,
+  "sectionCount": 1,
+  "videos": [
+    {
+      "id": "F5-wYLxUbDU",
+      "title": "Speed–Time Graphs: Does Faster Mean Farther? | IGCSE Physics 0625",
+      "channel": "@PhysicsEcosystem",
+      "url": "https://youtu.be/F5-wYLxUbDU"
+    }
+  ],
+  "quickBookmarks": [
+    {
+      "label": "Page 1",
+      "page": 1
+    },
+    {
+      "label": "Page 2",
+      "page": 2
+    }
+  ],
+  "sections": [
+    {
+      "id": "ch02-motion-speed-time-form-a",
+      "unit": "Chapter 02 · 1.2 Motion",
+      "label": "Student Worksheet",
+      "title": "Speed–Time Graphs — Form A",
+      "pdf": "pdfs/0625-Ch02-Motion-Speed-Time-Graphs-Form-A-Student-Worksheet.pdf",
+      "pageCount": 2,
+      "startPage": 1,
+      "endPage": 2
+    }
+  ]
+}
