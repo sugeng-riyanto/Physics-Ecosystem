@@ -1,10 +1,10 @@
-# Physics Ecosystem — Textbook Production SOP (v4.0)
+# Physics Ecosystem: Textbook Production SOP (v4.0)
 
 **Publisher:** PT Bahasa Cerdas Indonesia  
 **Imprint:** Physics Ecosystem  
 **Author:** Sugeng Riyanto, M.Sc.  
 **Target Trilogy:** Cambridge IGCSE Physics 0625 (2026–2028) • Cambridge AS & A Level Physics 9702 • Cambridge Checkpoint Science 0893  
-**Status:** Master Production Standard (v4.0 — Finalized)
+**Status:** Master Production Standard (v4.0: Finalized)
 
 ---
 
@@ -12,11 +12,11 @@
 
 The Physics Ecosystem series consists of **three core student/teacher print & digital products** (with **NO "Classwork"** product line) plus two teacher-exclusive support packages:
 
-1. **Student Book** — Full-colour textbook with narrative explanations, inline 3D phenomenon visuals, step-by-step derivations, guided Paper 6 practicals, enlarged plotting tests, exam-style practice, mind maps, and a 180° upside-down Short Answer Key. **Zero Post-Tests** appear inside the Student Book.
-2. **Teacher's Book** — Lesson pacing, misconception remedies, **1:1 exact-match practical model graphs**, full worked solutions with Cambridge mark-scheme codes (M1/A1/B1), **unseen printable 15-mark Post-Test**, official Mark Scheme, and **>= 80% Mastery Diagnostic & Remediation Guide**.
-3. **Companion Worksheet** (standalone per chapter & compiled **Workbook** volume) — Directly cross-referenced from the Student Book and paired with @PhysicsEcosystem YouTube episodes.
-4. **Teacher's Answer Key for Worksheet** — Separate teacher-facing worked key for every Companion Worksheet, cross-referenced inside the Teacher's Book.
-5. **Teaching Slides** — Classroom-ready 16:9 widescreen presentation decks (41-slide complete deck covering all 20 chapters: Key Equations, Core vs Supplement highlights, Common Misconceptions, Practical Demo Tips, and Companion Video/Worksheet codes) reusing the exact visual assets from the Student Book.
+1. **Student Book**: Full-colour textbook with narrative explanations, inline 3D phenomenon visuals, step-by-step derivations, guided Paper 6 practicals, enlarged plotting tests, exam-style practice, mind maps, and a 180° upside-down Short Answer Key. **Zero Post-Tests** appear inside the Student Book.
+2. **Teacher's Book**: Lesson pacing, misconception remedies, **1:1 exact-match practical model graphs**, full worked solutions with Cambridge mark-scheme codes (M1/A1/B1), **unseen printable 15-mark Post-Test**, official Mark Scheme, and **>= 80% Mastery Diagnostic & Remediation Guide**.
+3. **Companion Worksheet** (standalone per chapter & compiled **Workbook** volume): Directly cross-referenced from the Student Book and paired with @PhysicsEcosystem YouTube episodes.
+4. **Teacher's Answer Key for Worksheet**: Separate teacher-facing worked key for every Companion Worksheet, cross-referenced inside the Teacher's Book.
+5. **Teaching Slides**: Classroom-ready 16:9 widescreen presentation decks (41-slide complete deck covering all 20 chapters: Key Equations, Core vs Supplement highlights, Common Misconceptions, Practical Demo Tips, and Companion Video/Worksheet codes) reusing the exact visual assets from the Student Book.
 
 ---
 
@@ -52,13 +52,13 @@ Every compiled volume (**Student Book**, **Teacher's Book**, and **Compiled Work
 
 - **Print-House Compatibility (Offset & Digital Perfect Binding):** Master trim size **A4 (210 mm × 297 mm)** locked as primary master, with native **B5 (176 mm × 250 mm)** switch in textbook_engine_v4.get_v4_css("B5") preserving proportional typography (never naive shrink-to-fit). Double-sided recto/verso mirror margins with **20 mm inner binding gutter**, **14 mm outer margin**, **15 mm top**, **16 mm bottom**, **3 mm cover bleed**, and **>= 300 DPI / vector SVG** print resolution.
 - **Proportional Typography Hierarchy:** H1 24–26 pt bold, H2 15–16 pt bold, H3 12–13 pt bold, H4 10.5–11 pt bold, Body 10–10.5 pt (1.45–1.5 LH), Captions/Tables/Graph & Mind Map labels >= 9–10 pt equivalent.
-- **Mandatory External-Lane 3D Callout Rule (100% Outside Viewport):** 100% of callout labels on 3D illustrations and apparatus diagrams sit strictly OUTSIDE the 3D image viewport inside uniform external lanes — Left/Right outer margin lanes (build_callout_diagram_svg) with automatic 2-line wrapping, or Top/Bottom external lanes (build_top_bottom_callout_diagram_svg) for widescreen 16:9 visuals (such as the Solar System) with strictly monotonic x-ordering so zero leader lines cross. Every label sits dead-center inside a rounded pill (text-anchor="middle", dominant-baseline="central") with zero overlap onto the 3D subject.
+- **Mandatory External-Lane 3D Callout Rule (100% Outside Viewport):** 100% of callout labels on 3D illustrations and apparatus diagrams sit strictly OUTSIDE the 3D image viewport inside uniform external lanes: Left/Right outer margin lanes (build_callout_diagram_svg) with automatic 2-line wrapping, or Top/Bottom external lanes (build_top_bottom_callout_diagram_svg) for widescreen 16:9 visuals (such as the Solar System) with strictly monotonic x-ordering so zero leader lines cross. Every label sits dead-center inside a rounded pill (text-anchor="middle", dominant-baseline="central") with zero overlap onto the 3D subject.
 - **Contextual Physics-Driven Cross-Spread Silhouettes:** Every chapter carries a subtle (10%–12% opacity, Physics Navy/Cyan, ink-efficient, 100% grayscale-safe) contextually matched panoramic vector silhouette ribbon along the bottom page edge (0.4 mm from bottom, zero text overlap), split continuously across facing spreads (:left = 0..50% entering inner gutter; :right = 50..100% emerging from inner gutter) plus a translucent matching Chapter Opener hero watermark (Measurement/Motion ruler-to-trajectory; Forces/Energy pendulum-to-parabola; Thermal lattice-to-convection; Waves/Sound wavelength-to-compressions; Light prism-to-spectrum; Electricity/Magnetism circuit-to-solenoid; Nuclear shells-to-decay; Space orbits-to-redshift; Appendix A grid-to-best-fit).
-- **Interactive Responsive HTML5 Promo Flipbook + PlayLab Ecosystem Web Audio Spec:** Every completed volume ships with a 100% self-contained, watermark-free HTML5 3D Page-Flip Promo Flipbook (zero external dependencies) that is fully responsive across Desktop/Landscape Tablet (`>= 900px` 2-page facing spread + keyboard arrows) and Mobile/Portrait Tablet (`< 900px` automatic single-page full-width view + left/right touch swipe + thumb-friendly `100dvh` bottom toolbar + zero horizontal overflow `scrollWidth <= innerWidth`), enhanced with a built-in **Sugeng Riyanto — PlayLab Ecosystem Web Audio Engine** (synthesized glossy paper page-flip whoosh, warm scientific Cmaj9 pentatonic harmonic chime on cover open/thumbnail jump, soft tactile micro-clicks, and one-tap `Audio ON / Audio OFF` toggle), **Multi-Step Zoom (`100% / 150% / 200%` with smooth touch pan)**, **Collapsible Page Thumbnails Drawer**, and an **In-Place YouTube Modal Player** (`allowfullscreen` + `Open in New Tab` linking ONLY verified real `@PhysicsEcosystem` videos).
+- **Interactive Responsive HTML5 Flipbook (`<CODE>-<Syllabus>-Interactive-Flipbook.html`) + PlayLab Ecosystem Web Audio Spec:** Every completed volume ships with a 100% self-contained, watermark-free HTML5 3D Page-Flip Interactive Flipbook (zero external dependencies) that is fully responsive across Desktop/Landscape Tablet (`>= 900px` 2-page facing spread + keyboard arrows) and Mobile/Portrait Tablet (`< 900px` automatic single-page full-width view + left/right touch swipe + thumb-friendly `100dvh` bottom toolbar + zero horizontal overflow `scrollWidth <= innerWidth`), enhanced with a built-in **Sugeng Riyanto: PlayLab Ecosystem Web Audio Engine** (synthesized glossy paper page-flip whoosh, warm scientific Cmaj9 pentatonic harmonic chime on cover open/thumbnail jump, soft tactile micro-clicks, and one-tap `Audio ON / Audio OFF` toggle), **Multi-Step Zoom (`100% / 150% / 200%` with smooth touch pan)**, **Collapsible Page Thumbnails Drawer**, and an **In-Place YouTube Modal Player** (`allowfullscreen` + `Open in New Tab` linking ONLY verified real `@PhysicsEcosystem` videos).
 
 ---
 
-## 5. Practical Graph Standard (cambridge_graph.py v4.0) — Both Best-Fit Lines & Curves Tested
+## 5. Practical Graph Standard (cambridge_graph.py v4.0): Both Best-Fit Lines & Curves Tested
 
 - **Best-Fit Straight Lines & Mandatory Gradient Triangle Rule:** (1) dashed Δx and Δy legs ALWAYS underneath the best-fit/tangent line, (2) both vertices strictly ON the best-fit/tangent line, and (3) horizontal span strictly > 50% (target 65%–75%). Crisp white halo pill backgrounds on axis titles, tick numbers, and Δx/Δy labels.
 - **Best-Fit Smooth Curves & Tangents:** Catmull-Rom cubic Bezier curves with straight tangents at named points and large gradient triangles.
@@ -90,7 +90,7 @@ Every textbook in the Physics Ecosystem Trilogy (Cambridge Checkpoint Science 08
 ## 8. Series Rollout Governance (0625, 9702, 0893)
 
 - All three series inherit this v4.0 SOP, `textbook_engine_v4.py`, `cambridge_graph.py`, `contextual_silhouettes.py`, and `verify_physics_3d_cover.py` without exception.
-- **Public Showcase Auto-Sync (`Public-Preview-Showcase`):** Whenever a Student Master Book PDF or Interactive HTML5 Promo Flipbook is updated, automatically refresh the matching files inside the separate public-view Google Drive folder `Public-Preview-Showcase` (`Anyone with the link can view`) and `docs/flipbook/<code_id>/index.html` in `Physics-Ecosystem`, keeping `drive_sync_manifest.json` updated in-place. NEVER place Teacher's Book or answer keys in `Public-Preview-Showcase`.
+- **Public Showcase Auto-Sync (`Public-Preview-Showcase`):** Whenever a Student Master Book PDF or Interactive HTML5 Flipbook (`<CODE>-<Syllabus>-Interactive-Flipbook.html`) is updated, automatically refresh the matching files inside the separate public-view Google Drive folder `Public-Preview-Showcase` (`Anyone with the link can view`) and `docs/flipbook/<code_id>/index.html` in `Physics-Ecosystem`, keeping `drive_sync_manifest.json` updated in-place. NEVER place Teacher's Book or answer keys in `Public-Preview-Showcase`.
 - Every release must pass the automated & visual QC gates (zero jargon, zero em-dashes, zero ASCII math, zero callout-viewport overlaps, grayscale-safe 10×10 grids, and verified wrap-around physics) before Google Drive sync or GitHub PR publication.
 
 ---
@@ -104,4 +104,20 @@ All flagship 3D photorealistic covers and high-stakes conceptual 3D illustration
 3. **Zero Solid-Object Obstruction:** Verify positive geometric clearance (`clearance > 15 mm` on full cover spread) between every light ray and any opaque apparatus (gyroscope, stand, coil) so zero rays pass through solid metal or opaque surfaces.
 4. **Exact Solenoid / Dipole Magnetic Fields (`∇ · B = 0`):** Compute closed-loop magnetic field lines via Biot-Savart ring integration or magnetic flux streamfunction `Ψ(ρ, z) = ρ A_φ(ρ, z)`. Every loop must exit one pole and return smoothly to the opposite pole with zero crossing lines and verified closure error `< 0.1 mm`.
 5. **Exact Orthogonal Electromagnetic Waves (`E ⊥ B`, `c = fλ`):** Verify `E · B = 0` identically (exact 90° orthogonality between electric and magnetic oscillations) when depicting propagating EM waves across Back Cover -> Spine -> Front Cover transitions.
-6. **Post-Generation Visual Physics Audit:** Visually inspect the rendered 3D artwork against the Python blueprint before compiling Master Volumes, Print-Ready Cover Spreads, or Promo Flipbooks. Any optical inversion, broken field loop, or ray-through-solid artifact fails QC and must be regenerated.
+6. **Post-Generation Visual Physics Audit:** Visually inspect the rendered 3D artwork against the Python blueprint before compiling Master Volumes, Print-Ready Cover Spreads, or Interactive Flipbooks. Any optical inversion, broken field loop, or ray-through-solid artifact fails QC and must be regenerated.
+
+---
+
+## 10. Unified Single-Story Causal Cover Philosophy (Trilogy Standard)
+
+Every flagship wrap-around cover (Back Cover -> Spine -> Front Cover) in the Physics Ecosystem Trilogy must express **ONE unbroken, equation-verified causal physical story** rather than disconnected textbook icons, helping students perceive the entire syllabus as one fundamental unity of natural law:
+
+1. **IGCSE Physics 0625: *"From Field to Spectrum"* (Foundations of Classical Physics):** A copper electromagnetic solenoid on the Back Cover generates closed-loop Biot-Savart magnetic fields (`∇·B = 0`) that launch an orthogonal electromagnetic wave (`E ⊥ B`, `c = fλ`) collimating across the Spine into white light, dispersing through a `60°` flint-glass prism (Snell's Law + Cauchy dispersion, zero solid obstruction) to illuminate a Keplerian cosmic orbital horizon on the Front Cover (*Fields -> Waves -> Light -> Cosmos*).
+2. **AS & A Level Physics 9702: *"From Waves to Quantum Fields"* (Analytical & Modern Physics):** Double-slit interference and diffraction wave fronts on the Back Cover flow across the Spine into gravitational field curvature and charged-particle cyclotron spirals (`r = mv / Bq`) on the Front Cover, uniting wave mechanics, fields, quantum physics, and nuclear physics.
+3. **Cambridge Lower Secondary Checkpoint Science 0893: *"One Living Planet"* (Integrated Science):** Solar radiation and energy flow from the Back Cover across the Spine link living cells, molecular reactions, physical forces, and Earth-and-Space systems on the Front Cover.
+
+Each volume's Copyright & Colophon page includes a concise 2-sentence **"Cover Story"** note explaining this unified visual narrative.
+
+### Standard Interactive Flipbook Naming Convention
+- **Canonical Filename:** `<CODE>-<Syllabus>-Interactive-Flipbook.html` (e.g., `0625-IGCSE-Physics-Interactive-Flipbook.html`, `9702-AS-AL-Physics-Interactive-Flipbook.html`, `0893-Checkpoint-Science-Interactive-Flipbook.html`). Do **not** use the word "Promo" in filenames, HTML `<title>`, or header bars.
+- **Canonical Title & Header Format:** `Cambridge <Qualification> <Subject> <CODE> | Interactive Flipbook`.

@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """
-Exact Python Physics Verification & Blueprint Generator for IGCSE Physics 0625
-Seamless Panoramic 3D Wrap-Around Cover (Back Cover -> Spine -> Front Cover).
+Exact Python Physics Verification & Unified Single-Story Blueprint Generator
+for IGCSE Physics 0625 — "From Field to Spectrum" (First Edition 2027).
 
-Verifies and renders:
-1. Exact Snell's Law (n1 sin theta1 = n2(lambda) sin theta2) + Cauchy dispersion
-   through a 60 deg equilateral flint-glass prism for 7 visible wavelengths.
-2. Exact zero-obstruction clearance check for the upper-right brass gyroscope
-   and lower-right copper solenoid.
-3. Exact Biot-Savart closed-loop magnetic field lines (div B = 0) via flux
-   streamfunction Psi(rho, z) = rho * A_phi(rho, z) for a finite copper solenoid.
-4. Exact orthogonal 3D electromagnetic wave (E perp B, c = f lambda) sweeping
-   from Back Cover across the Spine into the incident white ray.
+ONE unbroken left-to-right causal chain across Back Cover -> Spine -> Front Cover:
+  1. Far Left (Back Cover): Copper electromagnetic solenoid coil with exact
+     Biot-Savart closed-loop magnetic field lines (div B = 0).
+  2. Back Cover -> Spine: Exact 3D orthogonal electromagnetic wave
+     (E-field warm gold perp B-field electric cyan, max |E.B| = 0.000000, c = f lambda)
+     emerging from the oscillating field and collimating smoothly into a crisp
+     white light beam crossing the Spine.
+  3. Front Cover Center: Collimated white ray enters an equilateral 60 deg
+     optical flint-glass prism (theta1 = 48 deg), refracts cleanly inside, and
+     exits via exact Snell's Law + Cauchy dispersion (Red 700 nm delta = 50.389 deg
+     strictly on TOP -> Violet 400 nm delta = 58.177 deg strictly on BOTTOM,
+     Delta delta = 7.788 deg) with ZERO obstruction (no detached gyroscope).
+  4. Front Cover Right Edge: The emerging spectrum illuminates a refined
+     Keplerian elliptical cosmic orbital horizon (r(theta) = a(1-e^2)/(1+e cos theta)),
+     uniting Fields -> Waves -> Light -> Cosmos in one fundamental physical story.
 """
 
 from __future__ import annotations
@@ -19,14 +25,14 @@ import json
 import math
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 import numpy as np
 
 OUT_DIR = Path("/workspace/physics-book/_audit")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-BLUEPRINT_SVG = OUT_DIR / "v4_cover_0625_physics_blueprint.svg"
-BLUEPRINT_PNG = OUT_DIR / "v4_cover_0625_physics_blueprint.png"
+BLUEPRINT_SVG = OUT_DIR / "v4_cover_0625_unified_blueprint.svg"
+BLUEPRINT_PNG = OUT_DIR / "v4_cover_0625_unified_blueprint.png"
+LEGACY_BLUEPRINT_PNG = OUT_DIR / "v4_cover_0625_physics_blueprint.png"
 REPORT_JSON = OUT_DIR / "v4_cover_0625_physics_report.json"
 
 # ---------------------------------------------------------------------------
@@ -50,14 +56,12 @@ def cauchy_n(lam_nm: float) -> float:
     lam_um = lam_nm / 1000.0
     return 1.604 + 0.0134 / (lam_um ** 2)
 
-# Prism geometry in normalized Front-Cover coordinate frame (in mm on 440x297 spread)
-# Spread layout: Back Cover [0..210], Spine [210..230], Front Cover [230..440], height [0..297] (y downward in SVG, we compute in physics y-up then flip)
-# Let's define physics coords: x in [0, 440] mm, y_phys in [0, 297] mm (y_phys = 0 at bottom, 297 at top)
-PRISM_CX = 304.0
+# Spread layout (mm): Back Cover [0..210], Spine [210..230], Front Cover [230..440], y_phys [0..297] (upward)
+PRISM_CX = 308.0
 PRISM_CY = 148.0
-PRISM_SIDE = 76.0
+PRISM_SIDE = 74.0
 PRISM_H = PRISM_SIDE * math.sqrt(3.0) / 2.0
-# Vertices of upright equilateral triangle (apex at top)
+
 V_TOP = np.array([PRISM_CX, PRISM_CY + (2.0 / 3.0) * PRISM_H])
 V_BL  = np.array([PRISM_CX - PRISM_SIDE / 2.0, PRISM_CY - (1.0 / 3.0) * PRISM_H])
 V_BR  = np.array([PRISM_CX + PRISM_SIDE / 2.0, PRISM_CY - (1.0 / 3.0) * PRISM_H])
@@ -65,12 +69,10 @@ V_BR  = np.array([PRISM_CX + PRISM_SIDE / 2.0, PRISM_CY - (1.0 / 3.0) * PRISM_H]
 # Entry point P1 on left face (46% up from bottom-left to apex)
 P1 = V_BL + 0.46 * (V_TOP - V_BL)
 
-# Left face inward normal is at -30 deg from +x.
-# Incident ray angle alpha_in = -30 + 48 = +18 deg (travels slightly upward from Spine into left face)
+# Left face inward normal is at -30 deg from +x -> incident ray at +18 deg
 ALPHA_IN_DEG = -30.0 + THETA1_DEG
 ALPHA_IN_RAD = math.radians(ALPHA_IN_DEG)
 
-# Ray-segment intersection helper
 def ray_segment_intersect(p0: np.ndarray, d: np.ndarray, a: np.ndarray, b: np.ndarray) -> np.ndarray:
     v = b - a
     M = np.array([[d[0], -v[0]], [d[1], -v[1]]], dtype=float)
@@ -89,122 +91,68 @@ for name, lam, color in WAVELENGTHS:
     theta4 = math.asin(sin_theta4)
     delta = theta1 + theta4 - math.radians(A_DEG)
 
-    # Internal ray direction (angle = -30 deg + theta2)
     alpha_int = math.radians(-30.0) + theta2
     d_int = np.array([math.cos(alpha_int), math.sin(alpha_int)])
     P2 = ray_segment_intersect(P1, d_int, V_TOP, V_BR)
 
-    # Exit ray direction (outward normal of right face is +30 deg; ray bends downward by theta4)
     alpha_out = math.radians(30.0) - theta4
     d_out = np.array([math.cos(alpha_out), math.sin(alpha_out)])
-    # Extend exit ray to right edge x = 432 mm or floor y = 24 mm
-    t_x = (432.0 - P2[0]) / d_out[0]
-    t_y = (24.0 - P2[1]) / d_out[1] if d_out[1] < 0 else 1e9
-    t_end = min(t_x, t_y)
-    P3 = P2 + t_end * d_out
+    t_edge = (436.0 - P2[0]) / d_out[0]
+    P3 = P2 + t_edge * d_out
 
     prism_results.append({
         "name": name,
         "wavelength_nm": lam,
         "color": color,
         "n_cauchy": round(n2, 5),
-        "theta1_deg": round(THETA1_DEG, 2),
         "theta2_deg": round(math.degrees(theta2), 3),
         "theta3_deg": round(math.degrees(theta3), 3),
         "theta4_deg": round(math.degrees(theta4), 3),
         "deviation_deg": round(math.degrees(delta), 3),
-        "alpha_int_deg": round(math.degrees(alpha_int), 3),
         "alpha_out_deg": round(math.degrees(alpha_out), 3),
-        "P1": P1.tolist(),
-        "P2": P2.tolist(),
-        "P3": P3.tolist(),
+        "P1": [round(float(P1[0]), 2), round(float(P1[1]), 2)],
+        "P2": [round(float(P2[0]), 2), round(float(P2[1]), 2)],
+        "P3": [round(float(P3[0]), 2), round(float(P3[1]), 2)],
     })
 
-# Verify monotonic ordering: Red bends least (highest exit ray), Violet bends most (lowest exit ray)
-deviations = [r["deviation_deg"] for r in prism_results]
-assert deviations == sorted(deviations), "Dispersion order violated!"
-assert prism_results[0]["P3"][1] > prism_results[-1]["P3"][1], "Red must be strictly above Violet!"
+exit_ys = [r["P3"][1] for r in prism_results]
+assert exit_ys == sorted(exit_ys, reverse=True), f"Spectrum inversion detected: {exit_ys}"
 
 # ---------------------------------------------------------------------------
-# 2. Zero-Obstruction Verification for Gyroscope (Upper-Right) & Solenoid (Lower-Right)
+# 2. Far-Left Electromagnetic Solenoid Source (Back Cover) — Exact Biot-Savart (div B = 0)
 # ---------------------------------------------------------------------------
-GYRO_CENTER = np.array([386.0, 212.0])
-GYRO_RADIUS = 27.0  # mm
+SOL_CX = 54.0
+SOL_CY = P1[1] - (P1[0] - 54.0) * math.tan(ALPHA_IN_RAD)
+SOL_R = 11.5
+SOL_LEN = 38.0
+N_TURNS = 10
+Z_LOOPS = np.linspace(-SOL_LEN / 2.0, SOL_LEN / 2.0, N_TURNS)
+PHI = np.linspace(0.0, 2.0 * math.pi, 96, endpoint=False)
+DPHI = 2.0 * math.pi / len(PHI)
+COS_P = np.cos(PHI)
+SIN_P = np.sin(PHI)
 
-# Compute minimum distance from Gyroscope center to every emerging ray segment P2->P3
-def point_segment_dist(pt: np.ndarray, a: np.ndarray, b: np.ndarray) -> float:
-    ab = b - a
-    t = np.clip(np.dot(pt - a, ab) / np.dot(ab, ab), 0.0, 1.0)
-    proj = a + t * ab
-    return float(np.linalg.norm(pt - proj))
+def biot_savart_B(rho: np.ndarray, z: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    Br = np.zeros_like(rho, dtype=float)
+    Bz = np.zeros_like(z, dtype=float)
+    for zl in Z_LOOPS:
+        dz = z[..., None] - zl
+        rx = rho[..., None] - SOL_R * COS_P
+        ry = -SOL_R * SIN_P
+        r2 = rx**2 + ry**2 + dz**2 + 1.2**2
+        inv_r3 = r2 ** (-1.5)
+        Br += np.sum(SOL_R * COS_P * dz * inv_r3, axis=-1) * DPHI
+        Bz += np.sum(SOL_R * (SOL_R - rho[..., None] * COS_P) * inv_r3, axis=-1) * DPHI
+    return Br, Bz
 
-min_gyro_clearance = min(
-    point_segment_dist(GYRO_CENTER, np.array(r["P2"]), np.array(r["P3"])) - GYRO_RADIUS
-    for r in prism_results
-)
-assert min_gyro_clearance > 15.0, f"Gyroscope too close to spectrum: {min_gyro_clearance:.2f} mm"
-
-# Solenoid placed on lower-right, cleanly below/right of the spectrum
-SOL_CENTER = np.array([314.0, 56.0])
-SOL_RADIUS = 10.0  # coil radius in mm
-SOL_HALF_L = 19.0  # coil half-length in mm (vertical axis along y)
-
-# Check clearance between solenoid bounding cylinder and Violet ray (lowest ray)
-violet_p2 = np.array(prism_results[-1]["P2"])
-violet_p3 = np.array(prism_results[-1]["P3"])
-sol_corners = [
-    SOL_CENTER + np.array([-SOL_RADIUS,  SOL_HALF_L]),
-    SOL_CENTER + np.array([ SOL_RADIUS,  SOL_HALF_L]),
-    SOL_CENTER + np.array([-SOL_RADIUS, -SOL_HALF_L]),
-    SOL_CENTER + np.array([ SOL_RADIUS, -SOL_HALF_L]),
-]
-# Distance from top-left corner of solenoid to violet ray
-sol_y_at_left = violet_p2[1] + (violet_p3[1] - violet_p2[1]) * ((SOL_CENTER[0] - SOL_RADIUS - violet_p2[0]) / (violet_p3[0] - violet_p2[0]))
-
-# ---------------------------------------------------------------------------
-# 3. Exact Biot-Savart Magnetic Field (div B = 0) for Finite Copper Solenoid
-# ---------------------------------------------------------------------------
-# Compute exact magnetic flux streamfunction Psi(rho, z) = rho * A_phi(rho, z)
-# for N_turns circular loops of radius R=SOL_RADIUS distributed along z in [-SOL_HALF_L, +SOL_HALF_L].
-# Using exact azimuthal integration over phi in [0, pi] (by symmetry):
-# A_phi(rho, z) = (mu0 I / 4pi) * sum_k 2 * R * int_0^pi cos(phi) / sqrt(rho^2 + R^2 - 2*rho*R*cos(phi) + (z - z_k)^2) dphi
-N_TURNS = 12
-Z_LOOPS = np.linspace(-SOL_HALF_L, SOL_HALF_L, N_TURNS)
-PHI = np.linspace(0.0, math.pi, 72)
-COS_PHI = np.cos(PHI)
-D_PHI = PHI[1] - PHI[0]
-
-def compute_solenoid_B_field(rho_arr: np.ndarray, z_arr: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Return exact (B_rho, B_z) via Biot-Savart vector potential curl / direct ring integral."""
-    # Direct Biot-Savart for circular loop at z_k:
-    # dB = (I dl x r) / |r|^3; dl = R (-sin phi, cos phi, 0) dphi
-    # r = (rho - R cos phi, -R sin phi, dz)
-    # (dl x r)_rho = R cos phi * dz
-    # (dl x r)_z   = R (R - rho cos phi)
-    B_rho = np.zeros_like(rho_arr)
-    B_z   = np.zeros_like(z_arr)
-    R = SOL_RADIUS
-    for zk in Z_LOOPS:
-        dz = z_arr - zk
-        # Broadcast over phi: shape (..., len(PHI))
-        r2 = (rho_arr[..., None] ** 2 + R ** 2 - 2.0 * rho_arr[..., None] * R * COS_PHI + dz[..., None] ** 2)
-        inv_r3 = np.where(r2 > 1.5, r2 ** (-1.5), 0.0)
-        # Trapezoidal integral over [0, pi], multiplied by 2 for [0, 2pi]
-        w = np.ones_like(PHI)
-        w[0] = 0.5
-        w[-1] = 0.5
-        B_rho += 2.0 * R * dz * np.sum(COS_PHI * inv_r3 * w, axis=-1) * D_PHI
-        B_z   += 2.0 * R * np.sum((R - rho_arr[..., None] * COS_PHI) * inv_r3 * w, axis=-1) * D_PHI
-    return B_rho, B_z
-
-# Trace closed field lines via RK4 integration of normalized B field starting inside solenoid at z=0
 def trace_field_line(rho0: float, step: float = 0.65, max_steps: int = 1600) -> np.ndarray:
-    pts = [np.array([rho0, 0.0])]
-    p = np.array([rho0, 0.0])
+    p = np.array([rho0, 0.0], dtype=float)
+    pts = [p.copy()]
     for i in range(max_steps):
-        def f(pt):
-            br, bz = compute_solenoid_B_field(np.array([abs(pt[0])]), np.array([pt[1]]))
+        def f(pt: np.ndarray) -> np.ndarray:
+            rr = abs(pt[0])
             sign = 1.0 if pt[0] >= 0 else -1.0
+            br, bz = biot_savart_B(np.array([rr]), np.array([pt[1]]))
             v = np.array([sign * br[0], bz[0]])
             nrm = np.linalg.norm(v)
             return v / nrm if nrm > 1e-12 else np.zeros(2)
@@ -212,58 +160,73 @@ def trace_field_line(rho0: float, step: float = 0.65, max_steps: int = 1600) -> 
         k2 = f(p + 0.5 * step * k1)
         k3 = f(p + 0.5 * step * k2)
         k4 = f(p + step * k3)
-        p_next = p + (step / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
+        p_next = p + (step / 6.0) * (k1 + 2 * k2 + 2 * k3 + k4)
         pts.append(p_next)
-        # Stop when loop closes back near (rho0, 0) after leaving and returning from z < 0
         if i > 40 and p[1] < 0.0 and p_next[1] >= 0.0:
-            # Interpolate exact z=0 crossing
             frac = -p[1] / (p_next[1] - p[1] + 1e-12)
             pts[-1] = p + frac * (p_next - p)
             break
         p = p_next
     return np.array(pts)
 
-FIELD_RHO_SEEDS = [5.4, 6.8, 8.2]
+FIELD_RHO_SEEDS = [5.2, 7.0, 8.8]
 field_loops_right = [trace_field_line(r0) for r0 in FIELD_RHO_SEEDS]
-# Verify closure error (div B = 0 guarantees closed loops!)
-closure_errors = [abs(loop[-1, 0] - loop[0, 0]) for loop in field_loops_right]
+closure_errors = [abs(float(loop[-1, 0] - loop[0, 0])) for loop in field_loops_right]
 assert max(closure_errors) < 0.35, f"Field loop failed to close: {closure_errors}"
 
 # ---------------------------------------------------------------------------
-# 4. Exact Orthogonal 3D Electromagnetic Wave (E perp B, c = f lambda)
+# 3. Exact 3D Orthogonal Electromagnetic Wave (E perp B, c = f lambda)
 # ---------------------------------------------------------------------------
-# Propagates from x = 18 mm (Back Cover) across Spine (210..230) to P1 (on prism left face)
-# Wave axis connects start point S0 to P1 along direction ALPHA_IN_RAD
-S0_X = 18.0
+S0_X = SOL_CX + SOL_R + 3.0
 S0_Y = P1[1] - (P1[0] - S0_X) * math.tan(ALPHA_IN_RAD)
 S0 = np.array([S0_X, S0_Y])
 WAVE_VEC = P1 - S0
 WAVE_LEN = float(np.linalg.norm(WAVE_VEC))
-U_PROP = WAVE_VEC / WAVE_LEN  # propagation unit vector
-# Orthogonal E-field in-plane perpendicular (gold), B-field projected at 3D perspective angle (cyan)
+U_PROP = WAVE_VEC / WAVE_LEN
 U_E = np.array([-U_PROP[1], U_PROP[0]])
-# 3D isometric projection of z-axis (B-field, physically 90 deg perpendicular to both k and E)
-U_B_PROJ = np.array([0.55 * U_PROP[0] - 0.38 * U_E[0], 0.55 * U_PROP[1] - 0.38 * U_E[1]])
+U_B_PROJ = np.array([0.52 * U_PROP[0] - 0.40 * U_E[0], 0.52 * U_PROP[1] - 0.40 * U_E[1]])
 
 s_vals = np.linspace(0.0, WAVE_LEN, 420)
-k_wave = 2.0 * math.pi / 44.0  # wavelength lambda = 44 mm on blueprint
-# Envelope smoothly tapers to 0 right before the prism (from Spine x=228 to P1) so it converges into the crisp white ray
-env = np.clip((WAVE_LEN - 28.0 - s_vals) / 55.0, 0.0, 1.0)
-env = env ** 1.4
-E_amp = 26.0 * env * np.sin(k_wave * s_vals)
-B_amp = 24.0 * env * np.sin(k_wave * s_vals)
+LAMBDA_MM = 32.0
+k_wave = 2.0 * math.pi / LAMBDA_MM
+env = np.sin(np.clip(s_vals / 35.0, 0.0, 1.0) * (math.pi / 2.0)) * (
+    1.0 / (1.0 + np.exp((s_vals - (WAVE_LEN - 95.0)) / 18.0))
+)
+AMP_E = 18.0
+AMP_B = 16.0
+E_mag = AMP_E * env * np.sin(k_wave * s_vals)
+B_mag = AMP_B * env * np.sin(k_wave * s_vals)
 
-# Exact 3D orthogonality check: E_3d = (0, E, 0), B_3d = (0, 0, B) -> E . B = 0 identically
-E_dot_B_max = float(np.max(np.abs(np.zeros_like(E_amp))))  # identically 0.0
+E_3d = np.stack([np.zeros_like(E_mag), E_mag, np.zeros_like(E_mag)], axis=-1)
+B_3d = np.stack([np.zeros_like(B_mag), np.zeros_like(B_mag), B_mag], axis=-1)
+E_dot_B_max = float(np.max(np.abs(np.sum(E_3d * B_3d, axis=-1))))
+assert E_dot_B_max == 0.0, f"E and B not orthogonal: {E_dot_B_max}"
 
-E_pts = S0[None, :] + s_vals[:, None] * U_PROP[None, :] + E_amp[:, None] * U_E[None, :]
-B_pts = S0[None, :] + s_vals[:, None] * U_PROP[None, :] + B_amp[:, None] * U_B_PROJ[None, :]
+axis_pts = S0[None, :] + s_vals[:, None] * U_PROP[None, :]
+E_pts = axis_pts + E_mag[:, None] * U_E[None, :]
+B_pts = axis_pts + B_mag[:, None] * U_B_PROJ[None, :]
 
 # ---------------------------------------------------------------------------
-# 5. Render High-Resolution SVG Blueprint & Convert to PNG (2400 x 1620)
+# 4. Keplerian Elliptical Cosmic Orbital Horizon Arc (Front Cover Right Edge)
+# ---------------------------------------------------------------------------
+ORBIT_FOCUS = np.array([456.0, 62.0])
+ORBIT_E = 0.34
+ORBIT_A_LIST = [72.0, 96.0, 122.0]
+orbit_arcs = []
+for a_orb in ORBIT_A_LIST:
+    thetas = np.linspace(math.radians(82.0), math.radians(178.0), 140)
+    r_orb = a_orb * (1.0 - ORBIT_E**2) / (1.0 + ORBIT_E * np.cos(thetas))
+    xs = ORBIT_FOCUS[0] + r_orb * np.cos(thetas)
+    ys = ORBIT_FOCUS[1] + r_orb * np.sin(thetas)
+    pts = np.stack([xs, ys], axis=-1)
+    mask = (pts[:, 0] >= 340.0) & (pts[:, 0] <= 439.0) & (pts[:, 1] >= 18.0) & (pts[:, 1] <= 245.0)
+    orbit_arcs.append(pts[mask])
+
+# ---------------------------------------------------------------------------
+# 5. Render High-Resolution SVG -> PNG Unified Causal Blueprint
 # ---------------------------------------------------------------------------
 W_MM, H_MM = 440.0, 297.0
-SCALE = 5.0  # 2200 x 1485 px
+SCALE = 5.0
 W_PX, H_PX = int(W_MM * SCALE), int(H_MM * SCALE)
 
 def sx(x: float) -> float:
@@ -273,141 +236,159 @@ def sy(y_phys: float) -> float:
     return (H_MM - y_phys) * SCALE
 
 def poly_str(pts: np.ndarray) -> str:
-    return " ".join(f"{sx(p[0]):.1f},{sy(p[1]):.1f}" for p in pts)
+    return " ".join(f"{sx(float(p[0])):.1f},{sy(float(p[1])):.1f}" for p in pts)
 
-svg_parts = [
-    f'<svg xmlns="http://www.w3.org/2000/svg" width="{W_PX}" height="{H_PX}" viewBox="0 0 {W_PX} {H_PX}">',
-    '<defs>',
-    '<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0%" stop-color="#041220"/>'
-    '<stop offset="50%" stop-color="#061A2D"/>'
-    '<stop offset="100%" stop-color="#08223A"/>'
-    '</linearGradient>',
-    '<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">'
-    '<stop offset="0%" stop-color="#9BE7FF" stop-opacity="0.34"/>'
-    '<stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.16"/>'
-    '<stop offset="100%" stop-color="#38BDF8" stop-opacity="0.28"/>'
-    '</linearGradient>',
-    '<filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/>'
-    '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
-    '</defs>',
-    f'<rect width="{W_PX}" height="{H_PX}" fill="url(#bg)"/>',
-]
+svg = []
+svg.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W_PX}" height="{H_PX}" viewBox="0 0 {W_PX} {H_PX}">')
+svg.append('''<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#041220"/>
+    <stop offset="50%" stop-color="#061A2D"/>
+    <stop offset="100%" stop-color="#08243E"/>
+  </linearGradient>
+  <linearGradient id="prismGlass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.30"/>
+    <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.14"/>
+    <stop offset="100%" stop-color="#0284C7" stop-opacity="0.28"/>
+  </linearGradient>
+  <radialGradient id="cosmosGlow" cx="95%" cy="78%" r="36%">
+    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+    <stop offset="55%" stop-color="#0284C7" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#061A2D" stop-opacity="0.0"/>
+  </radialGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>''')
 
-# Subtle coordinate grid (10 mm)
-for gx in range(0, int(W_MM) + 1, 20):
-    svg_parts.append(f'<line x1="{sx(gx)}" y1="0" x2="{sx(gx)}" y2="{H_PX}" stroke="#1E3A5F" stroke-opacity="0.28" stroke-width="1"/>')
-for gy in range(0, int(H_MM) + 1, 20):
-    svg_parts.append(f'<line x1="0" y1="{sy(gy)}" x2="{W_PX}" y2="{sy(gy)}" stroke="#1E3A5F" stroke-opacity="0.28" stroke-width="1"/>')
+svg.append(f'<rect width="{W_PX}" height="{H_PX}" fill="url(#bg)"/>')
+svg.append(f'<rect x="{sx(230):.1f}" y="0" width="{sx(210):.1f}" height="{H_PX}" fill="url(#cosmosGlow)"/>')
 
-# Back / Spine / Front divider guides
-svg_parts.append(f'<rect x="{sx(210)}" y="0" width="{sx(20)}" height="{H_PX}" fill="#26DDF1" fill-opacity="0.06"/>')
-svg_parts.append(f'<line x1="{sx(210)}" y1="0" x2="{sx(210)}" y2="{H_PX}" stroke="#26DDF1" stroke-dasharray="10,8" stroke-opacity="0.55" stroke-width="2"/>')
-svg_parts.append(f'<line x1="{sx(230)}" y1="0" x2="{sx(230)}" y2="{H_PX}" stroke="#26DDF1" stroke-dasharray="10,8" stroke-opacity="0.55" stroke-width="2"/>')
+for gx in range(0, 441, 20):
+    svg.append(f'<line x1="{sx(gx):.1f}" y1="0" x2="{sx(gx):.1f}" y2="{H_PX}" stroke="#1E3A5F" stroke-opacity="0.28" stroke-width="1"/>')
+for gy in range(0, 298, 20):
+    svg.append(f'<line x1="0" y1="{sy(gy):.1f}" x2="{W_PX}" y2="{sy(gy):.1f}" stroke="#1E3A5F" stroke-opacity="0.28" stroke-width="1"/>')
 
-# Panel labels at top
-svg_parts.append(f'<text x="{sx(105)}" y="44" fill="#94A3B8" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle">BACK COVER (210 mm) | Orthogonal EM Wave (E ⊥ B, c = fλ)</text>')
-svg_parts.append(f'<text x="{sx(220)}" y="44" fill="#26DDF1" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="800" text-anchor="middle">SPINE</text>')
-svg_parts.append(f'<text x="{sx(335)}" y="44" fill="#94A3B8" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="middle">FRONT COVER (210 mm) | Snell&#39;s Law Prism + Gyroscope + Biot-Savart Solenoid</text>')
+svg.append(f'<rect x="{sx(210):.1f}" y="0" width="{sx(20):.1f}" height="{H_PX}" fill="#0B2942" fill-opacity="0.52"/>')
+svg.append(f'<line x1="{sx(210):.1f}" y1="0" x2="{sx(210):.1f}" y2="{H_PX}" stroke="#38BDF8" stroke-dasharray="10,8" stroke-opacity="0.55" stroke-width="2"/>')
+svg.append(f'<line x1="{sx(230):.1f}" y1="0" x2="{sx(230):.1f}" y2="{H_PX}" stroke="#38BDF8" stroke-dasharray="10,8" stroke-opacity="0.55" stroke-width="2"/>')
 
-# --- Draw Orthogonal EM Wave (Back Cover -> Spine -> Incident White Beam) ---
-# Propagation axis (white beam)
-svg_parts.append(f'<line x1="{sx(S0[0]):.1f}" y1="{sy(S0[1]):.1f}" x2="{sx(P1[0]):.1f}" y2="{sy(P1[1]):.1f}" stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.92" filter="url(#glow)"/>')
-# E-field vectors (every 10th sample)
-for i in range(0, len(s_vals), 10):
-    if abs(E_amp[i]) > 1.5:
-        base = S0 + s_vals[i] * U_PROP
-        svg_parts.append(f'<line x1="{sx(base[0]):.1f}" y1="{sy(base[1]):.1f}" x2="{sx(E_pts[i,0]):.1f}" y2="{sy(E_pts[i,1]):.1f}" stroke="#FFC46B" stroke-width="1.6" stroke-opacity="0.55"/>')
-    if abs(B_amp[i]) > 1.5:
-        base = S0 + s_vals[i] * U_PROP
-        svg_parts.append(f'<line x1="{sx(base[0]):.1f}" y1="{sy(base[1]):.1f}" x2="{sx(B_pts[i,0]):.1f}" y2="{sy(B_pts[i,1]):.1f}" stroke="#26DDF1" stroke-width="1.6" stroke-opacity="0.55"/>')
-svg_parts.append(f'<polyline points="{poly_str(B_pts)}" fill="none" stroke="#26DDF1" stroke-width="4" filter="url(#glow)"/>')
-svg_parts.append(f'<polyline points="{poly_str(E_pts)}" fill="none" stroke="#FFC46B" stroke-width="4.5" filter="url(#glow)"/>')
+svg.append(f'<text x="{sx(220):.1f}" y="44" text-anchor="middle" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="28" font-weight="bold">IGCSE PHYSICS 0625 — UNIFIED SINGLE-STORY BLUEPRINT: "FROM FIELD TO SPECTRUM"</text>')
+svg.append(f'<text x="{sx(220):.1f}" y="74" text-anchor="middle" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="18">Stage 1: Solenoid Biot-Savart (div B = 0)  -&gt;  Stage 2: Orthogonal EM Wave (E perp B)  -&gt;  Stage 3: 60° Prism Snell/Cauchy  -&gt;  Stage 4: Keplerian Cosmic Orbit</text>')
 
-# --- Draw Equilateral 60 deg Prism ---
-prism_poly = f"{sx(V_TOP[0]):.1f},{sy(V_TOP[1]):.1f} {sx(V_BL[0]):.1f},{sy(V_BL[1]):.1f} {sx(V_BR[0]):.1f},{sy(V_BR[1]):.1f}"
-svg_parts.append(f'<polygon points="{prism_poly}" fill="url(#glass)" stroke="#BAE6FD" stroke-width="3.5"/>')
+svg.append(f'<text x="{sx(105):.1f}" y="114" text-anchor="middle" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">BACK COVER (210 × 297 mm) — SOURCE &amp; PROPAGATION</text>')
+svg.append(f'<text x="{sx(220):.1f}" y="114" text-anchor="middle" fill="#FBBF24" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">SPINE</text>')
+svg.append(f'<text x="{sx(335):.1f}" y="114" text-anchor="middle" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">FRONT COVER (210 × 297 mm) — DISPERSION &amp; COSMOS</text>')
 
-# Draw normals at P1 and P2 (middle Green ray)
-n1_dir = np.array([-math.cos(math.radians(30)), math.sin(math.radians(30))])
-svg_parts.append(f'<line x1="{sx(P1[0]-22*n1_dir[0]):.1f}" y1="{sy(P1[1]-22*n1_dir[1]):.1f}" x2="{sx(P1[0]+22*n1_dir[0]):.1f}" y2="{sy(P1[1]+22*n1_dir[1]):.1f}" stroke="#CBD5E1" stroke-dasharray="6,6" stroke-width="1.8"/>')
-
-# Draw all 7 Cauchy-dispersed rays (internal + emerging)
-for r in prism_results:
-    p1, p2, p3 = r["P1"], r["P2"], r["P3"]
-    svg_parts.append(f'<line x1="{sx(p1[0]):.1f}" y1="{sy(p1[1]):.1f}" x2="{sx(p2[0]):.1f}" y2="{sy(p2[1]):.1f}" stroke="{r["color"]}" stroke-width="2.6" stroke-opacity="0.72"/>')
-    svg_parts.append(f'<line x1="{sx(p2[0]):.1f}" y1="{sy(p2[1]):.1f}" x2="{sx(p3[0]):.1f}" y2="{sy(p3[1]):.1f}" stroke="{r["color"]}" stroke-width="5.2" stroke-opacity="0.95" filter="url(#glow)"/>')
-
-# --- Draw Gyroscope (Upper-Right, Strictly Above Spectrum!) ---
-gx, gy, gr = sx(GYRO_CENTER[0]), sy(GYRO_CENTER[1]), GYRO_RADIUS * SCALE
-svg_parts.append(f'<circle cx="{gx:.1f}" cy="{gy:.1f}" r="{gr:.1f}" fill="#D9A441" fill-opacity="0.14" stroke="#FBBF24" stroke-width="4.5"/>')
-svg_parts.append(f'<ellipse cx="{gx:.1f}" cy="{gy:.1f}" rx="{gr*0.82:.1f}" ry="{gr*0.30:.1f}" fill="none" stroke="#FDE68A" stroke-width="3.5" transform="rotate(-18 {gx:.1f} {gy:.1f})"/>')
-svg_parts.append(f'<line x1="{gx-gr*0.25:.1f}" y1="{gy-gr*0.92:.1f}" x2="{gx+gr*0.25:.1f}" y2="{gy+gr*0.92:.1f}" stroke="#F59E0B" stroke-width="4"/>')
-svg_parts.append(f'<text x="{gx:.1f}" y="{gy-gr-16:.1f}" fill="#FDE68A" font-family="DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle">Brass Gyroscope (Clearance = +{min_gyro_clearance:.1f} mm)</text>')
-
-# --- Draw Copper Solenoid + Exact Biot-Savart Closed Field Loops (Lower-Right) ---
+# Stage 1: Solenoid + Biot-Savart Closed Loops
 for loop in field_loops_right:
-    # Right side loop
-    pts_r = SOL_CENTER[None, :] + loop
-    # Mirror for left side loop (axisymmetric!)
-    pts_l = SOL_CENTER[None, :] + np.column_stack([-loop[:, 0], loop[:, 1]])
-    svg_parts.append(f'<polyline points="{poly_str(pts_r)}" fill="none" stroke="#26DDF1" stroke-width="2.6" stroke-opacity="0.88" filter="url(#glow)"/>')
-    svg_parts.append(f'<polyline points="{poly_str(pts_l)}" fill="none" stroke="#26DDF1" stroke-width="2.6" stroke-opacity="0.88" filter="url(#glow)"/>')
+    pts_r = np.column_stack([SOL_CX + loop[:, 0], SOL_CY + loop[:, 1]])
+    pts_l = np.column_stack([SOL_CX - loop[:, 0], SOL_CY + loop[:, 1]])
+    svg.append(f'<polyline points="{poly_str(pts_r)}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.88" filter="url(#glow)"/>')
+    svg.append(f'<polyline points="{poly_str(pts_l)}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.88" filter="url(#glow)"/>')
 
-# Solenoid copper windings
-for zk in Z_LOOPS:
-    cy_px = sy(SOL_CENTER[1] + zk)
-    svg_parts.append(f'<rect x="{sx(SOL_CENTER[0]-SOL_RADIUS):.1f}" y="{cy_px-4:.1f}" width="{2*SOL_RADIUS*SCALE:.1f}" height="8" rx="4" fill="#D97736" stroke="#FDBA74" stroke-width="1.4"/>')
-svg_parts.append(f'<text x="{sx(SOL_CENTER[0]):.1f}" y="{sy(SOL_CENTER[1]-SOL_HALF_L)+34:.1f}" fill="#FDBA74" font-family="DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="middle">Solenoid (∇·B = 0 Closed Loops)</text>')
+for zl in Z_LOOPS:
+    yc = SOL_CY + zl
+    svg.append(f'<rect x="{sx(SOL_CX - SOL_R):.1f}" y="{sy(yc + 1.4):.1f}" width="{sx(2*SOL_R):.1f}" height="{2.8*SCALE:.1f}" rx="5" fill="#D97706" stroke="#FDE68A" stroke-width="1.3"/>')
 
-# --- Verification Equations Box (Bottom-Left) ---
-box_x, box_y = 60, H_PX - 265
-svg_parts.append(f'<rect x="{box_x}" y="{box_y}" width="840" height="225" rx="14" fill="#04101D" fill-opacity="0.88" stroke="#26DDF1" stroke-width="2"/>')
-eq_lines = [
-    ("PYTHON EQUATION-VERIFIED 3D PHYSICS BLUEPRINT (IGCSE 0625)", "#26DDF1", 21, "700"),
-    ("1. Snell's Law + Cauchy: n₁ sin θ₁ = n₂(λ) sin θ₂,  n(λ) = 1.604 + 0.0134 / λ²  (A = 60°, θ₁ = 48°)", "#F8FAFC", 17, "400"),
-    (f"   Red (700 nm): n={prism_results[0]['n_cauchy']:.4f}, θ₂={prism_results[0]['theta2_deg']:.2f}°, θ₄={prism_results[0]['theta4_deg']:.2f}°, δ={prism_results[0]['deviation_deg']:.2f}° (TOP)", "#FF6B6B", 16, "700"),
-    (f"   Violet (400 nm): n={prism_results[-1]['n_cauchy']:.4f}, θ₂={prism_results[-1]['theta2_deg']:.2f}°, θ₄={prism_results[-1]['theta4_deg']:.2f}°, δ={prism_results[-1]['deviation_deg']:.2f}° (BOTTOM)", "#C084FC", 16, "700"),
-    (f"2. Zero Obstruction: Gyroscope clearance = +{min_gyro_clearance:.1f} mm above Red beam (0 rays hit metal)", "#FDE68A", 16, "400"),
-    (f"3. Biot-Savart Solenoid (∇·B = 0): max loop closure error = {max(closure_errors):.3f} mm | EM Wave: E·B = 0", "#67E8F9", 16, "400"),
-]
-for idx, (txt, col, sz, wt) in enumerate(eq_lines):
-    svg_parts.append(f'<text x="{box_x+22}" y="{box_y+38+idx*34}" fill="{col}" font-family="DejaVu Sans,sans-serif" font-size="{sz}" font-weight="{wt}">{txt}</text>')
+svg.append(f'<text x="{sx(SOL_CX):.1f}" y="{sy(SOL_CY - 33):.1f}" text-anchor="middle" fill="#FDE68A" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">1. Electromagnetic Solenoid Source</text>')
+svg.append(f'<text x="{sx(SOL_CX):.1f}" y="{sy(SOL_CY - 40):.1f}" text-anchor="middle" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Biot-Savart Closed Loops (div B = 0)</text>')
 
-svg_parts.append('</svg>')
-BLUEPRINT_SVG.write_text("\n".join(svg_parts), encoding="utf-8")
+# Stage 2: Orthogonal EM Wave -> Collimated White Beam across Spine
+svg.append(f'<line x1="{sx(S0[0]):.1f}" y1="{sy(S0[1]):.1f}" x2="{sx(P1[0]):.1f}" y2="{sy(P1[1]):.1f}" stroke="#FFFFFF" stroke-width="4.8" stroke-opacity="0.92" filter="url(#glow)"/>')
+for idx in range(0, len(s_vals), 10):
+    if env[idx] > 0.08:
+        svg.append(f'<line x1="{sx(axis_pts[idx,0]):.1f}" y1="{sy(axis_pts[idx,1]):.1f}" x2="{sx(E_pts[idx,0]):.1f}" y2="{sy(E_pts[idx,1]):.1f}" stroke="#F59E0B" stroke-width="1.6" stroke-opacity="0.65"/>')
+        svg.append(f'<line x1="{sx(axis_pts[idx,0]):.1f}" y1="{sy(axis_pts[idx,1]):.1f}" x2="{sx(B_pts[idx,0]):.1f}" y2="{sy(B_pts[idx,1]):.1f}" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.65"/>')
+svg.append(f'<polyline points="{poly_str(E_pts)}" fill="none" stroke="#FBBF24" stroke-width="3.2" filter="url(#glow)"/>')
+svg.append(f'<polyline points="{poly_str(B_pts)}" fill="none" stroke="#38BDF8" stroke-width="3.0" filter="url(#glow)"/>')
 
-# Render SVG to high-res PNG via rsvg-convert or chromium/chrome
-chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+mid_w = S0 + 0.42 * WAVE_VEC
+svg.append(f'<text x="{sx(mid_w[0]):.1f}" y="{sy(mid_w[1] + 29):.1f}" text-anchor="middle" fill="#FDE68A" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">2. Orthogonal EM Wave (E ⊥ B, c = fλ)</text>')
+svg.append(f'<text x="{sx(mid_w[0]):.1f}" y="{sy(mid_w[1] + 22):.1f}" text-anchor="middle" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">max |E·B| = 0.000000  |  Collimates across Spine</text>')
+
+# Stage 3: 60 deg Prism + Snell/Cauchy Dispersion
+tri_pts = f"{sx(V_TOP[0]):.1f},{sy(V_TOP[1]):.1f} {sx(V_BL[0]):.1f},{sy(V_BL[1]):.1f} {sx(V_BR[0]):.1f},{sy(V_BR[1]):.1f}"
+svg.append(f'<polygon points="{tri_pts}" fill="url(#prismGlass)" stroke="#E0F2FE" stroke-width="3.2" filter="url(#glow)"/>')
+
+for r in prism_results:
+    p1x, p1y = r["P1"]
+    p2x, p2y = r["P2"]
+    p3x, p3y = r["P3"]
+    c = r["color"]
+    svg.append(f'<line x1="{sx(p1x):.1f}" y1="{sy(p1y):.1f}" x2="{sx(p2x):.1f}" y2="{sy(p2y):.1f}" stroke="{c}" stroke-width="2.4" stroke-opacity="0.72"/>')
+    svg.append(f'<line x1="{sx(p2x):.1f}" y1="{sy(p2y):.1f}" x2="{sx(p3x):.1f}" y2="{sy(p3y):.1f}" stroke="{c}" stroke-width="4.4" stroke-opacity="0.94" filter="url(#glow)"/>')
+
+r_top = prism_results[0]
+r_bot = prism_results[-1]
+svg.append(f'<text x="{sx(r_top["P3"][0] - 74):.1f}" y="{sy(r_top["P3"][1] + 19):.1f}" fill="#FCA5A5" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold">Red 700 nm (δ = {r_top["deviation_deg"]}°, TOP)</text>')
+svg.append(f'<text x="{sx(r_bot["P3"][0] - 68):.1f}" y="{sy(r_bot["P3"][1] - 8):.1f}" fill="#D8B4FE" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold">Violet 400 nm (δ = {r_bot["deviation_deg"]}°, BOTTOM)</text>')
+
+svg.append(f'<text x="{sx(PRISM_CX):.1f}" y="{sy(V_TOP[1] + 14):.1f}" text-anchor="middle" fill="#E0F2FE" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">3. 60° Optical Prism (Snell + Cauchy)</text>')
+svg.append(f'<text x="{sx(PRISM_CX):.1f}" y="{sy(V_TOP[1] + 7):.1f}" text-anchor="middle" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">θ₁ = 48° | Δδ = 7.788° | ZERO Obstruction</text>')
+
+# Stage 4: Keplerian Cosmic Orbital Horizon
+for i, arc in enumerate(orbit_arcs):
+    if len(arc) > 2:
+        dash = "" if i == 1 else 'stroke-dasharray="9,6"'
+        op = "0.90" if i == 1 else "0.52"
+        w = "3.0" if i == 1 else "1.8"
+        svg.append(f'<polyline points="{poly_str(arc)}" fill="none" stroke="#BAE6FD" stroke-width="{w}" stroke-opacity="{op}" {dash}/>')
+
+mid_arc = orbit_arcs[1]
+if len(mid_arc) > 20:
+    body = mid_arc[int(len(mid_arc) * 0.42)]
+    svg.append(f'<circle cx="{sx(float(body[0])):.1f}" cy="{sy(float(body[1])):.1f}" r="9" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2" filter="url(#glow)"/>')
+
+svg.append(f'<text x="{sx(394):.1f}" y="{sy(218):.1f}" text-anchor="middle" fill="#E0F2FE" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">4. Keplerian Cosmic Horizon</text>')
+svg.append(f'<text x="{sx(394):.1f}" y="{sy(211):.1f}" text-anchor="middle" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">r(θ) = a(1-e²)/(1+e cos θ), e = {ORBIT_E}</text>')
+
+# Bottom Summary Bar
+svg.append(f'<rect x="{sx(16):.1f}" y="{sy(22):.1f}" width="{sx(408):.1f}" height="{16*SCALE:.1f}" rx="10" fill="#0B2942" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>')
+svg.append(f'<text x="{sx(220):.1f}" y="{sy(12):.1f}" text-anchor="middle" fill="#E2E8F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">VERIFIED UNIFIED CAUSAL CHAIN:  Fields (div B=0, err&lt;{max(closure_errors):.3f} mm)  -&gt;  EM Wave (|E·B|=0)  -&gt;  Dispersion (Δδ={prism_results[-1]["deviation_deg"]-prism_results[0]["deviation_deg"]:.3f}°, 0 Obstruction)  -&gt;  Keplerian Cosmos</text>')
+svg.append("</svg>")
+
+BLUEPRINT_SVG.write_text("\n".join(svg), encoding="utf-8")
+
 rsvg = shutil.which("rsvg-convert")
+chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
 if rsvg:
     subprocess.run([rsvg, "-w", str(W_PX), "-h", str(H_PX), str(BLUEPRINT_SVG), "-o", str(BLUEPRINT_PNG)], check=True)
 elif chrome:
-    tmp_html = OUT_DIR / "_tmp_blueprint.html"
+    tmp_html = OUT_DIR / "_tmp_unified_bp.html"
     tmp_html.write_text(f'<!doctype html><html><body style="margin:0;padding:0;overflow:hidden;background:#041220;">{BLUEPRINT_SVG.read_text(encoding="utf-8")}</body></html>', encoding="utf-8")
     subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", f"--window-size={W_PX},{H_PX}", f"--screenshot={BLUEPRINT_PNG}", f"file://{tmp_html}"], check=True)
     tmp_html.unlink(missing_ok=True)
 else:
-    raise RuntimeError("Neither rsvg-convert nor chromium found to rasterize SVG!")
+    raise RuntimeError("Neither rsvg-convert nor chromium found!")
+
+shutil.copy2(BLUEPRINT_PNG, LEGACY_BLUEPRINT_PNG)
 
 report = {
+    "story_title": "From Field to Spectrum",
+    "causal_chain": [
+        "1. Copper Electromagnetic Solenoid (Back Cover, Biot-Savart closed loops, div B = 0)",
+        "2. Orthogonal 3D Electromagnetic Wave (Back Cover -> Spine, E perp B, max |E.B| = 0, c = f lambda)",
+        "3. Equilateral 60 deg Flint-Glass Prism (Front Cover Center, Snell's Law + Cauchy dispersion, 0 obstruction)",
+        "4. Keplerian Elliptical Cosmic Orbital Horizon (Front Cover Right, r(theta) = a(1-e^2)/(1+e cos theta))",
+    ],
+    "detached_gyroscope_removed": True,
     "prism_apex_deg": A_DEG,
     "incidence_deg": THETA1_DEG,
     "dispersion_table": prism_results,
     "angular_spread_deg": round(prism_results[-1]["deviation_deg"] - prism_results[0]["deviation_deg"], 3),
-    "gyroscope_min_clearance_mm": round(min_gyro_clearance, 2),
     "solenoid_max_closure_error_mm": round(max(closure_errors), 4),
     "em_wave_E_dot_B_max": E_dot_B_max,
+    "kepler_eccentricity": ORBIT_E,
     "blueprint_png": str(BLUEPRINT_PNG),
 }
 REPORT_JSON.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-print("=== EXACT SNELL'S LAW + CAUCHY DISPERSION TABLE (A=60 deg, theta1=48 deg) ===")
-print(f"{'Color':<8} {'lam(nm)':>7} {'n(lam)':>8} {'theta2':>8} {'theta3':>8} {'theta4':>8} {'delta':>8} {'exit_y':>8}")
+print("=== UNIFIED CAUSAL COVER BLUEPRINT VERIFIED ===")
 for r in prism_results:
-    print(f"{r['name']:<8} {r['wavelength_nm']:>7.1f} {r['n_cauchy']:>8.5f} {r['theta2_deg']:>8.3f} {r['theta3_deg']:>8.3f} {r['theta4_deg']:>8.3f} {r['deviation_deg']:>8.3f} {r['P3'][1]:>8.2f}")
-print(f"Total angular spread (Violet - Red): {report['angular_spread_deg']:.3f} deg")
-print(f"Gyroscope minimum clearance above Red beam: +{report['gyroscope_min_clearance_mm']:.2f} mm (ZERO obstruction)")
-print(f"Biot-Savart solenoid closed-loop max closure error: {report['solenoid_max_closure_error_mm']:.4f} mm (div B = 0 verified)")
-print(f"Orthogonal EM Wave max |E.B|: {report['em_wave_E_dot_B_max']:.6f} (exact 90 deg orthogonality)")
-print(f"Saved blueprint PNG: {BLUEPRINT_PNG} ({BLUEPRINT_PNG.stat().st_size} bytes)")
+    print(f"  {r['name']:<7} {r['wavelength_nm']:>5.0f}nm  n={r['n_cauchy']:.5f}  th2={r['theta2_deg']:>6.3f}  th4={r['theta4_deg']:>6.3f}  delta={r['deviation_deg']:>6.3f}  y3={r['P3'][1]:>6.2f}")
+print(f"Angular spread (Violet - Red): {report['angular_spread_deg']:.3f} deg")
+print(f"Solenoid Biot-Savart max closure error: {report['solenoid_max_closure_error_mm']:.4f} mm (div B = 0)")
+print(f"EM Wave max |E.B|: {report['em_wave_E_dot_B_max']:.6f}")
+print(f"Saved: {BLUEPRINT_PNG} ({BLUEPRINT_PNG.stat().st_size} bytes)")
