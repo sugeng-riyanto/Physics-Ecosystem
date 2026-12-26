@@ -831,7 +831,7 @@
 
     el.stageWrap.addEventListener("touchend", (e) => {
       if (isPinching) {
-        const m = el.bookStage.style.transform.match(/scale(([^)]+))/);
+        const m = el.bookStage.style.transform.match(/scale\(([^)]+)\)/);
         el.bookStage.style.transform = "";
         isPinching = false;
         if (m) setZoom(state.zoom * parseFloat(m[1]));
@@ -966,7 +966,7 @@
       });
 
       // Read initial page from URL hash (#p=17)
-      const hashMatch = window.location.hash.match(/p=(d+)/);
+      const hashMatch = window.location.hash.match(/p=(\d+)/);
       if (hashMatch) {
         state.currentPage = Math.max(1, Math.min(state.totalPages, parseInt(hashMatch[1], 10)));
       }
