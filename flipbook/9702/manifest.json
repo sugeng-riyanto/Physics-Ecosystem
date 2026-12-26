@@ -7,7 +7,7 @@
   "publisher": "PT Bahasa Cerdas Indonesia",
   "publisherUrl": "https://publikasi.bahasacerdas.com/",
   "driveFolderUrl": "https://drive.google.com/drive/folders/1z7ZsgE7jYZYw8UuPkJOD-Mm89Q0Znpuo",
-  "totalPages": 368,
+  "totalPages": 370,
   "sectionCount": 29,
   "videos": [
     {
@@ -52,15 +52,15 @@
     },
     {
       "label": "Appendix B (Paper 5)",
-      "page": 349
+      "page": 350
     },
     {
       "label": "A–Z Glossary",
-      "page": 364
+      "page": 366
     },
     {
       "label": "Back Cover",
-      "page": 368
+      "page": 370
     }
   ],
   "sections": [
@@ -328,7 +328,7 @@
       "id": "sec-25",
       "unit": "A Level",
       "label": "Ch 25",
-      "title": "Astronomy and Cosmology (25.1–25.3)",
+      "title": "Astronomy and Cosmology (25.1–25.2)",
       "pdf": "pdfs/9702-Ch25-25.1-25.2-Astronomy-and-Cosmology-Student-v4.0.pdf",
       "pageCount": 13,
       "startPage": 321,
@@ -340,9 +340,9 @@
       "label": "Appendix A",
       "title": "AS Level Practical Skills (Paper 3)",
       "pdf": "pdfs/9702-Appendix-A-AS-Paper3-Practical-Skills-Student-v4.0.pdf",
-      "pageCount": 15,
+      "pageCount": 16,
       "startPage": 334,
-      "endPage": 348
+      "endPage": 349
     },
     {
       "id": "sec-27",
@@ -350,9 +350,9 @@
       "label": "Appendix B",
       "title": "A Level Planning, Analysis & Evaluation (Paper 5)",
       "pdf": "pdfs/9702-Appendix-B-AL-Paper5-Planning-Analysis-Student-v4.0.pdf",
-      "pageCount": 15,
-      "startPage": 349,
-      "endPage": 363
+      "pageCount": 16,
+      "startPage": 350,
+      "endPage": 365
     },
     {
       "id": "end-matter",
@@ -361,8 +361,9 @@
       "title": "A–Z Glossary, SI Base Units, Command Words & Back Cover",
       "pdf": "pdfs/9702-99-End-Matter-Student.pdf",
       "pageCount": 5,
-      "startPage": 364,
-      "endPage": 368
+      "startPage": 366,
+      "endPage": 370
     }
-  ]
+  ],
+  "buildId": "20261227-0629"
 }
