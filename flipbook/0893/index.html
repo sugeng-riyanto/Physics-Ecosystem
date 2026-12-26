@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Cambridge Lower Secondary Checkpoint Science (0893) Complete Student Book - Interactive Flipbook</title>
-  <meta name="description" content="Complete 218-page Mobile-First Interactive HTML5 Flipbook for Cambridge Lower Secondary Checkpoint Science (0893) Student Book (First Edition 2027) by Sugeng Riyanto, M.Sc., PT Bahasa Cerdas Indonesia." />
+  <meta name="description" content="Complete 221-page Mobile-First Interactive HTML5 Flipbook for Cambridge Lower Secondary Checkpoint Science (0893) Student Book (First Edition 2027) by Sugeng Riyanto, M.Sc., PT Bahasa Cerdas Indonesia." />
   <meta name="theme-color" content="#061A2D" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -371,7 +371,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           <span class="btn-label">Videos</span>
         </button>
-        <a class="icon-btn" href="./pdfs/0893-Checkpoint-Science-Complete-Student-Book-Master-v1.0.pdf" target="_blank" rel="noopener" title="Open the complete Student Book Master PDF">
+        <a class="icon-btn" href="./pdfs/0893-Checkpoint-Science-Complete-Student-Book-Master-v1.0.pdf?v=20261227-0638" target="_blank" rel="noopener" title="Open the complete Student Book Master PDF">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="btn-label">PDF</span>
         </a>
@@ -585,7 +585,7 @@
     async function getPdfDoc(section) {
       if (state.pdfCache.has(section.id)) return state.pdfCache.get(section.id);
       const promise = pdfjsLib.getDocument({
-        url: section.pdf,
+        url: section.pdf + '?v=' + (state.manifest.buildId || Date.now()),
         cMapUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
         cMapPacked: true
       }).promise;
@@ -932,7 +932,7 @@
 
     /* === Bootstrap === */
     async function init() {
-      const res = await fetch("./manifest.json");
+      const res = await fetch('./manifest.json?v=' + Date.now(), { cache: 'no-store' });
       state.manifest = await res.json();
       state.totalPages = state.manifest.totalPages;
       el.totalPagesLabel.textContent = String(state.totalPages);

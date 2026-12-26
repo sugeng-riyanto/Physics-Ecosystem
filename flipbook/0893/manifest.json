@@ -1,4 +1,5 @@
 {
+  "buildId": "20261227-0638",
   "bookTitle": "Cambridge Lower Secondary Checkpoint Science (0893) Complete Student Book",
   "shortTitle": "Checkpoint Science 0893 (Student)",
   "edition": "First Edition 2027",
@@ -7,7 +8,7 @@
   "publisher": "PT Bahasa Cerdas Indonesia",
   "publisherUrl": "https://publikasi.bahasacerdas.com/",
   "driveFolderUrl": "https://drive.google.com/drive/folders/1z7ZsgE7jYZYw8UuPkJOD-Mm89Q0Znpuo",
-  "totalPages": 218,
+  "totalPages": 221,
   "sectionCount": 19,
   "videos": [
     {
@@ -52,19 +53,19 @@
     },
     {
       "label": "Earth & Space (Ch 13)",
-      "page": 142
+      "page": 144
     },
     {
       "label": "Appendix A (TWS)",
-      "page": 191
+      "page": 194
     },
     {
       "label": "Equations & Glossary",
-      "page": 215
+      "page": 218
     },
     {
       "label": "Back Cover",
-      "page": 218
+      "page": 221
     }
   ],
   "sections": [
@@ -192,9 +193,9 @@
       "label": "Ch 11",
       "title": "Sound and Light",
       "pdf": "pdfs/0893-Ch11-Sound-and-Light-Student-v1.0.pdf",
-      "pageCount": 11,
+      "pageCount": 12,
       "startPage": 118,
-      "endPage": 128
+      "endPage": 129
     },
     {
       "id": "sec-12",
@@ -202,9 +203,9 @@
       "label": "Ch 12",
       "title": "Electricity and Magnetism",
       "pdf": "pdfs/0893-Ch12-Electricity-and-Magnetism-Student-v1.0.pdf",
-      "pageCount": 13,
-      "startPage": 129,
-      "endPage": 141
+      "pageCount": 14,
+      "startPage": 130,
+      "endPage": 143
     },
     {
       "id": "sec-13",
@@ -212,9 +213,9 @@
       "label": "Ch 13",
       "title": "The Changing Earth: Structure, Plates and Resources",
       "pdf": "pdfs/0893-Ch13-The-Changing-Earth-Structure-Plates-and-Resources-Student-v1.0.pdf",
-      "pageCount": 13,
-      "startPage": 142,
-      "endPage": 154
+      "pageCount": 14,
+      "startPage": 144,
+      "endPage": 157
     },
     {
       "id": "sec-14",
@@ -223,8 +224,8 @@
       "title": "Atmosphere, Water Cycle, Climate and Carbon Cycle",
       "pdf": "pdfs/0893-Ch14-Atmosphere-Water-Cycle-Climate-and-Carbon-Cycle-Student-v1.0.pdf",
       "pageCount": 13,
-      "startPage": 155,
-      "endPage": 167
+      "startPage": 158,
+      "endPage": 170
     },
     {
       "id": "sec-15",
@@ -233,8 +234,8 @@
       "title": "Earth in Space: Solar System, Moon and Universe",
       "pdf": "pdfs/0893-Ch15-Earth-in-Space-Solar-System-Moon-and-Universe-Student-v1.0.pdf",
       "pageCount": 13,
-      "startPage": 168,
-      "endPage": 180
+      "startPage": 171,
+      "endPage": 183
     },
     {
       "id": "sec-16",
@@ -243,8 +244,8 @@
       "title": "Science in Context and Working Like a Scientist",
       "pdf": "pdfs/0893-Ch16-Science-in-Context-and-Working-Like-a-Scientist-Student-v1.0.pdf",
       "pageCount": 10,
-      "startPage": 181,
-      "endPage": 190
+      "startPage": 184,
+      "endPage": 193
     },
     {
       "id": "sec-17",
@@ -253,8 +254,8 @@
       "title": "Thinking and Working Scientifically Mastery",
       "pdf": "pdfs/0893-Appendix-A-Thinking-and-Working-Scientifically-Mastery-Student-v1.0.pdf",
       "pageCount": 24,
-      "startPage": 191,
-      "endPage": 214
+      "startPage": 194,
+      "endPage": 217
     },
     {
       "id": "end-matter",
@@ -263,8 +264,8 @@
       "title": "Key Equations, A-Z Glossary, Command Words & Back Cover",
       "pdf": "pdfs/0893-99-End-Matter-Student.pdf",
       "pageCount": 4,
-      "startPage": 215,
-      "endPage": 218
+      "startPage": 218,
+      "endPage": 221
     }
   ]
 }
