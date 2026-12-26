@@ -932,7 +932,7 @@
 
     /* === Bootstrap === */
     async function init() {
-      const res = await fetch('./manifest.json?v=' + Date.now(), { cache: 'no-store' });
+      const res = await fetch('./manifest.json?v=' + Date.now(), { cache: 'no-store' }), { cache: 'no-store' });
       state.manifest = await res.json();
       state.totalPages = state.manifest.totalPages;
       el.totalPagesLabel.textContent = String(state.totalPages);
