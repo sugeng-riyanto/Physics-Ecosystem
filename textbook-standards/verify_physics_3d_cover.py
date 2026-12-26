@@ -287,6 +287,22 @@ for loop in field_loops_right:
     pts_l = np.column_stack([SOL_CX - loop[:, 0], SOL_CY + loop[:, 1]])
     svg.append(f'<polyline points="{poly_str(pts_r)}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.88" filter="url(#glow)"/>')
     svg.append(f'<polyline points="{poly_str(pts_l)}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.88" filter="url(#glow)"/>')
+    # Crisp N -> S directional arrowheads directly on right & left outer flanks of every Biot-Savart loop
+    idx_out = int(np.argmax(loop[:, 0]))
+    for pts_side in (pts_r, pts_l):
+        i1 = max(0, idx_out - 3)
+        i2 = min(len(pts_side) - 1, idx_out + 3)
+        x1s, y1s = sx(float(pts_side[i1, 0])), sy(float(pts_side[i1, 1]))
+        x2s, y2s = sx(float(pts_side[i2, 0])), sy(float(pts_side[i2, 1]))
+        xm, ym = 0.5 * (x1s + x2s), 0.5 * (y1s + y2s)
+        ang = math.atan2(y2s - y1s, x2s - x1s)
+        sz = 10.5
+        t1 = (xm + sz * math.cos(ang), ym + sz * math.sin(ang))
+        b1 = (xm - sz * 0.65 * math.cos(ang) + sz * 0.52 * math.sin(ang), ym - sz * 0.65 * math.sin(ang) - sz * 0.52 * math.cos(ang))
+        b2 = (xm - sz * 0.65 * math.cos(ang) - sz * 0.52 * math.sin(ang), ym - sz * 0.65 * math.sin(ang) + sz * 0.52 * math.cos(ang))
+        svg.append(f'<polygon points="{t1[0]:.1f},{t1[1]:.1f} {b1[0]:.1f},{b1[1]:.1f} {b2[0]:.1f},{b2[1]:.1f}" fill="#38BDF8"/>')
+svg.append(f'<text x="{sx(SOL_CX):.1f}" y="{sy(SOL_CY + SOL_LEN/2 + 4.5):.1f}" text-anchor="middle" fill="#FCA5A5" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold">N</text>')
+svg.append(f'<text x="{sx(SOL_CX):.1f}" y="{sy(SOL_CY - SOL_LEN/2 - 6.0):.1f}" text-anchor="middle" fill="#93C5FD" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold">S</text>')
 
 for zl in Z_LOOPS:
     yc = SOL_CY + zl
