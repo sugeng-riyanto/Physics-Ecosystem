@@ -1,17 +1,17 @@
-# R5 trilogy — Chapter 1 current editorial review status
+# Trilogy — Chapter 1 current editorial review status
 
-Snapshot: 27 December 2026. This is a documentation-only status update for review; it does not authorize release, merging or deployment.
+Snapshot: 27 December 2026. Documentation-only review branch; not permission to release, merge or deploy.
 
 | Curriculum | Current student review revision | Local independent review | Next work |
 |---|---|---|---|
-| Lower Secondary Checkpoint Science 0893 | R5-R3, 13 pages | PASS on current exact review copy | Chapter 2 in progress |
-| IGCSE Physics 0625 | R5-R2, 18 pages | PASS on current exact review copy; assessment marks preserved | Chapter 2 in progress |
-| AS Physics 9702 | R5-R2, 12 pages; separate one-page unscored scale practice | PASS on current exact review copy; assessment marks preserved | Chapter 2 in progress |
+| Lower Secondary Checkpoint Science 0893 | R6.1, 16 pages | Actual final candidate PASS; earlier opening design restored | Chapter 2 visual review pending |
+| IGCSE Physics 0625 | R6.1, 26 pages | Actual final candidate PASS; previous visual identity restored, instructional content preserved | Consolidated assessment and then next chapter |
+| AS Physics 9702 | R6.1, 21 pages | Actual final candidate PASS; previous visual identity restored, instructional content preserved | Consolidated assessment and then next chapter |
 
-Earlier revisions are historical/superseded; original and master copies are unchanged. Review materials and their hashes are maintained in the restricted editorial index, not in this repository. Teacher material and assessment answers remain separate and restricted.
+R5 and R6 are historical review copies; original and master copies remain unchanged. Exact current materials and hashes are maintained in the restricted editorial index. Teacher materials and model answers are separate and restricted.
 
-Independent local review covers the correction gates and relevant scientific/editorial checks of these chapter copies, including diagram/graph scale and notation, uncertainty/evaluation where relevant, and colour/grayscale/phone-width proxies. It is not a substitute for physical instrument and device checks.
+Scientific accountability review includes syllabus scope, pedagogical progression, scientific notation, instrument and graph evidence, uncertainty/evaluation, assessment validity, colour/grayscale and phone-width proxies. Restored design does not replace scientific review. The independent editorial comparison uses a frozen six-criterion rubric; scores are sample-specific, not external certification, publisher-wide ranking or demonstrated student outcomes.
 
-**HOLD:** full title and master integration, source/asset rights, broader scientific and cross-asset QA, physical apparatus/print/phone testing, semantic accessibility, classroom validation, and publication/QR release gates. QR only through the independently verified public-video/playback and scan-tested workflow. No endorsement or quality-superiority claim.
+**HOLD:** full-title/master integration, source and asset rights, broader cross-asset scientific QA, actual apparatus/print/phone testing, semantic accessibility, classroom validation, and publication/QR gates. QR only through exact verified Public-video/playback and scan-tested handoff. No endorsement or universal quality-superiority claim.
 
-The existing Scientific Accountability SOP governs this review. Preserve records, independently verify corrections and fail closed; do not merge or publish this snapshot automatically.
+The existing Scientific Accountability SOP governs review. Preserve records, independently verify corrections and fail closed; do not merge or publish this snapshot automatically.
