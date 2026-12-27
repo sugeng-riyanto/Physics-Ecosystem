@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkpoint Science 0893 • R4 Master PDF</title><style>
+ body{margin:0;padding:24px;background:#091f2d;color:#e9f5fb;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto}h1{line-height:1.2}a,button{display:inline-block;background:#84e5d4;color:#09242c;border:0;padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none;margin:4px 10px 4px 0}a[hidden]{display:none}progress{display:block;width:100%;height:14px;margin:20px 0}iframe{width:100%;height:75vh;border:none;background:white;margin-top:16px}.muted{color:#b9cdd7}
+ </style></head><body><main><a href="../">Back to flipbook</a><h1>Checkpoint Science 0893 — R4 Master PDF</h1><p>Scientifically Accurate Edition · 221 pages</p><progress id="progress" max="100" value="0"></progress><p id="status" role="status">Preparing the complete PDF…</p><a id="download" hidden>Download master PDF</a><a id="open" target="_blank" rel="noopener" hidden>Open PDF</a><button id="retry" hidden>Retry</button><a href="./cover-wrap.pdf" target="_blank" rel="noopener">View seamless wrap cover</a><p class="muted">The original master is archived in the repository. R4 is reconstructed byte-for-byte from its archived PDF and the incremental cover update and verified against its SHA-256 checksum.</p><iframe id="preview" title="Student book PDF preview" hidden></iframe></main>
+ <script>
+ const parts=["../pdfs/0893-Checkpoint-Science-Complete-Student-Book-Master-v1.0.pdf", "cover-update.bin"], expectedSize=40991817, expectedHash="7bce6ba36c3b7b8203884cc8944fad26ad3db183e1838f7d0b5f770c13db2daf", name="0893-Checkpoint-Science-Complete-Student-Book-Master-v5.0-R4-Scientifically-Accurate.pdf";
+ const status=document.getElementById("status"), progress=document.getElementById("progress"), retry=document.getElementById("retry");
+ let current;
+ async function load(){
+ try{
+ retry.hidden=true; progress.value=0; status.textContent="Downloading R4 master…"; let done=0;
+ const bins=await Promise.all(parts.map(async p=>{const response=await fetch(p+"?v=20261227-R4-final");if(!response.ok)throw Error("Unable to fetch "+p);const buf=await response.arrayBuffer();done+=buf.byteLength;progress.value=done/expectedSize*100;return new Uint8Array(buf)}));
+ const bytes=new Uint8Array(expectedSize);let offset=0;for(const bin of bins){bytes.set(bin,offset);offset+=bin.length}if(offset!==expectedSize)throw Error("Incorrect file length");
+ const checksum=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))).map(n=>n.toString(16).padStart(2,"0")).join("");
+ if(checksum!==expectedHash)throw Error("Checksum mismatch");
+ if(current)URL.revokeObjectURL(current);current=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+ const a=document.getElementById("download");a.href=current;a.download=name;a.hidden=false;const b=document.getElementById("open");b.href=current;b.hidden=false;
+ const frame=document.getElementById("preview");frame.src=current;frame.hidden=false;status.textContent="Verified complete PDF • "+(expectedSize/1048576).toFixed(1)+" MiB";
+ }catch(e){status.textContent="Could not prepare the master: "+e.message;retry.hidden=false}}
+ retry.addEventListener("click",load);load();
+ </script></body></html>

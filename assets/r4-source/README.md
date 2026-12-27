@@ -1,0 +1,2 @@
+# R4 tooling
+The scripts were run using Python/NumPy/Pillow/PyMuPDF and Blender 4.3.2. Manim was not installed in the execution environment. The assembly script expects the corresponding authorized original proofs and existing PDF masters, the four corrected artworks, and the original front/end sections at the relative paths described in the code. The model renderer and panorama preparation script document the exact geometry and design process.
