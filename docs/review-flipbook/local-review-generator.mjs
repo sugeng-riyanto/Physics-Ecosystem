@@ -18,6 +18,10 @@ Open the HTML, choose the authorized PDF. The browser does not upload the file.
 Legacy video button opens the existing public reader in a separate tab only;
 no inline remote iframe or third-party script while a private PDF is selected.
 Verified transformation and script syntax on all 3 original student readers;
+Actual preliminary synthetic 3-page desktop/mobile and exact 441-page IGC
+reader tests passed hash, navigation and zoom, but showed a worker-relative
+404 for qcms_bg.wasm. Absolute same-origin asset directories now prevent that
+resolution error; repeat actual network and render tests before release.
 mocked PDF-outline boundary, invalid destination, missing outline and HTML
 escaping checks pass. Browser/file rendering, device, print and release HOLD.
 Before review delivery test a synthetic PDF, wrong-hash rejection, correct exact
@@ -33,7 +37,7 @@ if (!['0893','0625','9702'].includes(code) || !Number.isInteger(pages) || pages<
 const once=(a,b)=>{if(typeof a==="string"){if(s.split(a).length!==2)throw Error("missing/multiple "+a);s=s.replace(a,b)}else{const q=s.match(a);if(!q)throw Error("missing "+a);s=s.replace(a,b)}};
 once('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>','');
 once('<script>', '<script type="module">\n    import * as pdfjsLib from "./vendor/build/pdf.mjs";');
-once('pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";','pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/build/pdf.worker.mjs";\n    if (pdfjsLib.version !== "6.5.438") throw Error("Unexpected PDF.js vendor version.");');
+once('pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";','pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./vendor/build/pdf.worker.mjs", location.href).href;\n    if (pdfjsLib.version !== "6.5.438") throw Error("Unexpected PDF.js vendor version.");');
 once(/<meta name="description" content="[^"]*" \/>/,`<meta name="description" content="Private R6.2 REVIEW-HOLD viewer for ${code}; ${pages} pages, not publication." />\n  <meta name="referrer" content="no-referrer" />`);
 once(/<title>(.*?)<\/title>/,`<title>$1 — Private R6.2 REVIEW-HOLD</title>`);
 once(/<div class="book-sub">.*?<\/div>/,`<div class="book-sub">R6.2 PRIVATE REVIEW-HOLD &bull; ${pages} pages</div>`);
@@ -85,7 +89,8 @@ once(/    init\(\)\.catch\(\(err\) => \{[\s\S]*?\n    \}\);/,`    let reviewDoc 
         const data=new Uint8Array(await file.arrayBuffer());
         const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",data))].map(b=>b.toString(16).padStart(2,"0")).join("");
         if(hash!==reviewExpected.sha) throw new Error("Wrong PDF version; please select the exact approved review source.");
-        reviewDoc=await pdfjsLib.getDocument({data,cMapUrl:"./vendor/cmaps/",cMapPacked:true,standardFontDataUrl:"./vendor/standard_fonts/",wasmUrl:"./vendor/wasm/",iccUrl:"./vendor/iccs/"}).promise;
+        const assetUrl = path => new URL("./vendor/"+path+"/", location.href).href;
+        reviewDoc=await pdfjsLib.getDocument({data,cMapUrl:assetUrl("cmaps"),cMapPacked:true,standardFontDataUrl:assetUrl("standard_fonts"),wasmUrl:assetUrl("wasm"),iccUrl:assetUrl("iccs")}).promise;
         if(reviewDoc.numPages!==reviewExpected.pages) throw new Error("PDF page count mismatch.");
         if (document.activeElement===reviewInput) reviewInput.blur();
         gate.style.display="none";
