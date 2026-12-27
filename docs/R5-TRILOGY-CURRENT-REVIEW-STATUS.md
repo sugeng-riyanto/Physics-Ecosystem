@@ -15,3 +15,7 @@ Scientific accountability review includes syllabus scope, pedagogical progressio
 **HOLD:** full-title/master integration, source and asset rights, broader cross-asset scientific QA, actual apparatus/print/phone testing, semantic accessibility, classroom validation, and publication/QR gates. QR only through exact verified Public-video/playback and scan-tested handoff. No endorsement or universal quality-superiority claim.
 
 The existing Scientific Accountability SOP governs review. Preserve records, independently verify corrections and fail closed; do not merge or publish this snapshot automatically.
+
+## R6.2 editorial successor (in progress, not approved)
+
+The current review copies remain frozen. The next version adds genuine rights-cleared instrument photography with readable real scale/display and original accurate labels, informative editorial image handling, vertically listed exam-style multiple-choice options rather than option tables, and precise provenance of actual exam-paper assets when reuse is permitted. Authentic photos support, not replace, clearly identified conceptual diagrams and model animation; no fabricated scale or measurement. Preserve the previously preferred teacher and student layout, arrangement of images and graphs, and all existing scientific/editorial SOP and assessment marks while improving content. Missing authentic instrument or rights evidence is an explicit new QC hold. No new master or public release.
