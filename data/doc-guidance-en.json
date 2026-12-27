@@ -1,0 +1,221 @@
+{
+  "syllabus_map": {
+    "production_references": {
+      "cam-0625-26-28": "**Production references:** Use the official Cambridge syllabus to determine scope, Core and Supplement content, and assessment alignment. For lessons, worksheets, and answer keys, verify the physics and worked examples against authorized editions from Marshall Cavendish Education (MCE), Oxford University Press (OUP), Cambridge University Press (CUP), and Hodder Education as relevant. Record the title, edition, and relevant pages. Use Save My Exams for presentation inspiration only, not as evidence for scientific claims, questions, answer keys, marking criteria, or diagrams. Keep reference PDFs private and create original student-facing materials."
+    },
+    "practical_sections": {
+      "id-cp-ipa-pr-01": {
+        "practical_task": "Compare ways to measure the volume of a regular object and a small irregular object.",
+        "practical_evidence": "Record measurements with units and explain a limitation of one method."
+      },
+      "id-cp-ipa-pr-02": {
+        "practical_task": "Test a toy car on a track while changing its incline under controlled conditions.",
+        "practical_evidence": "Report repeated measurements and explain how the variables are related."
+      },
+      "id-cp-ipa-pr-03": {
+        "practical_task": "Compare how warm water cools in two safe containers, or interpret practice data.",
+        "practical_evidence": "Plot the results and explain what makes the comparison fair."
+      },
+      "id-cp-ipa-pr-04": {
+        "practical_task": "Observe a low-voltage battery circuit or an image in a plane mirror.",
+        "practical_evidence": "Draw a labelled diagram, report observations, and distinguish evidence from inference."
+      },
+      "id-cp-fisika-pr-01": {
+        "practical_task": "Collect motion data or balance a ruler using small weights.",
+        "practical_evidence": "Compare the model's prediction against a graph or measurements."
+      },
+      "id-cp-fisika-pr-02": {
+        "practical_task": "Make a simple floating model, test it with different loads, and improve the design.",
+        "practical_evidence": "Record the design criteria, test data, and reasons for the improvement."
+      },
+      "id-cp-fisika-pr-03": {
+        "practical_task": "Compare cooling data, or compare an energy-balance model with supplied data.",
+        "practical_evidence": "Explain what the evidence supports and where the climate analogy breaks down."
+      },
+      "id-cp-fisika-pr-04": {
+        "practical_task": "Test wave patterns using a rope or a simulation and vary one factor.",
+        "practical_evidence": "Relate the pattern to frequency and wavelength."
+      },
+      "id-cp-fisika-pr-05": {
+        "practical_task": "Test a low-voltage circuit, interpret induction data, or use a truth table for a simple system.",
+        "practical_evidence": "Describe inputs, outputs, how well the model fits, and the limits of the test."
+      },
+      "id-k13-fisika-2018-pr-01": {
+        "practical_task": "Collect position–time data or travel times over a short track.",
+        "practical_evidence": "Present the data in a table or graph and select a suitable model."
+      },
+      "id-k13-fisika-2018-pr-02": {
+        "practical_task": "Use a floating-object model, heat-transfer data, or waves on a rope.",
+        "practical_evidence": "Explain the variables, report the results, and connect the application to the selected KD."
+      },
+      "id-k13-fisika-2018-pr-03": {
+        "practical_task": "Test a battery and resistor, or interpret original or simulated induction or quantum data.",
+        "practical_evidence": "Document the procedure and data and draw a conclusion supported by them."
+      },
+      "id-tka-fisika-pr-01": {
+        "practical_task": "Use original scale drawings of callipers, a micrometer, or a balance.",
+        "practical_evidence": "Select a reading that fits the instrument, scale, and significant-figures rules."
+      },
+      "id-tka-fisika-pr-02": {
+        "practical_task": "Use a motion graph, heat-transfer data, or fluid observations in an original prompt.",
+        "practical_evidence": "Connect the gradient or pattern to the relevant physical quantity."
+      },
+      "id-tka-fisika-pr-03": {
+        "practical_task": "Evaluate a claim using a DC circuit diagram, graph, or written account of an investigation.",
+        "practical_evidence": "Identify a control or a limitation. Do not assume there is a live practical exam."
+      },
+      "osn-smp-ipa-2026-pr-01": {
+        "practical_task": "Select instruments, compare several safe objects that float or sink, and record the data.",
+        "practical_evidence": "Defend the conclusion using density and measured evidence."
+      },
+      "osn-smp-ipa-2026-pr-02": {
+        "practical_task": "Test heat transfer or a low-voltage battery circuit with one controlled change.",
+        "practical_evidence": "Present a graph or table and propose a testable improvement."
+      },
+      "osn-smp-ipa-2026-pr-03": {
+        "practical_task": "Design a safe test connecting a physics observation to another science context.",
+        "practical_evidence": "Record controls, procedure, data, and reasoning. This is final-round practice, not the official OSN-K format."
+      },
+      "osn-sma-fisika-2026-pr-01": {
+        "practical_task": "Use a safe mechanical system to estimate a constant from a relationship that can be linearised.",
+        "practical_evidence": "Check the model against the graph and report the parameter with an uncertainty."
+      },
+      "osn-sma-fisika-2026-pr-02": {
+        "practical_task": "Use a low-voltage circuit, non-laser optics, or supplied data to test a relationship.",
+        "practical_evidence": "Identify a controlled variable, analyse errors, and compare two plausible models."
+      },
+      "osn-sma-fisika-2026-pr-03": {
+        "practical_task": "Use supplied measurements or a labelled simulation, without radiation or high voltage.",
+        "practical_evidence": "Estimate the parameter and state the limits of the conclusion. Modern physics is listed for the practical route here, not the OSN-K theory list."
+      }
+    }
+  },
+  "learning_depth": {
+    "id-cp-ipa": {
+      "command_note": "Use the Indonesian verbs below to plan IPA learning outcomes and process-skills practice; they are not an exam glossary.",
+      "practical_context": "IPA Fase D is integrated science. Choose safe, simple practical work. Decide whether the lesson focuses on physics or how it connects to another area of science.",
+      "levels": {
+        "basic": {
+          "priority": "Recognise features of the phenomenon, what the equipment does, and which quantity to observe.",
+          "practical": "Observe temperature or motion in a safe setting and use a simple table.",
+          "evidence": "State what changed and distinguish observation from inference."
+        },
+        "intermediate": {
+          "priority": "Connect the change to a relevant science model.",
+          "practical": "Run a simple fair test and compare two outcomes using a table or graph.",
+          "evidence": "Use data to explain a difference rather than simply describing the result."
+        },
+        "advanced": {
+          "priority": "Evaluate different explanations and choose a conclusion that fits the data.",
+          "practical": "Propose a safe follow-up and identify one controlled variable.",
+          "evidence": "State a conclusion, one limitation, and how you would check it."
+        }
+      }
+    },
+    "id-cp-fisika": {
+      "command_note": "The 2025 BSKAP guide turns CP Fase F into classroom guidance for Kelas XI–XII. Read the physics understanding and process-skills sections together. These verbs support planning and practice; they are not an exam glossary or a required ATP.",
+      "practical_context": "Plan activities that move from understanding to application and reflection. Start with a question in context, take measurements or use data, then assess how strongly the evidence supports the conclusion. Fase E remains in IPA. Keep TKA and OSN separate.",
+      "levels": {
+        "basic": {
+          "priority": "Quantities, units, basic relationships, and everyday examples.",
+          "practical": "Observe simple motion and record position and time with units.",
+          "evidence": "Explain what was measured and identify one pattern."
+        },
+        "intermediate": {
+          "priority": "Choose a model, use an equation, and interpret a graph or new data.",
+          "practical": "Vary one factor in a pendulum, simulation, or low-voltage circuit.",
+          "evidence": "Explain the physical mechanism behind the calculation or graph."
+        },
+        "advanced": {
+          "priority": "Compare models, check assumptions, and consider real applications.",
+          "practical": "Design an investigation with variables, repeated trials, and a way to check uncertainty.",
+          "evidence": "Defend a decision with evidence and suggest a testable improvement."
+        }
+      }
+    },
+    "id-k13-fisika-2018": {
+      "command_note": "These verbs are used in basic competencies or learning tasks. They are not presented as official examination command words.",
+      "practical_context": "Use K13 as a historical reference. Match the task to Kelas X, XI, or XII and check the chosen knowledge and skills KD.",
+      "levels": {
+        "basic": {
+          "priority": "Recognise the principle, variables, and units relevant to the chosen class and KD.",
+          "practical": "Demonstrate a scale reading or observe a simple phenomenon.",
+          "evidence": "Report the observation, units, and meaning of the quantity in context."
+        },
+        "intermediate": {
+          "priority": "Apply a model and graph to solve a problem aligned with the KD.",
+          "practical": "Test one relationship, such as load and extension, within safe limits.",
+          "evidence": "Present the table, graph, and explanation supported by the results."
+        },
+        "advanced": {
+          "priority": "Compare results with a model and consider its applications and limitations.",
+          "practical": "Improve the procedure and present a conclusion supported by one piece of quantitative evidence.",
+          "evidence": "Justify the method and state when the conclusion applies."
+        }
+      }
+    },
+    "id-tka-fisika": {
+      "command_note": "The TKA framework distinguishes understanding, application, and analysis and evaluation. The Bloom mapping and verbs below are Creator Studio practice choices. *Rancang* is not an official TKA level.",
+      "practical_context": "Practise prediction, selection of instruments and variables, and interpretation of data tables or graphs. Use practice data or safe demonstrations. Do not present this as a requirement for an in-person TKA practical examination.",
+      "levels": {
+        "basic": {
+          "priority": "Recognise quantities, units, instruments, and the governing principle in a simple case.",
+          "practical": "Read one instrument scale or observe one measurable change.",
+          "evidence": "Identify the quantity and unit and explain what the value means."
+        },
+        "intermediate": {
+          "priority": "Select a relevant physics relationship and use data, graphs, tables, or schematics in context.",
+          "practical": "Use measurement data, motion graphs, or low-voltage DC circuit data.",
+          "evidence": "Explain why the relationship applies and show the steps, result, and units."
+        },
+        "advanced": {
+          "priority": "Test a claim against evidence, explain assumptions, and evaluate the limits of the conclusion.",
+          "practical": "For enrichment, compare two methods or plan a simple measurement with a control.",
+          "evidence": "Link the conclusion to the data, explain limitations, and suggest a testable improvement."
+        }
+      }
+    },
+    "osn-smp-ipa-2026": {
+      "command_note": "These are practice verbs. They are not presented as an official glossary for every OSN IPA stage.",
+      "practical_context": "The 2026 Revision III distinguishes the OSN-K test from the national-final practical. Check current guidance for the relevant stage. These exercises do not reproduce an official competition format or duration.",
+      "levels": {
+        "basic": {
+          "priority": "Recognise relevant quantities, units, variables, and science phenomena.",
+          "practical": "Practise reading instruments or tables with a short measurement dataset.",
+          "evidence": "Identify the information needed and state its units."
+        },
+        "intermediate": {
+          "priority": "Combine science concepts and discard irrelevant information.",
+          "practical": "Compare two experimental conditions and interpret the data.",
+          "evidence": "Show the calculation or argument and justify the chosen model."
+        },
+        "advanced": {
+          "priority": "Test assumptions and look for a case that contradicts the initial answer.",
+          "practical": "Propose a simple test with a control, or revise a conclusion based on incomplete data.",
+          "evidence": "State a conditional conclusion, supporting evidence, and a follow-up test."
+        }
+      }
+    },
+    "osn-sma-fisika-2026": {
+      "command_note": "These are practice verbs, not an official OSN-K/OSN glossary. Check the stage before choosing an exercise format.",
+      "practical_context": "The 2026 addendum describes OSN-K Physics as a short-answer test and the national final as theory plus practical work. Modern physics is listed under the practical scope, not theory. Select practice that matches the relevant stage.",
+      "levels": {
+        "basic": {
+          "priority": "Basic modelling: units, dimensions, vectors, and force diagrams.",
+          "practical": "Read position and time data and sketch the system or safe equipment.",
+          "evidence": "Define the system and assumptions before substituting numbers."
+        },
+        "intermediate": {
+          "priority": "Combine conservation laws, equations of motion, or circuits in a new problem.",
+          "practical": "Linearise practical data to extract a physical parameter from a graph.",
+          "evidence": "Show the derivation, check dimensions, and test a limiting case."
+        },
+        "advanced": {
+          "priority": "Choose and defend a model when several solutions are possible or the data are noisy.",
+          "practical": "Compare experimental designs, evaluate errors, and propose a measurement that distinguishes the models.",
+          "evidence": "State the limits of the conclusion and how a follow-up experiment could test it."
+        }
+      }
+    }
+  }
+}

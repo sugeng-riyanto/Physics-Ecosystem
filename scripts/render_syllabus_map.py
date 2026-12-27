@@ -6,13 +6,15 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 index = json.loads((root / "data/syllabi.json").read_text(encoding="utf-8"))
+# English guidance for the public map. The app keeps the Indonesian text in data/syllabi.json.
+guidance = json.loads((root / "data/doc-guidance-en.json").read_text(encoding="utf-8"))["syllabus_map"]
 target = root / "docs/SYLLABUS-MAP.md"
 out = [
     "# Physics Ecosystem | Syllabus Map", "",
     "This is an original production map for books and videos, not an official syllabus "
-    "transcription or a certified learning-outcome crosswalk. Use the official source for exact "
-    "scope, wording, level, and examination year. Cambridge, IB and CSCA entries are in English; "
-    "Kurikulum Indonesia and OSN entries are in Bahasa Indonesia.", "",
+    "transcript or a certified learning-outcome crosswalk. Check the official source for the exact "
+    "scope, wording, level, and examination year. Guidance is in English; Indonesian curriculum and "
+    "competition topic names and local-language learning entries remain in Bahasa Indonesia.", "",
     "Source registry: [Syllabus References](SYLLABUS-REFERENCES.md). "
     "Checklist marks are personal progress stored in Creator Studio, not in this file.", "",
     "Practical preparation is a set of original teaching activities. Check the assessment route; classroom demos and enrichment are not automatically exam requirements.", "",
@@ -24,16 +26,18 @@ for s in index:
 
 for s in index:
     out.extend(["", '<a id="' + s["id"] + '"></a>', "## " + s["title"], ""])
-    source = "Sumber resmi" if s["language"] == "id" else "Official source"
-    out.extend([f'[{source}]({s["source_url"]})', ""])
+    out.extend([f'[Official source]({s["source_url"]})', ""])
+    if s["id"] in guidance["production_references"]:
+        out.extend([guidance["production_references"][s["id"]], ""])
     for i, t in enumerate(s["topics"], start=1):
         out.extend([f'### {i}. {t["title"]}', ""])
         for j, section in enumerate(t["sections"], start=1):
             out.append(f'{j}. {section["title"]}')
             if t.get("practical"):
-                labels = ("Aktivitas", "Bukti") if s["language"] == "id" else ("Task", "Evidence")
-                out.append(f'   - **{labels[0]}:** {section["practical_task"]}')
-                out.append(f'   - **{labels[1]}:** {section["practical_evidence"]}')
+                labels = ("Activity", "Evidence") if s["language"] == "id" else ("Task", "Evidence")
+                english = guidance["practical_sections"].get(section["id"], section)
+                out.append(f'   - **{labels[0]}:** {english["practical_task"]}')
+                out.append(f'   - **{labels[1]}:** {english["practical_evidence"]}')
         out.append("")
 expected = "\n".join(out).rstrip() + "\n"
 
