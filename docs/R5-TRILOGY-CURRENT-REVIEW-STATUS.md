@@ -1,3 +1,13 @@
+# Current editorial review update — 27 December 2026
+
+Current complete Chapter 1 review candidates: Checkpoint Science R6.2.1 (19 pages), IGCSE Physics R6.2 (34 pages), AS Physics R6.2.1 (27 pages). These are not release-ready or integrated masters. Exact versions are documented in the restricted editorial index. The IGCSE full V4-source teacher review separately preserves original practice and unseen assessment marks, and staff-only keys/marking exemplars remain restricted.
+
+All original V4 versions and later review predecessors are protected. Actual matched comparisons documented improvement and identified regressions/limitations; the V4 basis remains the fallback if a successor cannot demonstrate improvement, with independently verified scientific corrections retained. Authentic photos and readable scales, rights, physical testing, whole-title alignment and publication gates remain applicable.
+
+AS R6.3.1 is a separate, narrow actual native two-page editorial proof for the measurement-quality and uncertainty spread: four original equal-scale accuracy/precision cases, correct reference/mean/repeated-reading symbols, embedded dedicated math typography and native editable equations. It does not replace the complete chapter or approve a global design system. Owner design feedback and broader QC remain pending. Prior SOP/QC and scientific accountability remain in force.
+
+---
+
 # Trilogy — Chapter 1 current editorial review status
 
 Snapshot: 27 December 2026. Documentation-only review branch; not permission to release, merge or deploy.
