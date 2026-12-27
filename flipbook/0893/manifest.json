@@ -1,5 +1,5 @@
 {
-  "buildId": "20261227-0638",
+  "buildId": "20261227-0737",
   "bookTitle": "Cambridge Lower Secondary Checkpoint Science (0893) Complete Student Book",
   "shortTitle": "Checkpoint Science 0893 (Student)",
   "edition": "First Edition 2027",
@@ -14,19 +14,19 @@
     {
       "id": "PlAFl756Z9Y",
       "title": "Physics Ecosystem: Interactive Visual Learning",
-      "channel": "@PhysicsEcosystem",
+      "channel": "@scienceecosystemlearning",
       "url": "https://youtu.be/PlAFl756Z9Y"
     },
     {
       "id": "F5-wYLxUbDU",
       "title": "Physics Ecosystem: Core Concept Exploration",
-      "channel": "@PhysicsEcosystem",
+      "channel": "@scienceecosystemlearning",
       "url": "https://youtu.be/F5-wYLxUbDU"
     },
     {
       "id": "WODV0cS4RKs",
       "title": "Physics Ecosystem: Exam Mastery & Lab Insights",
-      "channel": "@PhysicsEcosystem",
+      "channel": "@scienceecosystemlearning",
       "url": "https://www.youtube.com/watch?v=WODV0cS4RKs"
     }
   ],
@@ -267,5 +267,6 @@
       "startPage": 218,
       "endPage": 221
     }
-  ]
+  ],
+  "youtubeChannel": "https://www.youtube.com/@scienceecosystemlearning"
 }
