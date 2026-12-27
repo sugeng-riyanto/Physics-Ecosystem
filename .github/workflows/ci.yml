@@ -30,6 +30,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run css:build && git diff --exit-code -- web/tailwind.css
       - run: python3 scripts/render_syllabus_map.py --check && python3 scripts/render_learning_depth.py --check
+      - run: python3 physics360/creator-pilots/validate.py
       - run: node --check web/app.js && node --check web/syllabus.js
       - run: cargo fmt --check
       - run: cargo test --locked
