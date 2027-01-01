@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-29sh2rVjK8plmMXm/kHdMCUHW6k3SN0sY4VFeXW6lcc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KAE+s+5LytGLKEKWtU89j7rEV1g5F/oIh0NOxu/bPXc=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>AS &amp; A Level Physics (9702) — Teacher Edition — answer material | R6.2 review reader</title>
@@ -647,10 +647,38 @@
       try { annotations = await page.getAnnotations({intent:"display"}); }
       catch (_) { return; }
       for (const ann of annotations || []) {
-        if (ann.subtype !== "Link" || !Array.isArray(ann.rect) || ann.rect.length !== 4 || !ann.rect.every(Number.isFinite)) continue;
+        if (ann.subtype !== "Link" || !ann.rect || ann.rect.length !== 4 || !Array.from(ann.rect).every(Number.isFinite)) continue;
         const dest = courseLink(ann.url);
         if (!dest) continue;
-        const [x1,y1,x2,y2] = cssVp.convertToViewportRectangle(ann.rect);
+        // PDF.js builds may omit viewport convenience methods; use the actual affine transform.
+        const r = ann.rect;
+        const m = cssVp.transform;
+        let points;
+        if (m && m.length === 6 && Array.from(m).every(Number.isFinite)) {
+          const p=(x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];
+          points=[p(r[0],r[1]),p(r[0],r[3]),p(r[2],r[1]),p(r[2],r[3])];
+        } else if (typeof cssVp.convertToViewportPoint === "function") {
+          points=[[r[0],r[1]],[r[0],r[3]],[r[2],r[1]],[r[2],r[3]]].map(([x,y])=>cssVp.convertToViewportPoint(x,y));
+        } else if (typeof cssVp.convertToViewportRectangle === "function") {
+          const q=cssVp.convertToViewportRectangle(r);
+          if (!q || q.length !== 4) continue;
+          points=[[q[0],q[1]],[q[2],q[3]]];
+        } else {
+          // Last-resort transform using the actual PDF page bounds and display rotation.
+          const v=cssVp.viewBox || page.view;
+          if (!v || v.length!==4 || !Array.from(v).every(Number.isFinite) || v[2]<=v[0] || v[3]<=v[1]) continue;
+          const rot=((Number(cssVp.rotation ?? page.rotate ?? 0)%360)+360)%360;
+          if (![0,90,180,270].includes(rot)) continue;
+          const p=(x,y)=>{
+            const u=(x-v[0])/(v[2]-v[0]), w=(y-v[1])/(v[3]-v[1]);
+            const xy=rot===90?[w,u]:rot===180?[1-u,w]:rot===270?[1-w,1-u]:[u,1-w];
+            return [xy[0]*cssVp.width,xy[1]*cssVp.height];
+          };
+          points=[p(r[0],r[1]),p(r[0],r[3]),p(r[2],r[1]),p(r[2],r[3])];
+        }
+        if (!points.length || !points.every(p=>p && p.length===2 && Array.from(p).every(Number.isFinite))) continue;
+        const x1=Math.min(...points.map(p=>p[0])),y1=Math.min(...points.map(p=>p[1]));
+        const x2=Math.max(...points.map(p=>p[0])),y2=Math.max(...points.map(p=>p[1]));
         if (![x1,y1,x2,y2].every(Number.isFinite)) continue;
         const left=Math.max(0,Math.min(x1,x2)), top=Math.max(0,Math.min(y1,y2));
         const right=Math.min(cssVp.width,Math.max(x1,x2)), bottom=Math.min(cssVp.height,Math.max(y1,y2));
