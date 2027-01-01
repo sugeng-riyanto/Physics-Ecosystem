@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-FkHZ/HQSjWOevK3zM6tC08EiPwc23xkfom1DENM6fL0=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uQiHNYNFKDPRUJlkTfsTnbG8iA4zxgh37EXsXLWZbho=' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
   <title>Checkpoint Science (0893) — Student Book | R6.2 review reader</title>
@@ -132,6 +132,9 @@
     }
     .page-slot.hidden { display: none; }
     .page-slot canvas { display: block; width: 100%; height: 100%; }
+    .pdf-links{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+    .pdf-link{position:absolute;display:block;pointer-events:auto;cursor:pointer;touch-action:manipulation;text-decoration:none}
+    .pdf-link:hover,.pdf-link:focus-visible{outline:2px solid #0077a8;outline-offset:-2px;background:rgba(38,221,241,.13)}
 
     /* Realistic book spine shadow in 2-page spread mode */
     .spread-container.is-spread .page-slot.left-page::after {
@@ -625,7 +628,46 @@
       return right <= state.totalPages ? [left, right] : [left];
     }
 
+    // Restore actual PDF URI annotations. No automatic navigation or fetch.
+    function courseLink(raw) {
+      if (typeof raw !== "string" || raw.length > 2048 || /[\x00-\x20\x7f\\]/.test(raw)) return null;
+      try {
+        const u = new URL(raw);
+        if (u.protocol !== "https:" || u.username || u.password || u.port) return null;
+        if (u.hostname === "youtu.be" && /^\/[A-Za-z0-9_-]{11}\/?$/.test(u.pathname)) return {url:u.href,label:"Watch video (opens in new tab)"};
+        if ((u.hostname === "www.youtube.com" || u.hostname === "youtube.com") && u.pathname === "/watch" && /^[A-Za-z0-9_-]{11}$/.test(u.searchParams.get("v") || "")) return {url:u.href,label:"Watch video (opens in new tab)"};
+        if (u.hostname === "drive.google.com" && /^\/file\/d\/[A-Za-z0-9_-]+\/view\/?$/.test(u.pathname)) return {url:u.href,label:"Open linked document (opens in new tab)"};
+        if (u.hostname === "commons.wikimedia.org" && u.pathname.startsWith("/wiki/File:")) return {url:u.href,label:"Open original image source (opens in new tab)"};
+      } catch (_) {}
+      return null;
+    }
+    async function installPdfLinks(page, slot, cssVp) {
+      const layer = document.createElement("div");
+      layer.className = "pdf-links";
+      let annotations;
+      try { annotations = await page.getAnnotations({intent:"display"}); }
+      catch (_) { return; }
+      for (const ann of annotations || []) {
+        if (ann.subtype !== "Link" || !Array.isArray(ann.rect) || ann.rect.length !== 4 || !ann.rect.every(Number.isFinite)) continue;
+        const dest = courseLink(ann.url);
+        if (!dest) continue;
+        const [x1,y1,x2,y2] = cssVp.convertToViewportRectangle(ann.rect);
+        if (![x1,y1,x2,y2].every(Number.isFinite)) continue;
+        const left=Math.max(0,Math.min(x1,x2)), top=Math.max(0,Math.min(y1,y2));
+        const right=Math.min(cssVp.width,Math.max(x1,x2)), bottom=Math.min(cssVp.height,Math.max(y1,y2));
+        if (right<=left || bottom<=top) continue;
+        const a=document.createElement("a");
+        a.className="pdf-link"; a.href=dest.url; a.target="_blank"; a.rel="noopener noreferrer";
+        a.setAttribute("aria-label",dest.label); a.title=dest.label;
+        a.style.left=(100*left/cssVp.width)+"%"; a.style.top=(100*top/cssVp.height)+"%";
+        a.style.width=(100*(right-left)/cssVp.width)+"%"; a.style.height=(100*(bottom-top)/cssVp.height)+"%";
+        layer.appendChild(a);
+      }
+      if (layer.childElementCount) slot.appendChild(layer);
+    }
+
     async function renderPageToCanvas(globalPageNum, canvas, slot, targetWidth, targetHeight) {
+      slot.querySelector(".pdf-links")?.remove();
       const section = findSectionForPage(globalPageNum);
       const localPage = globalPageNum;
       const pdfDoc = await getPdfDoc(section);
@@ -651,6 +693,7 @@
 
       const renderVp = page.getViewport({ scale: cssScale * dpr });
       await page.render({ canvas: canvas, viewport: renderVp }).promise;
+      await installPdfLinks(page, slot, page.getViewport({scale:cssScale}));
     }
 
     let renderPromise=null;let renderWanted=false;let nextRenderDirection=null;
@@ -810,6 +853,7 @@
     let lastTapTime = 0;
 
     el.stageWrap.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1 && e.target?.closest?.(".pdf-link")) {isPinching=false; return;}
       if (e.touches.length === 2) {
         isPinching = true;
         const dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -842,6 +886,7 @@
         if (m) setZoom(state.zoom * parseFloat(m[1]));
         return;
       }
+      if (e.target?.closest?.(".pdf-link")) return;
       if (e.changedTouches.length === 1 && state.zoom <= 1.05) {
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
